@@ -1,0 +1,26 @@
+{
+  "feature_cols": [
+    "left_knee_angle",
+    "right_knee_angle",
+    "left_hip_angle",
+    "right_hip_angle",
+    "spine_angle",
+    "avg_knee_angle",
+    "knee_symmetry"
+  ],
+  "classes": [
+    "squats_down",
+    "squats_up"
+  ],
+  "class_mapping": {
+    "0": "squats_down",
+    "1": "squats_up"
+  },
+  "thresholds": {
+    "standing_knee_angle": 173.1517450426713,
+    "bottom_knee_angle": 126.09842686401119
+  },
+  "cv_accuracy": 0.9581277213352685,
+  "n_train": 210,
+  "n_test": 53
+}

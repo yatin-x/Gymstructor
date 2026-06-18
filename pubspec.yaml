@@ -1,0 +1,28 @@
+name: squat_rep_counter_app
+description: Live Flutter squat rep counter using ML Kit pose detection and ONNX inference.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.11.0
+  google_mlkit_commons: ^0.11.0
+  google_mlkit_pose_detection: ^0.14.0
+  onnxruntime: ^1.4.1
+  permission_handler: ^11.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/ml/squat_phase_model.onnx
+    - assets/ml/model_meta.json
+    - assets/ml/classification_report.txt

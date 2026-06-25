@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+jumping_jack       0.78      0.92      0.84        74
+      pullup       0.80      0.71      0.75        58
+      pushup       0.89      0.96      0.92        49
+       situp       0.89      0.80      0.84        40
+       squat       0.75      0.67      0.71        54
+
+    accuracy                           0.81       275
+   macro avg       0.82      0.81      0.81       275
+weighted avg       0.81      0.81      0.81       275

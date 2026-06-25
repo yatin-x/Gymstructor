@@ -1,8 +1,0 @@
-              precision    recall  f1-score   support
-
- squats_down       0.96      1.00      0.98        25
-   squats_up       1.00      0.96      0.98        28
-
-    accuracy                           0.98        53
-   macro avg       0.98      0.98      0.98        53
-weighted avg       0.98      0.98      0.98        53

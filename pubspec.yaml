@@ -23,6 +23,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/ml/squat_phase_model.onnx
-    - assets/ml/model_meta.json
-    - assets/ml/classification_report.txt
+    - assets/ml/model/squat_phase_model.onnx
+    - assets/ml/model/model_meta.json
+    - assets/ml/model/classification_report.txt

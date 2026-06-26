@@ -26,3 +26,10 @@ flutter:
     - assets/ml/model/squat_phase_model.onnx
     - assets/ml/model/model_meta.json
     - assets/ml/model/classification_report.txt
+    - assets/ml/model/exercise_classifier_meta.json
+    - assets/ml/model/exercise_classifier.onnx
+    - assets/ml/model/squat_phase_model.onnx
+    - assets/ml/model/pushup_phase_model.onnx
+    - assets/ml/model/pushup_phase_meta.json
+    - assets/ml/model/deadlift_phase_model.onnx
+    - assets/ml/model/deadlift_phase_meta.json

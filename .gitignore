@@ -7,6 +7,8 @@ ios/.symlinks/
 ios/Flutter/Flutter.framework
 ios/Flutter/Flutter.podspec
 android/.gradle/
+assets/ml/videos
+assets/ml/videos/*.mp4
 *.iml
 *.log
 pubspec.lock

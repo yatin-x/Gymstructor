@@ -1,0 +1,24 @@
+{
+  "feature_cols": [
+    "left_elbow_angle",
+    "right_elbow_angle",
+    "left_shoulder_angle",
+    "right_shoulder_angle",
+    "left_hip_angle",
+    "avg_elbow_angle",
+    "elbow_symmetry"
+  ],
+  "classes": [
+    "pushups_down",
+    "pushups_up"
+  ],
+  "class_mapping": {
+    "0": "pushups_down",
+    "1": "pushups_up"
+  },
+  "thresholds": {
+    "bottom_elbow_angle": 94.0,
+    "standing_elbow_angle": 162.0
+  },
+  "cv_accuracy": 0.9590986394557823
+}

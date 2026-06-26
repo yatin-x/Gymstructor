@@ -1,0 +1,26 @@
+{
+  "feature_cols": [
+    "left_hip_angle",
+    "right_hip_angle",
+    "left_knee_angle",
+    "right_knee_angle",
+    "spine_angle",
+    "avg_hip_angle",
+    "hip_symmetry"
+  ],
+  "classes": [
+    "deadlift_down",
+    "deadlift_up"
+  ],
+  "class_mapping": {
+    "0": "deadlift_down",
+    "1": "deadlift_up"
+  },
+  "thresholds": {
+    "bottom_hip_angle": 75.8,
+    "standing_hip_angle": 152.6
+  },
+  "cv_accuracy": 0.9909677419354839,
+  "n_train": 617,
+  "n_test": 155
+}

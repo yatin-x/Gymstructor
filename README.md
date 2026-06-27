@@ -1,6 +1,6 @@
-# Squat Rep Counter
+# Exercise Rep Counter
 
-Flutter app source for live squat rep counting with ML Kit pose detection and an ONNX phase model.
+Flutter app source for live squat, push-up, and deadlift rep counting with ML Kit pose detection and ONNX inference.
 
 ## First-time setup
 
@@ -14,49 +14,45 @@ Install Flutter first. On Windows, the simplest path is:
 Then open PowerShell in this folder:
 
 ```powershell
-cd "D:\GYM POST CORRECTION\squat_rep_counter_app"
+cd "D:\FlutterProjects\squat_rep_counter_app"
 ```
 
-Because this workspace did not have Flutter installed, generated Gradle/Xcode project files could not be created here. Generate them once:
-
-```powershell
-flutter create --platforms=android,ios .
-```
-
-Then run:
+Run:
 
 ```powershell
 flutter pub get
 flutter run
 ```
 
-If `flutter create` asks about overwriting files, keep the existing `lib/`, `assets/`, and `pubspec.yaml` content. If it overwrites platform permission files, compare these files and keep the camera permission entries:
+## Live Pipeline
 
-- Android: `android/app/src/main/AndroidManifest.xml`
-- iOS: `ios/Runner/Info.plist`
+The app processes each camera frame through:
+
+1. ML Kit pose detection.
+2. Exercise classification or manual Auto/SQ/PU/DL override.
+3. Exercise-specific phase model.
+4. Rep counter using the primary angle for that exercise.
+5. Form checker with exercise-specific feedback and red/green skeleton overlay.
 
 ## Gates
 
-1. Confirm the live average knee angle first.
-   Standing should be roughly 165 degrees and a squat should be roughly 85-100 degrees.
-2. Confirm ONNX loads once during screen init.
-3. Do five slow squats and verify the counter lands on exactly five reps.
+1. Confirm the live primary angle first:
+   - Squat: standing knee roughly 165 degrees, bottom roughly 85-125 degrees.
+   - Push-up: top elbow roughly 155-175 degrees, bottom roughly 60-100 degrees.
+   - Deadlift: top hip roughly 150-175 degrees, hinge roughly 60-100 degrees.
+2. Confirm all ONNX models load during screen init.
+3. Test each exercise in manual mode first, then Auto mode.
+4. If Auto misses an exercise, add more samples and rerun `assets/ml/exercise_classifier.py`.
 
-## Model files
+## Model Files
 
 The app uses:
 
-- `assets/ml/squat_phase_model.onnx`
-- `assets/ml/model_meta.json`
-
-The tensor input order is read from `model_meta.json` and must stay exactly:
-
-```text
-left_knee_angle
-right_knee_angle
-left_hip_angle
-right_hip_angle
-spine_angle
-avg_knee_angle
-knee_symmetry
-```
+- `assets/ml/model/exercise_classifier.onnx`
+- `assets/ml/model/exercise_classifier_meta.json`
+- `assets/ml/model/squat_phase_model.onnx`
+- `assets/ml/model/model_meta.json`
+- `assets/ml/model/pushup_phase_model.onnx`
+- `assets/ml/model/pushup_phase_meta.json`
+- `assets/ml/model/deadlift_phase_model.onnx`
+- `assets/ml/model/deadlift_phase_meta.json`

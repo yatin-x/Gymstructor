@@ -16,6 +16,10 @@ class PoseOverlayPainter extends CustomPainter {
 
   static const _connections = <(PoseLandmarkType, PoseLandmarkType)>[
     (PoseLandmarkType.leftShoulder, PoseLandmarkType.rightShoulder),
+    (PoseLandmarkType.leftShoulder, PoseLandmarkType.leftElbow),
+    (PoseLandmarkType.leftElbow, PoseLandmarkType.leftWrist),
+    (PoseLandmarkType.rightShoulder, PoseLandmarkType.rightElbow),
+    (PoseLandmarkType.rightElbow, PoseLandmarkType.rightWrist),
     (PoseLandmarkType.leftShoulder, PoseLandmarkType.leftHip),
     (PoseLandmarkType.rightShoulder, PoseLandmarkType.rightHip),
     (PoseLandmarkType.leftHip, PoseLandmarkType.rightHip),

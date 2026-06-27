@@ -15,6 +15,8 @@ from skl2onnx.common.data_types import FloatTensorType
 
 
 mp_pose = mp.solutions.pose
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+VIDEOS_DIR = os.path.join(BASE_DIR, 'videos')
 
 def extract_landmarks_from_video(video_path, label, output_rows):
     cap = cv2.VideoCapture(video_path)
@@ -69,9 +71,12 @@ def extract_landmarks_from_video(video_path, label, output_rows):
 
 # Run extraction
 all_rows = []
+print(f"Working directory: {os.getcwd()}")
+print(f"Script directory:  {BASE_DIR}")
+
 for label, folder in [
-    ('deadlift_up',   'videos/deadlift_up'),
-    ('deadlift_down', 'videos/deadlift_down'),
+    ('deadlift_up',   os.path.join(VIDEOS_DIR, 'deadlift_up')),
+    ('deadlift_down', os.path.join(VIDEOS_DIR, 'deadlift_down')),
 ]:
     if not os.path.exists(folder):
         print(f"WARNING: folder not found: {folder}")
@@ -91,8 +96,9 @@ if len(all_rows) == 0:
     )
 
 df = pd.DataFrame(all_rows)
-df.to_csv('deadlift_landmarks.csv', index=False)
-print(f"\nSaved deadlift_landmarks.csv: {len(df)} rows")
+landmarks_csv_path = os.path.join(BASE_DIR, 'deadlift_landmarks.csv')
+df.to_csv(landmarks_csv_path, index=False)
+print(f"\nSaved {landmarks_csv_path}: {len(df)} rows")
 print(df['label'].value_counts())
 
 # ─────────────────────────────────────────────────────────
@@ -234,7 +240,8 @@ onnx_model = convert_sklearn(
     model,
     initial_types=[('float_input', FloatTensorType([None, len(DEADLIFT_FEATURE_COLS)]))]
 )
-with open('deadlift_phase_model.onnx', 'wb') as f:
+onnx_output_path = os.path.join(BASE_DIR, 'deadlift_phase_model.onnx')
+with open(onnx_output_path, 'wb') as f:
     f.write(onnx_model.SerializeToString())
 
 # Derive thresholds from data
@@ -266,13 +273,15 @@ meta = {
     'n_test'        : int(len(X_test)),
 }
 
-with open('deadlift_phase_meta.json', 'w') as f:
+meta_output_path = os.path.join(BASE_DIR, 'deadlift_phase_meta.json')
+with open(meta_output_path, 'w') as f:
     json.dump(meta, f, indent=2)
 
-joblib.dump(model, 'deadlift_phase_model.pkl')
+pkl_output_path = os.path.join(BASE_DIR, 'deadlift_phase_model.pkl')
+joblib.dump(model, pkl_output_path)
 
 print("\nSaved:")
-print("  deadlift_phase_model.onnx")
-print("  deadlift_phase_meta.json")
-print("  deadlift_phase_model.pkl")
+print(f"  {onnx_output_path}")
+print(f"  {meta_output_path}")
+print(f"  {pkl_output_path}")
 print(f"\nmeta: {json.dumps(meta, indent=2)}")

@@ -1,9 +1,36 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:camera/camera.dart';
+import 'package:flutter/services.dart';
 
 class BarCueDetector {
-  const BarCueDetector();
+  BarCueDetector();
+
+  double _scoreThreshold = 0.46;
+  double _roiTop = 0.24;
+  double _roiBottom = 0.68;
+  double _roiLeft = 0.08;
+  double _roiRight = 0.92;
+
+  Future<void> init() async {
+    final raw = await rootBundle.loadString(
+      'assets/ml/model/deadlift_phase_meta.json',
+    );
+    final jsonMap = json.decode(raw) as Map<String, dynamic>;
+    final barCue = jsonMap['bar_cue'];
+    if (barCue is Map<String, dynamic>) {
+      _scoreThreshold = _doubleValue(barCue, 'score_threshold', _scoreThreshold);
+
+      final roi = barCue['roi'];
+      if (roi is Map<String, dynamic>) {
+        _roiTop = _doubleValue(roi, 'top', _roiTop);
+        _roiBottom = _doubleValue(roi, 'bottom', _roiBottom);
+        _roiLeft = _doubleValue(roi, 'left', _roiLeft);
+        _roiRight = _doubleValue(roi, 'right', _roiRight);
+      }
+    }
+  }
 
   bool hasBarbell(CameraImage image) {
     final plane = image.planes.firstOrNull;
@@ -25,7 +52,7 @@ class BarCueDetector {
       horizontal: false,
     );
 
-    return math.max(horizontalScore, verticalScore) >= 0.46;
+    return math.max(horizontalScore, verticalScore) >= _scoreThreshold;
   }
 
   List<List<double>>? _brightnessGrid(CameraImage image, Plane plane) {
@@ -47,16 +74,32 @@ class BarCueDetector {
       growable: false,
     );
 
-    final rowStep = height / sampleRows;
-    final colStep = width / sampleCols;
+    final rowStart =
+        math.max(0, math.min(height - 1, (height * _roiTop).round())).toInt();
+    final rowEnd = math.max(
+      rowStart + 1,
+      math.min(height, (height * _roiBottom).round()),
+    ).toInt();
+    final colStart =
+        math.max(0, math.min(width - 1, (width * _roiLeft).round())).toInt();
+    final colEnd = math.max(
+      colStart + 1,
+      math.min(width, (width * _roiRight).round()),
+    ).toInt();
+    final rowSpan = rowEnd - rowStart;
+    final colSpan = colEnd - colStart;
+    final rowStep = rowSpan / sampleRows;
+    final colStep = colSpan / sampleCols;
     final bytes = plane.bytes;
     final bytesPerRow = plane.bytesPerRow;
     final bytesPerPixel = plane.bytesPerPixel ?? 1;
 
     for (var row = 0; row < sampleRows; row += 1) {
-      final sourceY = math.min(height - 1, (row * rowStep).round());
+      final sourceY =
+          math.min(height - 1, rowStart + (row * rowStep).round()).toInt();
       for (var col = 0; col < sampleCols; col += 1) {
-        final sourceX = math.min(width - 1, (col * colStep).round());
+        final sourceX =
+            math.min(width - 1, colStart + (col * colStep).round()).toInt();
         final index = sourceY * bytesPerRow + sourceX * bytesPerPixel;
         grid[row][col] = _brightnessAt(bytes, index, bytesPerPixel);
       }
@@ -174,6 +217,18 @@ class BarCueDetector {
     }
 
     return 0.0;
+  }
+
+  double _doubleValue(
+    Map<String, dynamic> map,
+    String key,
+    double fallback,
+  ) {
+    final value = map[key];
+    if (value is num) {
+      return value.toDouble();
+    }
+    return fallback;
   }
 }
 

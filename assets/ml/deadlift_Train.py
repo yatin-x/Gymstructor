@@ -2,6 +2,7 @@ import cv2
 import mediapipe as mp
 import pandas as pd
 import numpy as np
+import math
 import os
 import csv
 import json
@@ -17,6 +18,13 @@ from skl2onnx.common.data_types import FloatTensorType
 mp_pose = mp.solutions.pose
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 VIDEOS_DIR = os.path.join(BASE_DIR, 'videos')
+BAR_CUE_SCORE_THRESHOLD = 0.46
+BAR_CUE_ROI = {
+    'top': 0.24,
+    'bottom': 0.68,
+    'left': 0.08,
+    'right': 0.92,
+}
 
 def extract_landmarks_from_video(video_path, label, output_rows):
     cap = cv2.VideoCapture(video_path)
@@ -39,6 +47,7 @@ def extract_landmarks_from_video(video_path, label, output_rows):
             results = pose.process(rgb)
 
             if results.pose_landmarks:
+                bar_score = compute_bar_cue_score(frame)
                 # Store as named columns matching the Kaggle dataset format
                 row = {'label': label}
                 landmark_names = [
@@ -64,6 +73,8 @@ def extract_landmarks_from_video(video_path, label, output_rows):
                     row[f'x_{name}'] = lm.x
                     row[f'y_{name}'] = lm.y
                     row[f'z_{name}'] = lm.z
+                row['bar_score'] = bar_score
+                row['bar_visible'] = int(bar_score >= BAR_CUE_SCORE_THRESHOLD)
                 output_rows.append(row)
 
     cap.release()
@@ -112,6 +123,58 @@ def compute_angle(ax, ay, bx, by, cx, cy):
     if mag < 1e-8:
         return 0.0
     return np.degrees(np.arccos(np.clip(np.dot(v1, v2) / mag, -1.0, 1.0)))
+
+def compute_bar_cue_score(frame):
+    """
+    Heuristic barbell cue detector.
+
+    Looks for long, mostly-horizontal line segments inside the torso band.
+    Returns 0.0 when no plausible bar-like line is found.
+    """
+    height, width = frame.shape[:2]
+    if height <= 0 or width <= 0:
+        return 0.0
+
+    top = int(height * BAR_CUE_ROI['top'])
+    bottom = int(height * BAR_CUE_ROI['bottom'])
+    left = int(width * BAR_CUE_ROI['left'])
+    right = int(width * BAR_CUE_ROI['right'])
+    roi = frame[top:bottom, left:right]
+    if roi.size == 0:
+        return 0.0
+
+    gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+    blurred = cv2.GaussianBlur(gray, (5, 5), 0)
+    edges = cv2.Canny(blurred, 40, 120)
+    min_line_length = max(int(roi.shape[1] * 0.20), 40)
+    lines = cv2.HoughLinesP(
+        edges,
+        1,
+        np.pi / 180,
+        threshold=45,
+        minLineLength=min_line_length,
+        maxLineGap=20,
+    )
+    if lines is None:
+        return 0.0
+
+    best_score = 0.0
+    for line in lines[:, 0]:
+        x1, y1, x2, y2 = line
+        length = math.hypot(x2 - x1, y2 - y1)
+        if length < min_line_length:
+            continue
+
+        angle = abs(math.degrees(math.atan2(y2 - y1, x2 - x1)))
+        angle = min(angle, 180.0 - angle)
+        if angle > 16.0:
+            continue
+
+        score = min(1.0, (length / roi.shape[1]) + 0.15)
+        if score > best_score:
+            best_score = score
+
+    return best_score
 
 def compute_spine_angle(row):
     """
@@ -185,11 +248,16 @@ def compute_deadlift_angles(df):
 print("\nComputing deadlift angles...")
 angles = compute_deadlift_angles(df)
 angles['label'] = df['label'].values
+angles['bar_score'] = df['bar_score'].values
+angles['bar_visible'] = df['bar_visible'].values
 
 print("\nAngle stats per class:")
 print(angles.groupby('label')[
     ['left_hip_angle','right_hip_angle','spine_angle','avg_hip_angle']
 ].agg(['mean','min','max']).round(1))
+
+print("\nBar cue stats per class:")
+print(angles.groupby('label')['bar_score'].agg(['mean', 'min', 'max']).round(3))
 
 print("\nExpected:")
 print("  deadlift_up   → avg_hip ~160–175°, spine ~0–15°")
@@ -258,6 +326,12 @@ meta = {
     'feature_cols'  : DEADLIFT_FEATURE_COLS,
     'classes'       : le.classes_.tolist(),
     'class_mapping' : {str(i): c for i, c in enumerate(le.classes_)},
+    'bar_cue'       : {
+        'score_threshold' : BAR_CUE_SCORE_THRESHOLD,
+        'roi'             : BAR_CUE_ROI,
+        'min_line_length_ratio': 0.20,
+        'max_line_angle_degrees': 16.0,
+    },
     'thresholds'    : {
         'bottom_hip_angle'  : float(
             clean[clean['label'] == down_label]['avg_hip_angle']

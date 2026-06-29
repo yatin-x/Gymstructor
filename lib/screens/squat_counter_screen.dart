@@ -32,7 +32,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
   final _angleCalculator = const AngleCalculator();
   final _formChecker = const FormChecker();
   final _inputImageConverter = const InputImageConverter();
-  final _barCueDetector = const BarCueDetector();
+  final _barCueDetector = BarCueDetector();
   final _phasePredictionBuffers = <ExerciseType, List<String>>{};
   final _exercisePredictionBuffer = <ExerciseType>[];
   final _barCueBuffer = <bool>[];
@@ -114,6 +114,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       final exerciseMetadata = await ExerciseClassifierMetadata.load();
       final exerciseClassifier = ExerciseClassifier(metadata: exerciseMetadata);
       await exerciseClassifier.init();
+      await _barCueDetector.init();
 
       for (final exercise in ExerciseType.values) {
         final metadata = await PhaseModelMetadata.load(exercise);

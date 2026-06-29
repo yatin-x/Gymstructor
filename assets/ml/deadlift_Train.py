@@ -26,6 +26,58 @@ BAR_CUE_ROI = {
     'right': 0.92,
 }
 
+def compute_bar_cue_score(frame):
+    """
+    Heuristic barbell cue detector.
+
+    Looks for long, mostly-horizontal line segments inside the torso band.
+    Returns 0.0 when no plausible bar-like line is found.
+    """
+    height, width = frame.shape[:2]
+    if height <= 0 or width <= 0:
+        return 0.0
+
+    top = int(height * BAR_CUE_ROI['top'])
+    bottom = int(height * BAR_CUE_ROI['bottom'])
+    left = int(width * BAR_CUE_ROI['left'])
+    right = int(width * BAR_CUE_ROI['right'])
+    roi = frame[top:bottom, left:right]
+    if roi.size == 0:
+        return 0.0
+
+    gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+    blurred = cv2.GaussianBlur(gray, (5, 5), 0)
+    edges = cv2.Canny(blurred, 40, 120)
+    min_line_length = max(int(roi.shape[1] * 0.20), 40)
+    lines = cv2.HoughLinesP(
+        edges,
+        1,
+        np.pi / 180,
+        threshold=45,
+        minLineLength=min_line_length,
+        maxLineGap=20,
+    )
+    if lines is None:
+        return 0.0
+
+    best_score = 0.0
+    for line in lines[:, 0]:
+        x1, y1, x2, y2 = line
+        length = math.hypot(x2 - x1, y2 - y1)
+        if length < min_line_length:
+            continue
+
+        angle = abs(math.degrees(math.atan2(y2 - y1, x2 - x1)))
+        angle = min(angle, 180.0 - angle)
+        if angle > 16.0:
+            continue
+
+        score = min(1.0, (length / roi.shape[1]) + 0.15)
+        if score > best_score:
+            best_score = score
+
+    return best_score
+
 def extract_landmarks_from_video(video_path, label, output_rows):
     cap = cv2.VideoCapture(video_path)
     frame_count = 0
@@ -124,58 +176,6 @@ def compute_angle(ax, ay, bx, by, cx, cy):
         return 0.0
     return np.degrees(np.arccos(np.clip(np.dot(v1, v2) / mag, -1.0, 1.0)))
 
-def compute_bar_cue_score(frame):
-    """
-    Heuristic barbell cue detector.
-
-    Looks for long, mostly-horizontal line segments inside the torso band.
-    Returns 0.0 when no plausible bar-like line is found.
-    """
-    height, width = frame.shape[:2]
-    if height <= 0 or width <= 0:
-        return 0.0
-
-    top = int(height * BAR_CUE_ROI['top'])
-    bottom = int(height * BAR_CUE_ROI['bottom'])
-    left = int(width * BAR_CUE_ROI['left'])
-    right = int(width * BAR_CUE_ROI['right'])
-    roi = frame[top:bottom, left:right]
-    if roi.size == 0:
-        return 0.0
-
-    gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
-    blurred = cv2.GaussianBlur(gray, (5, 5), 0)
-    edges = cv2.Canny(blurred, 40, 120)
-    min_line_length = max(int(roi.shape[1] * 0.20), 40)
-    lines = cv2.HoughLinesP(
-        edges,
-        1,
-        np.pi / 180,
-        threshold=45,
-        minLineLength=min_line_length,
-        maxLineGap=20,
-    )
-    if lines is None:
-        return 0.0
-
-    best_score = 0.0
-    for line in lines[:, 0]:
-        x1, y1, x2, y2 = line
-        length = math.hypot(x2 - x1, y2 - y1)
-        if length < min_line_length:
-            continue
-
-        angle = abs(math.degrees(math.atan2(y2 - y1, x2 - x1)))
-        angle = min(angle, 180.0 - angle)
-        if angle > 16.0:
-            continue
-
-        score = min(1.0, (length / roi.shape[1]) + 0.15)
-        if score > best_score:
-            best_score = score
-
-    return best_score
-
 def compute_spine_angle(row):
     """
     Corrected spine angle using absolute angle between
@@ -260,8 +260,8 @@ print("\nBar cue stats per class:")
 print(angles.groupby('label')['bar_score'].agg(['mean', 'min', 'max']).round(3))
 
 print("\nExpected:")
-print("  deadlift_up   → avg_hip ~160–175°, spine ~0–15°")
-print("  deadlift_down → avg_hip ~60–100°,  spine ~30–60°")
+print("  deadlift_up   -> avg_hip ~160-175, spine ~0-15")
+print("  deadlift_down -> avg_hip ~60-100,  spine ~30-60")
 
 # Remove bad frames (MediaPipe tracking lost)
 clean = angles[angles['avg_hip_angle'] > 20].copy()

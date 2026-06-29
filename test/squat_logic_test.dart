@@ -73,4 +73,58 @@ void main() {
     expect(counter.reps, 1);
     expect(counter.bottomReached, isFalse);
   });
+
+  test('deadlift rep counter waits for hinge then stand', () {
+    final counter = RepCounter(
+      exercise: ExerciseType.deadlift,
+      bottomAngle: 80,
+    );
+    const standing = PoseFeatures(
+      leftKneeAngle: 172,
+      rightKneeAngle: 171,
+      leftHipAngle: 163,
+      rightHipAngle: 164,
+      leftElbowAngle: 175,
+      rightElbowAngle: 175,
+      leftShoulderAngle: 88,
+      rightShoulderAngle: 88,
+      spineAngle: 8,
+      avgKneeAngle: 171.5,
+      kneeSymmetry: 1,
+      avgHipAngle: 163.5,
+      hipSymmetry: 1,
+      avgElbowAngle: 175,
+      elbowSymmetry: 0,
+      landmarkValues: {},
+    );
+    const hinged = PoseFeatures(
+      leftKneeAngle: 121,
+      rightKneeAngle: 120,
+      leftHipAngle: 78,
+      rightHipAngle: 79,
+      leftElbowAngle: 175,
+      rightElbowAngle: 175,
+      leftShoulderAngle: 88,
+      rightShoulderAngle: 88,
+      spineAngle: 34,
+      avgKneeAngle: 120.5,
+      kneeSymmetry: 1,
+      avgHipAngle: 78.5,
+      hipSymmetry: 1,
+      avgElbowAngle: 175,
+      elbowSymmetry: 0,
+      landmarkValues: {},
+    );
+
+    counter.update('deadlift_up', standing);
+    expect(counter.reps, 0);
+
+    counter.update('deadlift_down', hinged);
+    expect(counter.bottomReached, isTrue);
+    expect(counter.reps, 0);
+
+    counter.update('deadlift_up', standing);
+    expect(counter.reps, 1);
+    expect(counter.bottomReached, isFalse);
+  });
 }

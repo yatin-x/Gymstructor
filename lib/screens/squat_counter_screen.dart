@@ -9,6 +9,7 @@ import 'package:onnxruntime/onnxruntime.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../camera/input_image_converter.dart';
+import '../camera/bar_cue_detector.dart';
 import '../logic/exercise_type.dart';
 import '../logic/form_checker.dart';
 import '../logic/rep_counter.dart';
@@ -31,8 +32,10 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
   final _angleCalculator = const AngleCalculator();
   final _formChecker = const FormChecker();
   final _inputImageConverter = const InputImageConverter();
+  final _barCueDetector = BarCueDetector();
   final _phasePredictionBuffers = <ExerciseType, List<String>>{};
   final _exercisePredictionBuffer = <ExerciseType>[];
+  final _barCueBuffer = <bool>[];
 
   CameraDescription? _camera;
   CameraController? _cameraController;
@@ -111,6 +114,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       final exerciseMetadata = await ExerciseClassifierMetadata.load();
       final exerciseClassifier = ExerciseClassifier(metadata: exerciseMetadata);
       await exerciseClassifier.init();
+      await _barCueDetector.init();
 
       for (final exercise in ExerciseType.values) {
         final metadata = await PhaseModelMetadata.load(exercise);
@@ -226,7 +230,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       return;
     }
 
-    final exercise = await _resolveExercise(features);
+    final hasBarbellCue = _smoothedBarCue(_barCueDetector.hasBarbell(image));
+    final exercise = await _resolveExercise(features, hasBarbellCue);
     final classifier = _phaseClassifiers[exercise];
     final repCounter = _repCounters[exercise];
     if (classifier == null || repCounter == null) {
@@ -253,30 +258,40 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     });
   }
 
-  Future<ExerciseType> _resolveExercise(PoseFeatures features) async {
+  Future<ExerciseType> _resolveExercise(
+    PoseFeatures features,
+    bool hasBarbellCue,
+  ) async {
     final manualExercise = _manualExercise;
     if (manualExercise != null) {
       return manualExercise;
     }
 
-    final heuristic = _heuristicExercise(features);
+    final heuristic = _heuristicExercise(features, hasBarbellCue);
     final modelPrediction = await _exerciseClassifier?.classify(features);
     final ExerciseType candidate;
-    if (heuristic == ExerciseType.deadlift) {
+    if (heuristic == ExerciseType.deadlift ||
+        (hasBarbellCue && modelPrediction == ExerciseType.deadlift)) {
       candidate = ExerciseType.deadlift;
     } else {
-      candidate = modelPrediction ?? heuristic ?? _activeExercise;
+      candidate = modelPrediction == ExerciseType.deadlift && !hasBarbellCue
+          ? heuristic ?? _activeExercise
+          : modelPrediction ?? heuristic ?? _activeExercise;
     }
 
     return _smoothedExercisePrediction(candidate);
   }
 
-  ExerciseType? _heuristicExercise(PoseFeatures features) {
+  ExerciseType? _heuristicExercise(
+    PoseFeatures features,
+    bool hasBarbellCue,
+  ) {
     if (features.spineAngle > 70.0 && features.avgElbowAngle < 175.0) {
       return ExerciseType.pushup;
     }
 
-    if (features.spineAngle > 25.0 &&
+    if (hasBarbellCue &&
+        features.spineAngle > 25.0 &&
         features.avgHipAngle < 135.0 &&
         features.avgKneeAngle > 105.0) {
       return ExerciseType.deadlift;
@@ -309,6 +324,16 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       }
     }
     return best;
+  }
+
+  bool _smoothedBarCue(bool detected) {
+    _barCueBuffer.add(detected);
+    if (_barCueBuffer.length > 5) {
+      _barCueBuffer.removeAt(0);
+    }
+
+    final trueCount = _barCueBuffer.where((value) => value).length;
+    return trueCount >= 3;
   }
 
   String _smoothedPhasePrediction(
@@ -364,6 +389,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
           _activeExercise = ExerciseType.deadlift;
       }
       _exercisePredictionBuffer.clear();
+      _barCueBuffer.clear();
       _phasePredictionBuffers[_activeExercise]?.clear();
       _phasePrediction = 'unknown';
       _formFeedback = const FormFeedback(isGood: true, message: 'Ready');

@@ -16,6 +16,17 @@
     "0": "deadlift_down",
     "1": "deadlift_up"
   },
+  "bar_cue": {
+    "score_threshold": 0.46,
+    "roi": {
+      "top": 0.24,
+      "bottom": 0.68,
+      "left": 0.08,
+      "right": 0.92
+    },
+    "min_line_length_ratio": 0.2,
+    "max_line_angle_degrees": 16.0
+  },
   "thresholds": {
     "bottom_hip_angle": 75.8,
     "standing_hip_angle": 152.6

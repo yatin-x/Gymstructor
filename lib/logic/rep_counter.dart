@@ -5,10 +5,12 @@ class RepCounter {
   RepCounter({
     required this.exercise,
     required this.bottomAngle,
+    required this.topAngle,
   });
 
   final ExerciseType exercise;
   final double bottomAngle;
+  final double topAngle;
 
   int reps = 0;
   String phase = 'unknown';
@@ -16,15 +18,19 @@ class RepCounter {
 
   String update(String prediction, PoseFeatures features) {
     final primaryAngle = _primaryAngle(features);
+    final reachedBottom =
+        prediction == exercise.downLabel && primaryAngle <= bottomAngle;
+    final reachedTop =
+        prediction == exercise.upLabel && primaryAngle >= topAngle;
 
-    if (prediction == exercise.downLabel && primaryAngle <= bottomAngle) {
+    if (reachedBottom) {
       bottomReached = true;
       phase = 'down';
-    } else if (prediction == exercise.upLabel && bottomReached) {
+    } else if (reachedTop && bottomReached) {
       reps += 1;
       bottomReached = false;
       phase = 'up';
-    } else if (prediction == exercise.upLabel) {
+    } else if (reachedTop) {
       phase = 'up';
     } else if (prediction == exercise.downLabel) {
       phase = 'down';

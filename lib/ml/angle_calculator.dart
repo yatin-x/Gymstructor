@@ -180,11 +180,7 @@ class AngleCalculator {
         leftKnee == null ||
         rightKnee == null ||
         leftAnkle == null ||
-        rightAnkle == null ||
-        leftElbow == null ||
-        rightElbow == null ||
-        leftWrist == null ||
-        rightWrist == null) {
+        rightAnkle == null) {
       return null;
     }
 
@@ -220,38 +216,46 @@ class AngleCalculator {
       rightKnee.x,
       rightKnee.y,
     );
-    final leftElbowAngle = computeAngle(
-      leftShoulder.x,
-      leftShoulder.y,
-      leftElbow.x,
-      leftElbow.y,
-      leftWrist.x,
-      leftWrist.y,
-    );
-    final rightElbowAngle = computeAngle(
-      rightShoulder.x,
-      rightShoulder.y,
-      rightElbow.x,
-      rightElbow.y,
-      rightWrist.x,
-      rightWrist.y,
-    );
-    final leftShoulderAngle = computeAngle(
-      leftHip.x,
-      leftHip.y,
-      leftShoulder.x,
-      leftShoulder.y,
-      leftElbow.x,
-      leftElbow.y,
-    );
-    final rightShoulderAngle = computeAngle(
-      rightHip.x,
-      rightHip.y,
-      rightShoulder.x,
-      rightShoulder.y,
-      rightElbow.x,
-      rightElbow.y,
-    );
+    final leftElbowAngle = leftElbow != null && leftWrist != null
+        ? computeAngle(
+            leftShoulder.x,
+            leftShoulder.y,
+            leftElbow.x,
+            leftElbow.y,
+            leftWrist.x,
+            leftWrist.y,
+          )
+        : 170.0;
+    final rightElbowAngle = rightElbow != null && rightWrist != null
+        ? computeAngle(
+            rightShoulder.x,
+            rightShoulder.y,
+            rightElbow.x,
+            rightElbow.y,
+            rightWrist.x,
+            rightWrist.y,
+          )
+        : 170.0;
+    final leftShoulderAngle = leftElbow != null
+        ? computeAngle(
+            leftHip.x,
+            leftHip.y,
+            leftShoulder.x,
+            leftShoulder.y,
+            leftElbow.x,
+            leftElbow.y,
+          )
+        : 90.0;
+    final rightShoulderAngle = rightElbow != null
+        ? computeAngle(
+            rightHip.x,
+            rightHip.y,
+            rightShoulder.x,
+            rightShoulder.y,
+            rightElbow.x,
+            rightElbow.y,
+          )
+        : 90.0;
 
     final midShoulder = JointPoint(
       (leftShoulder.x + rightShoulder.x) / 2.0,
@@ -326,8 +330,7 @@ class AngleCalculator {
     final midShoulderX = (leftShoulder.x + rightShoulder.x) / 2.0;
     final midShoulderY = (leftShoulder.y + rightShoulder.y) / 2.0;
     final torsoLength = math.sqrt(
-      math.pow(midShoulderX - midHipX, 2) +
-          math.pow(midShoulderY - midHipY, 2),
+      math.pow(midShoulderX - midHipX, 2) + math.pow(midShoulderY - midHipY, 2),
     );
     final scale = torsoLength > 1e-8 ? 30.0 / torsoLength : 1.0;
     final values = <String, double>{};

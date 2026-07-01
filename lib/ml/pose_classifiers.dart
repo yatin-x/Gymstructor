@@ -18,11 +18,18 @@ class PhaseClassifier {
   }
 
   Future<String> classify(PoseFeatures features) async {
+    return (await classifyWithConfidence(features)).label;
+  }
+
+  Future<PhasePrediction> classifyWithConfidence(PoseFeatures features) async {
     final input = Float32List.fromList(
       features.toModelInput(metadata.featureCols),
     );
-    final predictedIndex = await _runner.classify(input);
-    return metadata.classMapping[predictedIndex] ?? 'unknown';
+    final result = await _runner.classify(input);
+    return PhasePrediction(
+      label: metadata.classMapping[result.classIndex] ?? 'unknown',
+      confidence: result.confidence,
+    );
   }
 
   void dispose() {
@@ -41,6 +48,12 @@ class ExerciseClassifier {
   }
 
   Future<ExerciseType?> classify(PoseFeatures features) async {
+    return (await classifyWithConfidence(features))?.exercise;
+  }
+
+  Future<ExercisePrediction?> classifyWithConfidence(
+    PoseFeatures features,
+  ) async {
     if (metadata.featureCols.length != metadata.mean.length ||
         metadata.featureCols.length != metadata.scale.length) {
       return null;
@@ -53,16 +66,50 @@ class ExerciseClassifier {
       values.add((rawValue - metadata.mean[i]) / scale);
     }
 
-    final predictedIndex = await _runner.classify(
-      Float32List.fromList(values),
-    );
-    final label = metadata.classMapping[predictedIndex];
-    return label == null ? null : ExerciseType.fromModelLabel(label);
+    final result = await _runner.classify(Float32List.fromList(values));
+    final label = metadata.classMapping[result.classIndex];
+    final exercise = label == null ? null : ExerciseType.fromModelLabel(label);
+    return exercise == null
+        ? null
+        : ExercisePrediction(
+            exercise: exercise,
+            confidence: result.confidence,
+          );
   }
 
   void dispose() {
     _runner.dispose();
   }
+}
+
+class ExercisePrediction {
+  const ExercisePrediction({
+    required this.exercise,
+    required this.confidence,
+  });
+
+  final ExerciseType exercise;
+  final double confidence;
+}
+
+class PhasePrediction {
+  const PhasePrediction({
+    required this.label,
+    required this.confidence,
+  });
+
+  final String label;
+  final double confidence;
+}
+
+class _OnnxClassification {
+  const _OnnxClassification({
+    required this.classIndex,
+    required this.confidence,
+  });
+
+  final int classIndex;
+  final double confidence;
 }
 
 class _OnnxLabelRunner {
@@ -84,10 +131,10 @@ class _OnnxLabelRunner {
     }
   }
 
-  Future<int> classify(Float32List input) async {
+  Future<_OnnxClassification> classify(Float32List input) async {
     final session = _session;
     if (session == null) {
-      return -1;
+      return const _OnnxClassification(classIndex: -1, confidence: 0.0);
     }
 
     final tensor = OrtValueTensor.createTensorWithDataList(
@@ -101,13 +148,17 @@ class _OnnxLabelRunner {
     runOptions.release();
 
     final predictedIndex = _readPredictedClass(outputs);
+    final confidence = _readConfidence(outputs, predictedIndex);
     if (outputs != null) {
       for (final output in outputs) {
         output?.release();
       }
     }
 
-    return predictedIndex;
+    return _OnnxClassification(
+      classIndex: predictedIndex,
+      confidence: confidence,
+    );
   }
 
   int _readPredictedClass(List<OrtValue?>? outputs) {
@@ -131,6 +182,13 @@ class _OnnxLabelRunner {
     }
 
     return -1;
+  }
+
+  double _readConfidence(List<OrtValue?>? outputs, int predictedIndex) {
+    // Some ONNX Runtime Android builds expose sklearn probability maps as sparse
+    // values and crash when Dart reads output[1]. The class label output is
+    // enough for this app, so keep confidence neutral and avoid touching it.
+    return predictedIndex < 0 ? 0.0 : 1.0;
   }
 
   void dispose() {

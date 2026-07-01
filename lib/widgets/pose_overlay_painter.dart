@@ -5,12 +5,14 @@ class PoseOverlayPainter extends CustomPainter {
   PoseOverlayPainter({
     required this.pose,
     required this.imageSize,
+    required this.imageRotation,
     required this.isFrontCamera,
     required this.isGoodForm,
   });
 
   final Pose? pose;
   final Size? imageSize;
+  final InputImageRotation imageRotation;
   final bool isFrontCamera;
   final bool isGoodForm;
 
@@ -76,20 +78,43 @@ class PoseOverlayPainter extends CustomPainter {
     Size source,
     Size target,
   ) {
-    var x = landmark.x / source.width * target.width;
-    final y = landmark.y / source.height * target.height;
+    return Offset(
+      _translateX(landmark.x, source, target),
+      _translateY(landmark.y, source, target),
+    );
+  }
 
-    if (isFrontCamera) {
-      x = target.width - x;
+  double _translateX(double x, Size source, Size target) {
+    switch (imageRotation) {
+      case InputImageRotation.rotation90deg:
+        final translated = x * target.width / source.height;
+        return isFrontCamera ? target.width - translated : translated;
+      case InputImageRotation.rotation270deg:
+        final translated = target.width - x * target.width / source.height;
+        return isFrontCamera ? target.width - translated : translated;
+      case InputImageRotation.rotation0deg:
+      case InputImageRotation.rotation180deg:
+        final translated = x * target.width / source.width;
+        return isFrontCamera ? target.width - translated : translated;
     }
+  }
 
-    return Offset(x, y);
+  double _translateY(double y, Size source, Size target) {
+    switch (imageRotation) {
+      case InputImageRotation.rotation90deg:
+      case InputImageRotation.rotation270deg:
+        return y * target.height / source.width;
+      case InputImageRotation.rotation0deg:
+      case InputImageRotation.rotation180deg:
+        return y * target.height / source.height;
+    }
   }
 
   @override
   bool shouldRepaint(covariant PoseOverlayPainter oldDelegate) {
     return oldDelegate.pose != pose ||
         oldDelegate.imageSize != imageSize ||
+        oldDelegate.imageRotation != imageRotation ||
         oldDelegate.isFrontCamera != isFrontCamera ||
         oldDelegate.isGoodForm != isGoodForm;
   }

@@ -32,6 +32,16 @@ class PhaseModelMetadata {
     }
   }
 
+  double get topAngle {
+    final standingAngle = switch (exercise) {
+      ExerciseType.squat => thresholds['standing_knee_angle'] ?? 173.0,
+      ExerciseType.pushup => thresholds['standing_elbow_angle'] ?? 162.0,
+      ExerciseType.deadlift => thresholds['standing_hip_angle'] ?? 152.0,
+    };
+
+    return (standingAngle - 12.0).clamp(bottomAngle + 12.0, 180.0).toDouble();
+  }
+
   static Future<PhaseModelMetadata> load(ExerciseType exercise) async {
     final raw = await rootBundle.loadString(_metadataAssetPath(exercise));
     final jsonMap = json.decode(raw) as Map<String, dynamic>;

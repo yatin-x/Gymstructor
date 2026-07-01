@@ -15,7 +15,8 @@ pubspec.lock
 # Built application files
 *.apk
 *.ap_
-
+*.txt
+log.txt
 # Files for the ART/Dalvik VM
 *.dex
 

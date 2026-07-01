@@ -51,6 +51,13 @@ class InputImageConverter {
     );
   }
 
+  InputImageRotation? rotationFor({
+    required CameraDescription camera,
+    required CameraController controller,
+  }) {
+    return _rotationFor(camera, controller);
+  }
+
   InputImageRotation? _rotationFor(
     CameraDescription camera,
     CameraController controller,

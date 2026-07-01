@@ -20,6 +20,26 @@ import '../widgets/pose_overlay_painter.dart';
 
 enum _ExerciseMode { auto, squat, pushup, deadlift }
 
+enum _TrackerState {
+  detectingExercise,
+  exerciseDetected,
+  countingReps,
+}
+
+class _SmoothedExercisePrediction {
+  const _SmoothedExercisePrediction({
+    required this.exercise,
+    required this.confidence,
+    required this.count,
+    required this.isStable,
+  });
+
+  final ExerciseType exercise;
+  final double confidence;
+  final int count;
+  final bool isStable;
+}
+
 class SquatCounterScreen extends StatefulWidget {
   const SquatCounterScreen({super.key});
 
@@ -29,12 +49,19 @@ class SquatCounterScreen extends StatefulWidget {
 
 class _SquatCounterScreenState extends State<SquatCounterScreen>
     with WidgetsBindingObserver {
+  static const _exerciseWindowSize = 9;
+  static const _stableExerciseFrameCount = 6;
+  static const _stableExerciseConfidence = 0.58;
+  static const _bodyStableFrameCount = 8;
+  static const _bodyMovementTolerance = 0.06;
+  static const _autoLockExercise = false;
+
   final _angleCalculator = const AngleCalculator();
   final _formChecker = const FormChecker();
   final _inputImageConverter = const InputImageConverter();
   final _barCueDetector = BarCueDetector();
   final _phasePredictionBuffers = <ExerciseType, List<String>>{};
-  final _exercisePredictionBuffer = <ExerciseType>[];
+  final _exercisePredictionBuffer = <ExercisePrediction>[];
   final _barCueBuffer = <bool>[];
 
   CameraDescription? _camera;
@@ -46,6 +73,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
 
   Pose? _pose;
   Size? _imageSize;
+  InputImageRotation? _imageRotation;
   PoseFeatures? _features;
   FormFeedback _formFeedback = const FormFeedback(
     isGood: true,
@@ -54,11 +82,18 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
 
   String _status = 'Starting';
   String _phasePrediction = 'unknown';
-  ExerciseType _activeExercise = ExerciseType.squat;
+  double _smoothedExerciseConfidence = 0.0;
+  ExerciseType? _activeExercise;
+  ExerciseType? _detectedExercise;
+  ExerciseType? _lockedExercise;
   ExerciseType? _manualExercise;
+  _TrackerState _trackerState = _TrackerState.detectingExercise;
+  Offset? _lastBodyCenter;
+  bool _bodyReady = false;
   bool _isBusy = false;
   bool _isReady = false;
   int _frameIndex = 0;
+  int _bodyStableFrames = 0;
 
   @override
   void initState() {
@@ -124,6 +159,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         _repCounters[exercise] = RepCounter(
           exercise: exercise,
           bottomAngle: metadata.bottomAngle,
+          topAngle: metadata.topAngle,
         );
       }
 
@@ -162,7 +198,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
 
       setState(() {
         _isReady = true;
-        _status = 'Live';
+        _status = 'Detecting exercise';
       });
 
       await controller.startImageStream(_handleCameraImage);
@@ -200,6 +236,10 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       camera: camera,
       controller: controller,
     );
+    final imageRotation = _inputImageConverter.rotationFor(
+      camera: camera,
+      controller: controller,
+    );
     if (inputImage == null) {
       _setStatus('Camera format unsupported');
       return;
@@ -211,8 +251,11 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     }
 
     if (poses.isEmpty) {
+      _resetDetectionReadiness();
       setState(() {
         _pose = null;
+        _imageSize = null;
+        _imageRotation = imageRotation;
         _features = null;
         _status = 'No pose';
       });
@@ -220,28 +263,106 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     }
 
     final pose = poses.first;
+    final imageSize = _orientedImageSize(image);
     final features = _angleCalculator.fromPose(pose);
     if (features == null) {
+      _resetDetectionReadiness();
       setState(() {
         _pose = pose;
+        _imageSize = imageSize;
+        _imageRotation = imageRotation;
         _features = null;
         _status = 'Full body needed';
       });
       return;
     }
 
-    final hasBarbellCue = _smoothedBarCue(_barCueDetector.hasBarbell(image));
-    final exercise = await _resolveExercise(features, hasBarbellCue);
-    final classifier = _phaseClassifiers[exercise];
-    final repCounter = _repCounters[exercise];
-    if (classifier == null || repCounter == null) {
+    final bodyReady = _updateBodyReadiness(pose, imageSize);
+    if (!bodyReady && _manualExercise == null) {
+      _clearExerciseDetection();
+      _logPipeline(
+        rawExercise: null,
+        heuristicExercise: null,
+        guardedExercise: null,
+        smoothedExercise: null,
+        hasBarbellCue: false,
+        rawPhase: const PhasePrediction(label: 'unknown', confidence: 0.0),
+        phase: 'unknown',
+        reps: 0,
+      );
+      setState(() {
+        _pose = pose;
+        _imageSize = imageSize;
+        _imageRotation = imageRotation;
+        _features = features;
+        _activeExercise = null;
+        _phasePrediction = 'unknown';
+        _formFeedback = const FormFeedback(
+          isGood: true,
+          message: 'Stand still in frame',
+        );
+        _status = 'Stand still in frame';
+      });
       return;
     }
 
-    final rawPrediction = await classifier.classify(features);
-    final prediction = _smoothedPhasePrediction(exercise, rawPrediction);
-    final phase = repCounter.update(prediction, features);
-    final formFeedback = _formChecker.check(exercise, features, phase);
+    final hasBarbellCue = _smoothedBarCue(_barCueDetector.hasBarbell(image));
+    final rawExercise = await _exerciseClassifier?.classifyWithConfidence(
+      features,
+    );
+    final heuristicExercise = _heuristicExercise(features, hasBarbellCue);
+    final guardedExercise = _guardExercisePrediction(
+      rawExercise,
+      heuristicExercise,
+      features,
+      hasBarbellCue,
+    );
+    final smoothedExercise = _smoothedExercisePrediction(guardedExercise);
+    _applyTrackerState(smoothedExercise);
+
+    final countingExercise = _countingExercise;
+    var rawPhase = const PhasePrediction(label: 'unknown', confidence: 0.0);
+    var prediction = 'unknown';
+    var phase = 'unknown';
+    var reps = 0;
+    FormFeedback formFeedback = const FormFeedback(
+      isGood: true,
+      message: 'Lock exercise to count reps',
+    );
+
+    if (countingExercise != null) {
+      final classifier = _phaseClassifiers[countingExercise];
+      final repCounter = _repCounters[countingExercise];
+      if (classifier != null && repCounter != null) {
+        rawPhase = await classifier.classifyWithConfidence(features);
+        final guardedPhase = _guardPhasePrediction(
+          countingExercise,
+          rawPhase.label,
+          features,
+        );
+        prediction = _smoothedPhasePrediction(countingExercise, guardedPhase);
+        phase = repCounter.update(prediction, features);
+        reps = repCounter.reps;
+        formFeedback = _formChecker.check(countingExercise, features, phase);
+      }
+    }
+
+    final displayExercise = countingExercise ??
+        _lockedExercise ??
+        _detectedExercise ??
+        smoothedExercise?.exercise ??
+        _activeExercise;
+
+    _logPipeline(
+      rawExercise: rawExercise,
+      heuristicExercise: heuristicExercise,
+      guardedExercise: guardedExercise,
+      smoothedExercise: smoothedExercise,
+      hasBarbellCue: hasBarbellCue,
+      rawPhase: rawPhase,
+      phase: phase,
+      reps: reps,
+    );
 
     if (!mounted) {
       return;
@@ -249,81 +370,281 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
 
     setState(() {
       _pose = pose;
-      _imageSize = Size(image.width.toDouble(), image.height.toDouble());
+      _imageSize = imageSize;
+      _imageRotation = imageRotation;
       _features = features;
-      _activeExercise = exercise;
+      _activeExercise = displayExercise;
       _phasePrediction = prediction;
       _formFeedback = formFeedback;
-      _status = 'Live';
+      _status = _statusText();
     });
   }
 
-  Future<ExerciseType> _resolveExercise(
+  Size _orientedImageSize(CameraImage image) {
+    return Size(image.width.toDouble(), image.height.toDouble());
+  }
+
+  bool _updateBodyReadiness(Pose pose, Size imageSize) {
+    if (!_isBodyInsideFrame(pose, imageSize)) {
+      _resetDetectionReadiness();
+      return false;
+    }
+
+    final bodyCenter = _bodyCenter(pose);
+    if (bodyCenter == null) {
+      _resetDetectionReadiness();
+      return false;
+    }
+
+    final previousCenter = _lastBodyCenter;
+    _lastBodyCenter = bodyCenter;
+    if (previousCenter == null) {
+      _bodyStableFrames = 1;
+      _bodyReady = false;
+      return false;
+    }
+
+    final movement = (bodyCenter - previousCenter).distance;
+    final tolerance = imageSize.shortestSide * _bodyMovementTolerance;
+    if (movement <= tolerance) {
+      _bodyStableFrames += 1;
+    } else {
+      _bodyStableFrames = 1;
+      _clearExerciseDetection();
+    }
+
+    _bodyReady = _bodyStableFrames >= _bodyStableFrameCount;
+    return _bodyReady;
+  }
+
+  bool _isBodyInsideFrame(Pose pose, Size imageSize) {
+    final requiredTypes = [
+      PoseLandmarkType.leftShoulder,
+      PoseLandmarkType.rightShoulder,
+      PoseLandmarkType.leftHip,
+      PoseLandmarkType.rightHip,
+      PoseLandmarkType.leftKnee,
+      PoseLandmarkType.rightKnee,
+      PoseLandmarkType.leftAnkle,
+      PoseLandmarkType.rightAnkle,
+    ];
+
+    const margin = 0.12;
+    for (final type in requiredTypes) {
+      final landmark = pose.landmarks[type];
+      if (landmark == null || landmark.likelihood < 0.25) {
+        return false;
+      }
+      final x = landmark.x / imageSize.width;
+      final y = landmark.y / imageSize.height;
+      if (x < -margin || x > 1.0 + margin || y < -margin || y > 1.0 + margin) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  Offset? _bodyCenter(Pose pose) {
+    final leftShoulder = pose.landmarks[PoseLandmarkType.leftShoulder];
+    final rightShoulder = pose.landmarks[PoseLandmarkType.rightShoulder];
+    final leftHip = pose.landmarks[PoseLandmarkType.leftHip];
+    final rightHip = pose.landmarks[PoseLandmarkType.rightHip];
+    if (leftShoulder == null ||
+        rightShoulder == null ||
+        leftHip == null ||
+        rightHip == null) {
+      return null;
+    }
+
+    return Offset(
+      (leftShoulder.x + rightShoulder.x + leftHip.x + rightHip.x) / 4.0,
+      (leftShoulder.y + rightShoulder.y + leftHip.y + rightHip.y) / 4.0,
+    );
+  }
+
+  void _resetDetectionReadiness() {
+    _bodyReady = false;
+    _bodyStableFrames = 0;
+    _lastBodyCenter = null;
+    _clearExerciseDetection();
+  }
+
+  void _clearExerciseDetection() {
+    if (_manualExercise != null) {
+      return;
+    }
+    _exercisePredictionBuffer.clear();
+    _barCueBuffer.clear();
+    _detectedExercise = null;
+    _lockedExercise = null;
+    _activeExercise = null;
+    _smoothedExerciseConfidence = 0.0;
+    _trackerState = _TrackerState.detectingExercise;
+  }
+
+  ExerciseType? get _countingExercise {
+    if (_manualExercise != null) {
+      return _manualExercise;
+    }
+    if (_trackerState == _TrackerState.countingReps) {
+      return _lockedExercise;
+    }
+    return null;
+  }
+
+  ExercisePrediction? _guardExercisePrediction(
+    ExercisePrediction? prediction,
+    ExerciseType? heuristic,
     PoseFeatures features,
     bool hasBarbellCue,
-  ) async {
-    final manualExercise = _manualExercise;
-    if (manualExercise != null) {
-      return manualExercise;
+  ) {
+    final raw = prediction;
+    if (raw == null) {
+      return heuristic == null
+          ? null
+          : ExercisePrediction(exercise: heuristic, confidence: 0.62);
     }
-
-    final heuristic = _heuristicExercise(features, hasBarbellCue);
-    final modelPrediction = await _exerciseClassifier?.classify(features);
-    final ExerciseType candidate;
-    if (heuristic == ExerciseType.deadlift ||
-        (hasBarbellCue && modelPrediction == ExerciseType.deadlift)) {
-      candidate = ExerciseType.deadlift;
-    } else {
-      candidate = modelPrediction == ExerciseType.deadlift && !hasBarbellCue
-          ? heuristic ?? _activeExercise
-          : modelPrediction ?? heuristic ?? _activeExercise;
+    switch (raw.exercise) {
+      case ExerciseType.deadlift:
+        if (_isDeadliftSelectionGeometry(features, hasBarbellCue)) {
+          return raw;
+        }
+        return null;
+      case ExerciseType.pushup:
+        if (_isPushupGeometry(features)) {
+          return raw;
+        }
+        return null;
+      case ExerciseType.squat:
+        if (features.spineAngle > 65.0) {
+          return null;
+        }
+        return raw;
     }
-
-    return _smoothedExercisePrediction(candidate);
   }
 
   ExerciseType? _heuristicExercise(
     PoseFeatures features,
     bool hasBarbellCue,
   ) {
-    if (features.spineAngle > 70.0 && features.avgElbowAngle < 175.0) {
+    if (_isPushupGeometry(features)) {
       return ExerciseType.pushup;
     }
 
-    if (hasBarbellCue &&
-        features.spineAngle > 25.0 &&
-        features.avgHipAngle < 135.0 &&
-        features.avgKneeAngle > 105.0) {
+    if (_isDeadliftSelectionGeometry(features, hasBarbellCue)) {
       return ExerciseType.deadlift;
     }
 
-    if (_activeExercise == ExerciseType.deadlift &&
-        features.avgHipAngle > 125.0 &&
-        features.avgKneeAngle > 135.0) {
-      return ExerciseType.deadlift;
+    if (features.avgKneeAngle < 145.0 && features.spineAngle < 50.0) {
+      return ExerciseType.squat;
     }
 
     return null;
   }
 
-  ExerciseType _smoothedExercisePrediction(ExerciseType prediction) {
-    _exercisePredictionBuffer.add(prediction);
-    if (_exercisePredictionBuffer.length > 5) {
-      _exercisePredictionBuffer.removeAt(0);
-    }
+  bool _isPushupGeometry(PoseFeatures features) {
+    return features.spineAngle > 64.0 &&
+        features.avgKneeAngle > 130.0 &&
+        features.avgHipAngle > 130.0;
+  }
 
-    var best = _exercisePredictionBuffer.first;
-    var bestCount = 0;
-    for (final candidate in _exercisePredictionBuffer.toSet()) {
-      final count = _exercisePredictionBuffer
-          .where((item) => item == candidate)
-          .length;
-      if (count > bestCount) {
-        best = candidate;
-        bestCount = count;
+  bool _isDeadliftSelectionGeometry(
+    PoseFeatures features,
+    bool hasBarbellCue,
+  ) {
+    return hasBarbellCue &&
+        features.spineAngle >= 26.0 &&
+        features.avgHipAngle <= 140.0 &&
+        features.avgKneeAngle >= 112.0;
+  }
+
+  _SmoothedExercisePrediction? _smoothedExercisePrediction(
+    ExercisePrediction? prediction,
+  ) {
+    if (prediction != null && prediction.confidence >= 0.35) {
+      _exercisePredictionBuffer.add(prediction);
+      if (_exercisePredictionBuffer.length > _exerciseWindowSize) {
+        _exercisePredictionBuffer.removeAt(0);
       }
     }
-    return best;
+
+    if (_exercisePredictionBuffer.isEmpty) {
+      return null;
+    }
+
+    final scores = <ExerciseType, double>{};
+    final counts = <ExerciseType, int>{};
+    for (final item in _exercisePredictionBuffer) {
+      scores[item.exercise] = (scores[item.exercise] ?? 0.0) + item.confidence;
+      counts[item.exercise] = (counts[item.exercise] ?? 0) + 1;
+    }
+
+    var bestExercise = _exercisePredictionBuffer.last.exercise;
+    var bestScore = -1.0;
+    for (final entry in scores.entries) {
+      if (entry.value > bestScore) {
+        bestExercise = entry.key;
+        bestScore = entry.value;
+      }
+    }
+
+    final count = counts[bestExercise] ?? 0;
+    final totalScore = scores.values.fold(0.0, (sum, value) => sum + value);
+    final confidence = totalScore <= 0.0 ? 0.0 : bestScore / totalScore;
+    final stable = count >= _stableExerciseFrameCount &&
+        confidence >= _stableExerciseConfidence;
+    _smoothedExerciseConfidence = confidence;
+
+    return _SmoothedExercisePrediction(
+      exercise: bestExercise,
+      confidence: confidence,
+      count: count,
+      isStable: stable,
+    );
+  }
+
+  void _applyTrackerState(_SmoothedExercisePrediction? smoothed) {
+    if (_manualExercise != null) {
+      _lockedExercise = _manualExercise;
+      _detectedExercise = _manualExercise;
+      _trackerState = _TrackerState.countingReps;
+      return;
+    }
+
+    if (_trackerState == _TrackerState.countingReps) {
+      return;
+    }
+
+    if (smoothed != null && smoothed.isStable) {
+      _detectedExercise = smoothed.exercise;
+      _activeExercise = smoothed.exercise;
+      _trackerState = _TrackerState.exerciseDetected;
+      if (_autoLockExercise) {
+        _lockExercise(smoothed.exercise);
+      }
+    } else {
+      _detectedExercise = null;
+      _activeExercise = null;
+      _trackerState = _TrackerState.detectingExercise;
+    }
+  }
+
+  void _lockExercise(ExerciseType exercise) {
+    _lockedExercise = exercise;
+    _detectedExercise = exercise;
+    _activeExercise = exercise;
+    _trackerState = _TrackerState.countingReps;
+    _phasePredictionBuffers[exercise]?.clear();
+    _phasePrediction = 'unknown';
+  }
+
+  void _unlockExercise() {
+    _lockedExercise = null;
+    _detectedExercise = null;
+    _activeExercise = null;
+    _trackerState = _TrackerState.detectingExercise;
+    _exercisePredictionBuffer.clear();
+    _phasePrediction = 'unknown';
   }
 
   bool _smoothedBarCue(bool detected) {
@@ -334,6 +655,43 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
 
     final trueCount = _barCueBuffer.where((value) => value).length;
     return trueCount >= 3;
+  }
+
+  String _guardPhasePrediction(
+    ExerciseType exercise,
+    String rawPrediction,
+    PoseFeatures features,
+  ) {
+    switch (exercise) {
+      case ExerciseType.squat:
+        if (features.avgKneeAngle <= 118.0) {
+          return exercise.downLabel;
+        }
+        if (features.avgKneeAngle >= 150.0) {
+          return exercise.upLabel;
+        }
+        return rawPrediction.startsWith('squats_') ? rawPrediction : 'unknown';
+      case ExerciseType.pushup:
+        if (features.avgElbowAngle <= 110.0) {
+          return exercise.downLabel;
+        }
+        if (features.avgElbowAngle >= 145.0) {
+          return exercise.upLabel;
+        }
+        return rawPrediction.startsWith('pushups_') ? rawPrediction : 'unknown';
+      case ExerciseType.deadlift:
+        if (features.avgHipAngle <= 98.0 && features.spineAngle >= 20.0) {
+          return exercise.downLabel;
+        }
+        if (features.avgHipAngle >= 142.0 &&
+            features.avgKneeAngle >= 125.0 &&
+            features.spineAngle <= 35.0) {
+          return exercise.upLabel;
+        }
+        return rawPrediction.startsWith('deadlift_')
+            ? rawPrediction
+            : 'unknown';
+    }
   }
 
   String _smoothedPhasePrediction(
@@ -366,10 +724,33 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
 
   void _resetCounter() {
     setState(() {
-      _repCounters[_activeExercise]?.reset();
-      _phasePredictionBuffers[_activeExercise]?.clear();
+      final exercise = _countingExercise ?? _activeExercise;
+      _repCounters[exercise]?.reset();
+      _phasePredictionBuffers[exercise]?.clear();
       _phasePrediction = 'unknown';
+      if (_manualExercise == null) {
+        _lockedExercise = null;
+        _detectedExercise = null;
+        _trackerState = _TrackerState.detectingExercise;
+        _exercisePredictionBuffer.clear();
+      }
       _formFeedback = const FormFeedback(isGood: true, message: 'Ready');
+    });
+  }
+
+  void _toggleExerciseLock() {
+    setState(() {
+      final lockedExercise = _countingExercise;
+      if (lockedExercise != null) {
+        _manualExercise = null;
+        _unlockExercise();
+        return;
+      }
+
+      final detectedExercise = _detectedExercise;
+      if (detectedExercise != null) {
+        _lockExercise(detectedExercise);
+      }
     });
   }
 
@@ -378,19 +759,35 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       switch (mode) {
         case _ExerciseMode.auto:
           _manualExercise = null;
+          _lockedExercise = null;
+          _detectedExercise = null;
+          _activeExercise = null;
+          _trackerState = _TrackerState.detectingExercise;
         case _ExerciseMode.squat:
           _manualExercise = ExerciseType.squat;
+          _lockedExercise = ExerciseType.squat;
+          _detectedExercise = ExerciseType.squat;
           _activeExercise = ExerciseType.squat;
+          _trackerState = _TrackerState.countingReps;
         case _ExerciseMode.pushup:
           _manualExercise = ExerciseType.pushup;
+          _lockedExercise = ExerciseType.pushup;
+          _detectedExercise = ExerciseType.pushup;
           _activeExercise = ExerciseType.pushup;
+          _trackerState = _TrackerState.countingReps;
         case _ExerciseMode.deadlift:
           _manualExercise = ExerciseType.deadlift;
+          _lockedExercise = ExerciseType.deadlift;
+          _detectedExercise = ExerciseType.deadlift;
           _activeExercise = ExerciseType.deadlift;
+          _trackerState = _TrackerState.countingReps;
       }
       _exercisePredictionBuffer.clear();
       _barCueBuffer.clear();
-      _phasePredictionBuffers[_activeExercise]?.clear();
+      _phasePredictionBuffers.clear();
+      for (final counter in _repCounters.values) {
+        counter.reset();
+      }
       _phasePrediction = 'unknown';
       _formFeedback = const FormFeedback(isGood: true, message: 'Ready');
     });
@@ -409,6 +806,73 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       case ExerciseType.deadlift:
         return _ExerciseMode.deadlift;
     }
+  }
+
+  String _statusText() {
+    switch (_trackerState) {
+      case _TrackerState.detectingExercise:
+        return 'Detecting exercise';
+      case _TrackerState.exerciseDetected:
+        final exercise = _detectedExercise;
+        return exercise == null
+            ? 'Detecting exercise'
+            : 'Exercise Detected: ${exercise.displayName}';
+      case _TrackerState.countingReps:
+        final exercise = _countingExercise;
+        return exercise == null
+            ? 'Lock exercise to count reps'
+            : 'Locked: ${exercise.displayName}';
+    }
+  }
+
+  void _logPipeline({
+    required ExercisePrediction? rawExercise,
+    required ExerciseType? heuristicExercise,
+    required ExercisePrediction? guardedExercise,
+    required _SmoothedExercisePrediction? smoothedExercise,
+    required bool hasBarbellCue,
+    required PhasePrediction rawPhase,
+    required String phase,
+    required int reps,
+  }) {
+    if (_frameIndex % 15 != 0) {
+      return;
+    }
+
+    final locked = _countingExercise?.displayName ?? 'none';
+    final rawExerciseText =
+        rawExercise == null ? 'unknown' : rawExercise.exercise.displayName;
+    final rawConfidence = rawExercise?.confidence ?? 0.0;
+    final heuristicText = heuristicExercise?.displayName ?? 'none';
+    final guardedText = guardedExercise == null
+        ? 'ignored'
+        : guardedExercise.exercise.displayName;
+    final smoothedText = smoothedExercise == null
+        ? 'unknown'
+        : smoothedExercise.exercise.displayName;
+    final smoothedCount = smoothedExercise?.count ?? 0;
+    final smoothedConfidence =
+        smoothedExercise?.confidence ?? _smoothedExerciseConfidence;
+    final bufferText = _exercisePredictionBuffer
+        .map((item) => item.exercise.shortName)
+        .join(',');
+    final stableText = smoothedExercise?.isStable == true
+        ? smoothedExercise!.exercise.displayName
+        : 'none';
+    final activeText = _activeExercise?.displayName ?? 'none';
+    final lockedText = _lockedExercise?.displayName ?? 'none';
+    debugPrint(
+      'PIPELINE state=${_trackerState.name} '
+      'rawExercise=$rawExerciseText rawConf=${rawConfidence.toStringAsFixed(2)} '
+      'heuristic=$heuristicText '
+      'guardedExercise=$guardedText '
+      'smoothedExercise=$smoothedText smoothConf=${smoothedConfidence.toStringAsFixed(2)} '
+      'smoothCount=$smoothedCount '
+      'buffer=[$bufferText] stable=$stableText active=$activeText '
+      'locked=$lockedText counting=$locked rawPhase=${rawPhase.label} '
+      'phaseConf=${rawPhase.confidence.toStringAsFixed(2)} '
+      'stage=$phase reps=$reps bar=$hasBarbellCue',
+    );
   }
 
   void _setStatus(String status) {
@@ -437,6 +901,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
                     painter: PoseOverlayPainter(
                       pose: _pose,
                       imageSize: _imageSize,
+                      imageRotation:
+                          _imageRotation ?? InputImageRotation.rotation0deg,
                       isFrontCamera:
                           _camera?.lensDirection == CameraLensDirection.front,
                       isGoodForm: _formFeedback.isGood,
@@ -447,13 +913,20 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
                     right: 12,
                     top: 12,
                     child: _TopBar(
-                      reps: _repCounters[_activeExercise]?.reps ?? 0,
+                      reps: _repCounters[_countingExercise ?? _activeExercise]
+                              ?.reps ??
+                          0,
                       exercise: _activeExercise,
                       prediction: _phasePrediction,
                       bottomReached:
-                          _repCounters[_activeExercise]?.bottomReached ??
+                          _repCounters[_countingExercise ?? _activeExercise]
+                                  ?.bottomReached ??
                               false,
                       selectedMode: _selectedMode,
+                      isLocked: _countingExercise != null,
+                      canLock: _countingExercise != null ||
+                          _detectedExercise != null,
+                      onLockToggle: _toggleExerciseLock,
                       onModeChanged: _setExerciseMode,
                       onReset: _resetCounter,
                     ),
@@ -510,15 +983,21 @@ class _TopBar extends StatelessWidget {
     required this.prediction,
     required this.bottomReached,
     required this.selectedMode,
+    required this.isLocked,
+    required this.canLock,
+    required this.onLockToggle,
     required this.onModeChanged,
     required this.onReset,
   });
 
   final int reps;
-  final ExerciseType exercise;
+  final ExerciseType? exercise;
   final String prediction;
   final bool bottomReached;
   final _ExerciseMode selectedMode;
+  final bool isLocked;
+  final bool canLock;
+  final VoidCallback onLockToggle;
   final ValueChanged<_ExerciseMode> onModeChanged;
   final VoidCallback onReset;
 
@@ -541,7 +1020,7 @@ class _TopBar extends StatelessWidget {
                       alignment: Alignment.centerLeft,
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        '${exercise.displayName.toUpperCase()} $reps',
+                        '${exercise?.displayName.toUpperCase() ?? 'NO EXERCISE'} $reps',
                         style: const TextStyle(
                           fontSize: 34,
                           fontWeight: FontWeight.w800,
@@ -553,6 +1032,11 @@ class _TopBar extends StatelessWidget {
                   _PhasePill(
                     label: bottomReached ? 'BOTTOM' : prediction,
                     active: bottomReached || prediction != 'unknown',
+                  ),
+                  IconButton(
+                    tooltip: isLocked ? 'Unlock' : 'Lock detected exercise',
+                    onPressed: canLock ? onLockToggle : null,
+                    icon: Icon(isLocked ? Icons.lock : Icons.lock_open),
                   ),
                   IconButton(
                     tooltip: 'Reset',
@@ -659,7 +1143,7 @@ class _BottomBar extends StatelessWidget {
   });
 
   final String status;
-  final ExerciseType exercise;
+  final ExerciseType? exercise;
   final FormFeedback feedback;
   final PoseFeatures? features;
 
@@ -743,6 +1227,10 @@ class _BottomBar extends StatelessWidget {
         return 'HIP ${currentFeatures.avgHipAngle.toStringAsFixed(0)}  '
             'KNEE ${currentFeatures.avgKneeAngle.toStringAsFixed(0)}  '
             'SPINE ${currentFeatures.spineAngle.toStringAsFixed(0)}';
+      case null:
+        return 'KNEE ${currentFeatures.avgKneeAngle.toStringAsFixed(0)}  '
+            'ELBOW ${currentFeatures.avgElbowAngle.toStringAsFixed(0)}  '
+            'HIP ${currentFeatures.avgHipAngle.toStringAsFixed(0)}';
     }
   }
 }

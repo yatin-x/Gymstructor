@@ -21,6 +21,7 @@ void main() {
     final counter = RepCounter(
       exercise: ExerciseType.squat,
       bottomAngle: 126,
+      topAngle: 160,
     );
     const top = PoseFeatures(
       leftKneeAngle: 170,
@@ -74,10 +75,61 @@ void main() {
     expect(counter.bottomReached, isFalse);
   });
 
+  test('rep counter ignores small upward movement after bottom', () {
+    final counter = RepCounter(
+      exercise: ExerciseType.squat,
+      bottomAngle: 126,
+      topAngle: 160,
+    );
+    const bottom = PoseFeatures(
+      leftKneeAngle: 120,
+      rightKneeAngle: 120,
+      leftHipAngle: 85,
+      rightHipAngle: 85,
+      leftElbowAngle: 170,
+      rightElbowAngle: 170,
+      leftShoulderAngle: 90,
+      rightShoulderAngle: 90,
+      spineAngle: 20,
+      avgKneeAngle: 120,
+      kneeSymmetry: 0,
+      avgHipAngle: 85,
+      hipSymmetry: 0,
+      avgElbowAngle: 170,
+      elbowSymmetry: 0,
+      landmarkValues: {},
+    );
+    const partialRise = PoseFeatures(
+      leftKneeAngle: 138,
+      rightKneeAngle: 138,
+      leftHipAngle: 112,
+      rightHipAngle: 112,
+      leftElbowAngle: 170,
+      rightElbowAngle: 170,
+      leftShoulderAngle: 90,
+      rightShoulderAngle: 90,
+      spineAngle: 18,
+      avgKneeAngle: 138,
+      kneeSymmetry: 0,
+      avgHipAngle: 112,
+      hipSymmetry: 0,
+      avgElbowAngle: 170,
+      elbowSymmetry: 0,
+      landmarkValues: {},
+    );
+
+    counter.update('squats_down', bottom);
+    counter.update('squats_up', partialRise);
+
+    expect(counter.reps, 0);
+    expect(counter.bottomReached, isTrue);
+  });
+
   test('deadlift rep counter waits for hinge then stand', () {
     final counter = RepCounter(
       exercise: ExerciseType.deadlift,
       bottomAngle: 80,
+      topAngle: 140,
     );
     const standing = PoseFeatures(
       leftKneeAngle: 172,

@@ -12,6 +12,7 @@ import '../camera/input_image_converter.dart';
 import '../camera/bar_cue_detector.dart';
 import '../logic/exercise_type.dart';
 import '../logic/form_checker.dart';
+import '../logic/pose_correction.dart';
 import '../logic/rep_counter.dart';
 import '../ml/angle_calculator.dart';
 import '../ml/model_metadata.dart';
@@ -58,6 +59,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
 
   final _angleCalculator = const AngleCalculator();
   final _formChecker = const FormChecker();
+  final _poseCorrector = const PoseCorrector();
   final _inputImageConverter = const InputImageConverter();
   final _barCueDetector = BarCueDetector();
   final _phasePredictionBuffers = <ExerciseType, List<String>>{};
@@ -75,6 +77,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
   Size? _imageSize;
   InputImageRotation? _imageRotation;
   PoseFeatures? _features;
+  PoseCorrection _poseCorrection = const PoseCorrection.none();
+  Map<PoseLandmarkType, Offset> _smoothedCorrectedLandmarks = {};
   FormFeedback _formFeedback = const FormFeedback(
     isGood: true,
     message: 'Ready',
@@ -257,6 +261,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         _imageSize = null;
         _imageRotation = imageRotation;
         _features = null;
+        _poseCorrection = const PoseCorrection.none();
+        _smoothedCorrectedLandmarks = {};
         _status = 'No pose';
       });
       return;
@@ -272,6 +278,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         _imageSize = imageSize;
         _imageRotation = imageRotation;
         _features = null;
+        _poseCorrection = const PoseCorrection.none();
+        _smoothedCorrectedLandmarks = {};
         _status = 'Full body needed';
       });
       return;
@@ -295,6 +303,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         _imageSize = imageSize;
         _imageRotation = imageRotation;
         _features = features;
+        _poseCorrection = const PoseCorrection.none();
+        _smoothedCorrectedLandmarks = {};
         _activeExercise = null;
         _phasePrediction = 'unknown';
         _formFeedback = const FormFeedback(
@@ -329,6 +339,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       isGood: true,
       message: 'Lock exercise to count reps',
     );
+    var poseCorrection = const PoseCorrection.none();
 
     if (countingExercise != null) {
       final classifier = _phaseClassifiers[countingExercise];
@@ -344,13 +355,25 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         phase = repCounter.update(prediction, features);
         reps = repCounter.reps;
         formFeedback = _formChecker.check(countingExercise, features, phase);
+        poseCorrection = _poseCorrector.evaluate(
+          exercise: countingExercise,
+          pose: pose,
+          features: features,
+          phase: phase,
+        );
       }
     }
 
+    poseCorrection = poseCorrection.withLandmarks(
+      _smoothCorrectedLandmarks(poseCorrection.correctedLandmarks),
+    );
+
+    final stableExercise =
+        smoothedExercise?.isStable == true ? smoothedExercise!.exercise : null;
     final displayExercise = countingExercise ??
         _lockedExercise ??
         _detectedExercise ??
-        smoothedExercise?.exercise ??
+        stableExercise ??
         _activeExercise;
 
     _logPipeline(
@@ -373,6 +396,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       _imageSize = imageSize;
       _imageRotation = imageRotation;
       _features = features;
+      _poseCorrection = poseCorrection;
       _activeExercise = displayExercise;
       _phasePrediction = prediction;
       _formFeedback = formFeedback;
@@ -479,7 +503,28 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     _lockedExercise = null;
     _activeExercise = null;
     _smoothedExerciseConfidence = 0.0;
+    _poseCorrection = const PoseCorrection.none();
+    _smoothedCorrectedLandmarks = {};
     _trackerState = _TrackerState.detectingExercise;
+  }
+
+  Map<PoseLandmarkType, Offset> _smoothCorrectedLandmarks(
+    Map<PoseLandmarkType, Offset> target,
+  ) {
+    if (target.isEmpty) {
+      _smoothedCorrectedLandmarks = {};
+      return const {};
+    }
+
+    final smoothed = <PoseLandmarkType, Offset>{};
+    for (final entry in target.entries) {
+      final previous = _smoothedCorrectedLandmarks[entry.key];
+      smoothed[entry.key] = previous == null
+          ? entry.value
+          : Offset.lerp(previous, entry.value, 0.35)!;
+    }
+    _smoothedCorrectedLandmarks = smoothed;
+    return smoothed;
   }
 
   ExerciseType? get _countingExercise {
@@ -735,6 +780,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         _exercisePredictionBuffer.clear();
       }
       _formFeedback = const FormFeedback(isGood: true, message: 'Ready');
+      _poseCorrection = const PoseCorrection.none();
+      _smoothedCorrectedLandmarks = {};
     });
   }
 
@@ -790,6 +837,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       }
       _phasePrediction = 'unknown';
       _formFeedback = const FormFeedback(isGood: true, message: 'Ready');
+      _poseCorrection = const PoseCorrection.none();
+      _smoothedCorrectedLandmarks = {};
     });
   }
 
@@ -903,6 +952,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
                       imageSize: _imageSize,
                       imageRotation:
                           _imageRotation ?? InputImageRotation.rotation0deg,
+                      correctedLandmarks:
+                          _poseCorrection.correctedLandmarks,
                       isFrontCamera:
                           _camera?.lensDirection == CameraLensDirection.front,
                       isGoodForm: _formFeedback.isGood,
@@ -939,6 +990,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
                       status: _status,
                       exercise: _activeExercise,
                       feedback: _formFeedback,
+                      correction: _poseCorrection,
                       features: _features,
                     ),
                   ),
@@ -1139,17 +1191,22 @@ class _BottomBar extends StatelessWidget {
     required this.status,
     required this.exercise,
     required this.feedback,
+    required this.correction,
     required this.features,
   });
 
   final String status;
   final ExerciseType? exercise;
   final FormFeedback feedback;
+  final PoseCorrection correction;
   final PoseFeatures? features;
 
   @override
   Widget build(BuildContext context) {
     final featureText = _featureText();
+    final correctionText = correction.issues.map(_issueText).toSet().join(
+          '  |  ',
+        );
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
@@ -1190,6 +1247,18 @@ class _BottomBar extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
+              if (correctionText.isNotEmpty) ...[
+                Text(
+                  correctionText,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Color(0xFFB8FFCC),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
               Text(
                 featureText,
                 maxLines: 1,
@@ -1231,6 +1300,36 @@ class _BottomBar extends StatelessWidget {
         return 'KNEE ${currentFeatures.avgKneeAngle.toStringAsFixed(0)}  '
             'ELBOW ${currentFeatures.avgElbowAngle.toStringAsFixed(0)}  '
             'HIP ${currentFeatures.avgHipAngle.toStringAsFixed(0)}';
+    }
+  }
+
+  String _issueText(PoseCorrectionIssue issue) {
+    final joints = issue.joints.map(_jointName).toSet().join('/');
+    return joints.isEmpty ? issue.message : '$joints: ${issue.message}';
+  }
+
+  String _jointName(PoseLandmarkType joint) {
+    switch (joint) {
+      case PoseLandmarkType.leftShoulder:
+      case PoseLandmarkType.rightShoulder:
+        return 'Shoulders';
+      case PoseLandmarkType.leftElbow:
+      case PoseLandmarkType.rightElbow:
+        return 'Elbows';
+      case PoseLandmarkType.leftWrist:
+      case PoseLandmarkType.rightWrist:
+        return 'Wrists';
+      case PoseLandmarkType.leftHip:
+      case PoseLandmarkType.rightHip:
+        return 'Hips';
+      case PoseLandmarkType.leftKnee:
+      case PoseLandmarkType.rightKnee:
+        return 'Knees';
+      case PoseLandmarkType.leftAnkle:
+      case PoseLandmarkType.rightAnkle:
+        return 'Ankles';
+      default:
+        return '';
     }
   }
 }

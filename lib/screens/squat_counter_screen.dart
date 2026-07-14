@@ -14,10 +14,12 @@ import '../logic/exercise_type.dart';
 import '../logic/form_checker.dart';
 import '../logic/pose_correction.dart';
 import '../logic/rep_counter.dart';
+import '../logic/skeleton_generation.dart';
 import '../ml/angle_calculator.dart';
 import '../ml/model_metadata.dart';
 import '../ml/pose_classifiers.dart';
 import '../widgets/pose_overlay_painter.dart';
+import '../widgets/skeleton_review_painter.dart';
 
 enum _ExerciseMode { auto, squat, pushup, deadlift }
 
@@ -41,6 +43,26 @@ class _SmoothedExercisePrediction {
   final bool isStable;
 }
 
+class _ExerciseReviewFrame {
+  const _ExerciseReviewFrame({
+    required this.exercise,
+    required this.userLandmarks,
+    required this.correctLandmarks,
+    required this.imageSize,
+    required this.imageRotation,
+    required this.phase,
+    required this.issues,
+  });
+
+  final ExerciseType exercise;
+  final Map<PoseLandmarkType, Offset> userLandmarks;
+  final Map<PoseLandmarkType, Offset> correctLandmarks;
+  final Size imageSize;
+  final InputImageRotation imageRotation;
+  final String phase;
+  final List<String> issues;
+}
+
 class SquatCounterScreen extends StatefulWidget {
   const SquatCounterScreen({super.key});
 
@@ -59,7 +81,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
 
   final _angleCalculator = const AngleCalculator();
   final _formChecker = const FormChecker();
-  final _poseCorrector = const PoseCorrector();
+  final _skeletonGenerator = const LocalCorrectFormSkeletonGenerator();
   final _inputImageConverter = const InputImageConverter();
   final _barCueDetector = BarCueDetector();
   final _phasePredictionBuffers = <ExerciseType, List<String>>{};
@@ -79,6 +101,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
   PoseFeatures? _features;
   PoseCorrection _poseCorrection = const PoseCorrection.none();
   Map<PoseLandmarkType, Offset> _smoothedCorrectedLandmarks = {};
+  final _reviewCandidates = <_ExerciseReviewFrame>[];
+  _ExerciseReviewFrame? _completedReviewFrame;
   FormFeedback _formFeedback = const FormFeedback(
     isGood: true,
     message: 'Ready',
@@ -335,6 +359,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     var prediction = 'unknown';
     var phase = 'unknown';
     var reps = 0;
+    var repCompleted = false;
     FormFeedback formFeedback = const FormFeedback(
       isGood: true,
       message: 'Lock exercise to count reps',
@@ -345,6 +370,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       final classifier = _phaseClassifiers[countingExercise];
       final repCounter = _repCounters[countingExercise];
       if (classifier != null && repCounter != null) {
+        final previousReps = repCounter.reps;
         rawPhase = await classifier.classifyWithConfidence(features);
         final guardedPhase = _guardPhasePrediction(
           countingExercise,
@@ -354,12 +380,15 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         prediction = _smoothedPhasePrediction(countingExercise, guardedPhase);
         phase = repCounter.update(prediction, features);
         reps = repCounter.reps;
+        repCompleted = reps > previousReps;
         formFeedback = _formChecker.check(countingExercise, features, phase);
-        poseCorrection = _poseCorrector.evaluate(
-          exercise: countingExercise,
-          pose: pose,
-          features: features,
-          phase: phase,
+        poseCorrection = await _skeletonGenerator.generate(
+          SkeletonGenerationRequest(
+            exercise: countingExercise,
+            pose: pose,
+            features: features,
+            phase: phase,
+          ),
         );
       }
     }
@@ -367,6 +396,17 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     poseCorrection = poseCorrection.withLandmarks(
       _smoothCorrectedLandmarks(poseCorrection.correctedLandmarks),
     );
+    if (countingExercise != null) {
+      _captureReviewFrame(
+        exercise: countingExercise,
+        pose: pose,
+        imageSize: imageSize,
+        imageRotation: imageRotation ?? InputImageRotation.rotation0deg,
+        phase: phase,
+        correction: poseCorrection,
+        repCompleted: repCompleted,
+      );
+    }
 
     final stableExercise =
         smoothedExercise?.isStable == true ? smoothedExercise!.exercise : null;
@@ -506,6 +546,109 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     _poseCorrection = const PoseCorrection.none();
     _smoothedCorrectedLandmarks = {};
     _trackerState = _TrackerState.detectingExercise;
+  }
+
+  void _clearExerciseReview() {
+    _reviewCandidates.clear();
+    _completedReviewFrame = null;
+  }
+
+  void _captureReviewFrame({
+    required ExerciseType exercise,
+    required Pose pose,
+    required Size imageSize,
+    required InputImageRotation imageRotation,
+    required String phase,
+    required PoseCorrection correction,
+    required bool repCompleted,
+  }) {
+    final shouldCapture =
+        correction.issues.isNotEmpty || phase == 'down' || repCompleted;
+    if (!shouldCapture) {
+      return;
+    }
+
+    final userLandmarks = _poseLandmarkOffsets(pose);
+    if (userLandmarks.isEmpty) {
+      return;
+    }
+
+    final correctLandmarks = correction.correctedLandmarks.isEmpty
+        ? userLandmarks
+        : correction.correctedLandmarks;
+    final frame = _ExerciseReviewFrame(
+      exercise: exercise,
+      userLandmarks: Map.unmodifiable(userLandmarks),
+      correctLandmarks: Map.unmodifiable(correctLandmarks),
+      imageSize: imageSize,
+      imageRotation: imageRotation,
+      phase: phase,
+      issues: correction.issues.map(_correctionIssueText).toList(),
+    );
+
+    _reviewCandidates.add(frame);
+    if (_reviewCandidates.length > 18) {
+      _reviewCandidates.removeAt(0);
+    }
+
+    if (repCompleted) {
+      _completedReviewFrame = _bestReviewFrame(frame);
+      _reviewCandidates.clear();
+    }
+  }
+
+  _ExerciseReviewFrame _bestReviewFrame(_ExerciseReviewFrame fallback) {
+    for (final frame in _reviewCandidates.reversed) {
+      if (frame.issues.isNotEmpty) {
+        return frame;
+      }
+    }
+    for (final frame in _reviewCandidates.reversed) {
+      if (frame.phase == 'down') {
+        return frame;
+      }
+    }
+    return fallback;
+  }
+
+  Map<PoseLandmarkType, Offset> _poseLandmarkOffsets(Pose pose) {
+    final points = <PoseLandmarkType, Offset>{};
+    for (final entry in pose.landmarks.entries) {
+      if (entry.value.likelihood >= 0.25) {
+        points[entry.key] = Offset(entry.value.x, entry.value.y);
+      }
+    }
+    return points;
+  }
+
+  String _correctionIssueText(PoseCorrectionIssue issue) {
+    final joints = issue.joints.map(_jointName).toSet().join('/');
+    return joints.isEmpty ? issue.message : '$joints: ${issue.message}';
+  }
+
+  String _jointName(PoseLandmarkType joint) {
+    switch (joint) {
+      case PoseLandmarkType.leftShoulder:
+      case PoseLandmarkType.rightShoulder:
+        return 'Shoulders';
+      case PoseLandmarkType.leftElbow:
+      case PoseLandmarkType.rightElbow:
+        return 'Elbows';
+      case PoseLandmarkType.leftWrist:
+      case PoseLandmarkType.rightWrist:
+        return 'Wrists';
+      case PoseLandmarkType.leftHip:
+      case PoseLandmarkType.rightHip:
+        return 'Hips';
+      case PoseLandmarkType.leftKnee:
+      case PoseLandmarkType.rightKnee:
+        return 'Knees';
+      case PoseLandmarkType.leftAnkle:
+      case PoseLandmarkType.rightAnkle:
+        return 'Ankles';
+      default:
+        return '';
+    }
   }
 
   Map<PoseLandmarkType, Offset> _smoothCorrectedLandmarks(
@@ -690,6 +833,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     _trackerState = _TrackerState.detectingExercise;
     _exercisePredictionBuffer.clear();
     _phasePrediction = 'unknown';
+    _clearExerciseReview();
   }
 
   bool _smoothedBarCue(bool detected) {
@@ -782,6 +926,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       _formFeedback = const FormFeedback(isGood: true, message: 'Ready');
       _poseCorrection = const PoseCorrection.none();
       _smoothedCorrectedLandmarks = {};
+      _clearExerciseReview();
     });
   }
 
@@ -839,6 +984,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       _formFeedback = const FormFeedback(isGood: true, message: 'Ready');
       _poseCorrection = const PoseCorrection.none();
       _smoothedCorrectedLandmarks = {};
+      _clearExerciseReview();
     });
   }
 
@@ -855,6 +1001,85 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       case ExerciseType.deadlift:
         return _ExerciseMode.deadlift;
     }
+  }
+
+  void _showExerciseReview() {
+    final frame = _completedReviewFrame;
+    if (frame == null) {
+      return;
+    }
+
+    final issueText = frame.issues.isEmpty
+        ? 'Good form: the correct skeleton overlaps your skeleton.'
+        : frame.issues.join('  |  ');
+
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF101010),
+      showDragHandle: true,
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${frame.exercise.displayName} Review',
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    const _LegendDot(
+                      color: Color(0xFFFF4D4D),
+                      label: 'You',
+                    ),
+                    const SizedBox(width: 12),
+                    const _LegendDot(
+                      color: Color(0xFF2EE66B),
+                      label: 'Correct',
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: ColoredBox(
+                      color: Colors.black,
+                      child: CustomPaint(
+                        painter: SkeletonReviewPainter(
+                          userLandmarks: frame.userLandmarks,
+                          correctLandmarks: frame.correctLandmarks,
+                          imageSize: frame.imageSize,
+                          imageRotation: frame.imageRotation,
+                        ),
+                        child: const SizedBox.expand(),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  issueText,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Color(0xFFB8FFCC),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   String _statusText() {
@@ -954,8 +1179,6 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
                           _imageRotation ?? InputImageRotation.rotation0deg,
                       correctedLandmarks:
                           _poseCorrection.correctedLandmarks,
-                      isFrontCamera:
-                          _camera?.lensDirection == CameraLensDirection.front,
                       isGoodForm: _formFeedback.isGood,
                     ),
                   ),
@@ -977,7 +1200,9 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
                       isLocked: _countingExercise != null,
                       canLock: _countingExercise != null ||
                           _detectedExercise != null,
+                      canReview: _completedReviewFrame != null,
                       onLockToggle: _toggleExerciseLock,
+                      onReview: _showExerciseReview,
                       onModeChanged: _setExerciseMode,
                       onReset: _resetCounter,
                     ),
@@ -1028,6 +1253,35 @@ class _LoadingView extends StatelessWidget {
   }
 }
 
+class _LegendDot extends StatelessWidget {
+  const _LegendDot({
+    required this.color,
+    required this.label,
+  });
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 5),
+        Text(label),
+      ],
+    );
+  }
+}
+
 class _TopBar extends StatelessWidget {
   const _TopBar({
     required this.reps,
@@ -1037,7 +1291,9 @@ class _TopBar extends StatelessWidget {
     required this.selectedMode,
     required this.isLocked,
     required this.canLock,
+    required this.canReview,
     required this.onLockToggle,
+    required this.onReview,
     required this.onModeChanged,
     required this.onReset,
   });
@@ -1049,7 +1305,9 @@ class _TopBar extends StatelessWidget {
   final _ExerciseMode selectedMode;
   final bool isLocked;
   final bool canLock;
+  final bool canReview;
   final VoidCallback onLockToggle;
+  final VoidCallback onReview;
   final ValueChanged<_ExerciseMode> onModeChanged;
   final VoidCallback onReset;
 
@@ -1089,6 +1347,11 @@ class _TopBar extends StatelessWidget {
                     tooltip: isLocked ? 'Unlock' : 'Lock detected exercise',
                     onPressed: canLock ? onLockToggle : null,
                     icon: Icon(isLocked ? Icons.lock : Icons.lock_open),
+                  ),
+                  IconButton(
+                    tooltip: 'Review last rep',
+                    onPressed: canReview ? onReview : null,
+                    icon: const Icon(Icons.rate_review),
                   ),
                   IconButton(
                     tooltip: 'Reset',

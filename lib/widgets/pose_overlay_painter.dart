@@ -7,7 +7,6 @@ class PoseOverlayPainter extends CustomPainter {
     required this.imageSize,
     required this.imageRotation,
     required this.correctedLandmarks,
-    required this.isFrontCamera,
     required this.isGoodForm,
   });
 
@@ -15,7 +14,6 @@ class PoseOverlayPainter extends CustomPainter {
   final Size? imageSize;
   final InputImageRotation imageRotation;
   final Map<PoseLandmarkType, Offset> correctedLandmarks;
-  final bool isFrontCamera;
   final bool isGoodForm;
 
   static const _connections = <(PoseLandmarkType, PoseLandmarkType)>[
@@ -130,24 +128,52 @@ class PoseOverlayPainter extends CustomPainter {
     Size source,
     Size target,
   ) {
+    final displaySource = switch (imageRotation) {
+      InputImageRotation.rotation90deg ||
+      InputImageRotation.rotation270deg =>
+        Size(source.height, source.width),
+      InputImageRotation.rotation0deg ||
+      InputImageRotation.rotation180deg =>
+        source,
+    };
+    final fittedRect = _fittedPreviewRect(displaySource, target);
     return Offset(
-      _translateX(point.dx, source, target),
-      _translateY(point.dy, source, target),
+      fittedRect.left + _translateX(point.dx, source, fittedRect.size),
+      fittedRect.top + _translateY(point.dy, source, fittedRect.size),
+    );
+  }
+
+  Rect _fittedPreviewRect(Size source, Size target) {
+    final sourceRatio = source.width / source.height;
+    final targetRatio = target.width / target.height;
+    late final double width;
+    late final double height;
+
+    if (targetRatio > sourceRatio) {
+      width = target.width;
+      height = width / sourceRatio;
+    } else {
+      height = target.height;
+      width = height * sourceRatio;
+    }
+
+    return Rect.fromLTWH(
+      (target.width - width) / 2.0,
+      (target.height - height) / 2.0,
+      width,
+      height,
     );
   }
 
   double _translateX(double x, Size source, Size target) {
     switch (imageRotation) {
       case InputImageRotation.rotation90deg:
-        final translated = x * target.width / source.height;
-        return isFrontCamera ? target.width - translated : translated;
+        return x * target.width / source.height;
       case InputImageRotation.rotation270deg:
-        final translated = target.width - x * target.width / source.height;
-        return isFrontCamera ? target.width - translated : translated;
+        return target.width - x * target.width / source.height;
       case InputImageRotation.rotation0deg:
       case InputImageRotation.rotation180deg:
-        final translated = x * target.width / source.width;
-        return isFrontCamera ? target.width - translated : translated;
+        return x * target.width / source.width;
     }
   }
 
@@ -168,7 +194,6 @@ class PoseOverlayPainter extends CustomPainter {
         oldDelegate.imageSize != imageSize ||
         oldDelegate.imageRotation != imageRotation ||
         oldDelegate.correctedLandmarks != correctedLandmarks ||
-        oldDelegate.isFrontCamera != isFrontCamera ||
         oldDelegate.isGoodForm != isGoodForm;
   }
 }

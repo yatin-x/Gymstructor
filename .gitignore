@@ -16,7 +16,7 @@ pubspec.lock
 *.apk
 *.ap_
 *.txt
-log.txt
+.log.txt
 # Files for the ART/Dalvik VM
 *.dex
 

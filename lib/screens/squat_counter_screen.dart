@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:io';
 import 'dart:ui';
 
@@ -48,6 +49,9 @@ class _ExerciseReviewFrame {
     required this.exercise,
     required this.userLandmarks,
     required this.correctLandmarks,
+    required this.userFrames,
+    required this.correctFrames,
+    required this.frameInterval,
     required this.imageSize,
     required this.imageRotation,
     required this.phase,
@@ -57,6 +61,9 @@ class _ExerciseReviewFrame {
   final ExerciseType exercise;
   final Map<PoseLandmarkType, Offset> userLandmarks;
   final Map<PoseLandmarkType, Offset> correctLandmarks;
+  final List<Map<PoseLandmarkType, Offset>> userFrames;
+  final List<Map<PoseLandmarkType, Offset>> correctFrames;
+  final Duration frameInterval;
   final Size imageSize;
   final InputImageRotation imageRotation;
   final String phase;
@@ -82,6 +89,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
   final _angleCalculator = const AngleCalculator();
   final _formChecker = const FormChecker();
   final _skeletonGenerator = const LocalCorrectFormSkeletonGenerator();
+  final _skeletonVideoGenerator =
+      const LocalCorrectFormSkeletonVideoGenerator();
   final _inputImageConverter = const InputImageConverter();
   final _barCueDetector = BarCueDetector();
   final _phasePredictionBuffers = <ExerciseType, List<String>>{};
@@ -397,7 +406,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       _smoothCorrectedLandmarks(poseCorrection.correctedLandmarks),
     );
     if (countingExercise != null) {
-      _captureReviewFrame(
+      await _captureReviewFrame(
         exercise: countingExercise,
         pose: pose,
         imageSize: imageSize,
@@ -553,7 +562,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     _completedReviewFrame = null;
   }
 
-  void _captureReviewFrame({
+  Future<void> _captureReviewFrame({
     required ExerciseType exercise,
     required Pose pose,
     required Size imageSize,
@@ -561,7 +570,7 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     required String phase,
     required PoseCorrection correction,
     required bool repCompleted,
-  }) {
+  }) async {
     final shouldCapture =
         correction.issues.isNotEmpty || phase == 'down' || repCompleted;
     if (!shouldCapture) {
@@ -580,6 +589,9 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       exercise: exercise,
       userLandmarks: Map.unmodifiable(userLandmarks),
       correctLandmarks: Map.unmodifiable(correctLandmarks),
+      userFrames: [Map.unmodifiable(userLandmarks)],
+      correctFrames: [Map.unmodifiable(correctLandmarks)],
+      frameInterval: const Duration(milliseconds: 33),
       imageSize: imageSize,
       imageRotation: imageRotation,
       phase: phase,
@@ -592,7 +604,33 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
     }
 
     if (repCompleted) {
-      _completedReviewFrame = _bestReviewFrame(frame);
+      final bestFrame = _bestReviewFrame(frame);
+      final generatedVideo = await _skeletonVideoGenerator.generate(
+        CorrectFormSkeletonVideoRequest(
+          exercise: exercise,
+          userLandmarks: bestFrame.userLandmarks,
+          phase: bestFrame.phase,
+        ),
+      );
+      final userFrames = _reviewCandidates
+          .map((candidate) => candidate.userLandmarks)
+          .toList(growable: false);
+      _completedReviewFrame = _ExerciseReviewFrame(
+        exercise: bestFrame.exercise,
+        userLandmarks: bestFrame.userLandmarks,
+        correctLandmarks: bestFrame.correctLandmarks,
+        userFrames: userFrames.isEmpty
+            ? [bestFrame.userLandmarks]
+            : List.unmodifiable(userFrames),
+        correctFrames: generatedVideo.frames.isEmpty
+            ? [bestFrame.correctLandmarks]
+            : generatedVideo.frames,
+        frameInterval: generatedVideo.frameInterval,
+        imageSize: bestFrame.imageSize,
+        imageRotation: bestFrame.imageRotation,
+        phase: bestFrame.phase,
+        issues: bestFrame.issues,
+      );
       _reviewCandidates.clear();
     }
   }
@@ -1048,20 +1086,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
                 ),
                 const SizedBox(height: 10),
                 Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: ColoredBox(
-                      color: Colors.black,
-                      child: CustomPaint(
-                        painter: SkeletonReviewPainter(
-                          userLandmarks: frame.userLandmarks,
-                          correctLandmarks: frame.correctLandmarks,
-                          imageSize: frame.imageSize,
-                          imageRotation: frame.imageRotation,
-                        ),
-                        child: const SizedBox.expand(),
-                      ),
-                    ),
+                  child: _ExerciseReviewAnimation(
+                    frame: frame,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -1594,5 +1620,136 @@ class _BottomBar extends StatelessWidget {
       default:
         return '';
     }
+  }
+}
+
+class _ExerciseReviewAnimation extends StatefulWidget {
+  const _ExerciseReviewAnimation({required this.frame});
+
+  final _ExerciseReviewFrame frame;
+
+  @override
+  State<_ExerciseReviewAnimation> createState() =>
+      _ExerciseReviewAnimationState();
+}
+
+class _ExerciseReviewAnimationState extends State<_ExerciseReviewAnimation>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    final frameCount = _totalFrameCount(widget.frame);
+    final duration = widget.frame.frameInterval * frameCount;
+    _controller = AnimationController(vsync: this, duration: duration)
+      ..repeat();
+  }
+
+  @override
+  void didUpdateWidget(covariant _ExerciseReviewAnimation oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.frame == widget.frame) {
+      return;
+    }
+    final frameCount = _totalFrameCount(widget.frame);
+    _controller
+      ..duration = widget.frame.frameInterval * frameCount
+      ..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: ColoredBox(
+        color: Colors.black,
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, _) {
+            final userLandmarks = _sampleUserLandmarks(_controller.value);
+            final correctLandmarks = _sampleCorrectLandmarks(_controller.value);
+            return CustomPaint(
+              painter: SkeletonReviewPainter(
+                userLandmarks: userLandmarks,
+                correctLandmarks: correctLandmarks,
+                imageSize: widget.frame.imageSize,
+                imageRotation: widget.frame.imageRotation,
+              ),
+              child: const SizedBox.expand(),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  int _totalFrameCount(_ExerciseReviewFrame frame) {
+    final userCount = frame.userFrames.isEmpty ? 1 : frame.userFrames.length;
+    final correctCount = frame.correctFrames.isEmpty ? 1 : frame.correctFrames.length;
+    return math.max(userCount, correctCount);
+  }
+
+  Map<PoseLandmarkType, Offset> _sampleUserLandmarks(double progress) {
+    return _sampleSequence(
+      frames: widget.frame.userFrames,
+      progress: progress,
+      fallback: widget.frame.userLandmarks,
+    );
+  }
+
+  Map<PoseLandmarkType, Offset> _sampleCorrectLandmarks(double progress) {
+    return _sampleSequence(
+      frames: widget.frame.correctFrames,
+      progress: progress,
+      fallback: widget.frame.correctLandmarks,
+    );
+  }
+
+  Map<PoseLandmarkType, Offset> _sampleSequence({
+    required List<Map<PoseLandmarkType, Offset>> frames,
+    required double progress,
+    required Map<PoseLandmarkType, Offset> fallback,
+  }) {
+    if (frames.isEmpty) {
+      return fallback;
+    }
+    if (frames.length == 1) {
+      return frames.first;
+    }
+
+    final clamped = progress.clamp(0.0, 0.999999);
+    final scaled = clamped * (frames.length - 1);
+    final baseIndex = scaled.floor();
+    final nextIndex = math.min(baseIndex + 1, frames.length - 1);
+    final t = scaled - baseIndex;
+    return _interpolateFrames(frames[baseIndex], frames[nextIndex], t);
+  }
+
+  Map<PoseLandmarkType, Offset> _interpolateFrames(
+    Map<PoseLandmarkType, Offset> a,
+    Map<PoseLandmarkType, Offset> b,
+    double t,
+  ) {
+    final keys = <PoseLandmarkType>{...a.keys, ...b.keys};
+    final out = <PoseLandmarkType, Offset>{};
+    for (final key in keys) {
+      final start = a[key];
+      final end = b[key];
+      if (start != null && end != null) {
+        out[key] = Offset.lerp(start, end, t)!;
+      } else if (start != null) {
+        out[key] = start;
+      } else if (end != null) {
+        out[key] = end;
+      }
+    }
+    return out;
   }
 }

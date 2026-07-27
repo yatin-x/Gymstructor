@@ -132,10 +132,59 @@ class LocalCorrectFormSkeletonVideoGenerator
           frames: const [], frameInterval: frameInterval);
     }
 
+    if (request.exercise == ExerciseType.squat) {
+      return _generateSquatVideo(base);
+    }
+
     final profile = _profileFor(request.exercise);
 
-    final startPose = _startPose(request.exercise, base, profile);
-    final bottomPose = _bottomPose(request.exercise, base, profile);
+    return _generateGenericVideo(request.exercise, base, profile);
+  }
+
+  Future<CorrectFormSkeletonVideo> _generateSquatVideo(
+    Map<PoseLandmarkType, Offset> base,
+  ) async {
+    const profile = _squatProfile;
+    final startPose = _buildCanonicalSquatPose(base, 0.0, profile);
+    final bottomPose = _buildCanonicalSquatPose(base, 1.0, profile);
+    final frames = <Map<PoseLandmarkType, Offset>>[];
+    if (leadInFrames > 1) {
+      final leadIn = _interpolatePoseSequence(base, startPose, leadInFrames);
+      if (leadIn.isNotEmpty) {
+        frames.addAll(leadIn.take(leadIn.length - 1));
+      }
+    }
+
+    frames.addAll(
+      _interpolatePoseSequence(startPose, bottomPose, profile.downFrames),
+    );
+
+    for (var i = 0; i < profile.holdFrames; i++) {
+      frames.add(_copyLandmarks(bottomPose));
+    }
+
+    final upSequence = _interpolatePoseSequence(
+      bottomPose,
+      startPose,
+      profile.upFrames,
+    );
+    if (upSequence.isNotEmpty) {
+      frames.addAll(upSequence.skip(1));
+    }
+
+    return CorrectFormSkeletonVideo(
+      frames: List.unmodifiable(frames),
+      frameInterval: frameInterval,
+    );
+  }
+
+  Future<CorrectFormSkeletonVideo> _generateGenericVideo(
+    ExerciseType exercise,
+    Map<PoseLandmarkType, Offset> base,
+    _ExerciseMotionProfile profile,
+  ) async {
+    final startPose = _startPose(exercise, base, profile);
+    final bottomPose = _bottomPose(exercise, base, profile);
 
     final frames = <Map<PoseLandmarkType, Offset>>[];
     if (leadInFrames > 1) {
@@ -196,6 +245,80 @@ class LocalCorrectFormSkeletonVideoGenerator
       case ExerciseType.deadlift:
         return _buildDeadliftPose(base, 1.0, profile);
     }
+  }
+
+  Map<PoseLandmarkType, Offset> _buildCanonicalSquatPose(
+    Map<PoseLandmarkType, Offset> base,
+    double progress,
+    _ExerciseMotionProfile profile,
+  ) {
+    final pose = _copyLandmarks(base);
+
+    final leftAnkle = pose[PoseLandmarkType.leftAnkle];
+    final rightAnkle = pose[PoseLandmarkType.rightAnkle];
+    final leftHip = pose[PoseLandmarkType.leftHip];
+    final rightHip = pose[PoseLandmarkType.rightHip];
+    final leftShoulder = pose[PoseLandmarkType.leftShoulder];
+    final rightShoulder = pose[PoseLandmarkType.rightShoulder];
+    if (leftAnkle == null ||
+        rightAnkle == null ||
+        leftHip == null ||
+        rightHip == null ||
+        leftShoulder == null ||
+        rightShoulder == null) {
+      return pose;
+    }
+
+    final ankleMid = _mid(leftAnkle, rightAnkle);
+    final hipMid = _mid(leftHip, rightHip);
+    final shoulderMid = _mid(leftShoulder, rightShoulder);
+    final legLength = ((_distance(leftHip, leftAnkle) + _distance(rightHip, rightAnkle)) / 2.0)
+        .clamp(1.0, 4000.0);
+    final torsoLength = _distance(hipMid, shoulderMid).clamp(1.0, 4000.0);
+    final sideBias = shoulderMid.dx >= hipMid.dx ? 1.0 : -1.0;
+
+    final hipDrop = _lerpDouble(legLength * 0.88, legLength * 0.58, progress);
+    final hipForward = legLength * _lerpDouble(0.0, 0.03, progress) * sideBias;
+    final targetHipMid = Offset(ankleMid.dx + hipForward, ankleMid.dy - hipDrop);
+
+    final spineAngleDeg = _lerpDouble(profile.squatTopSpineAngle, profile.squatBottomSpineAngle, progress);
+    final spineAngle = spineAngleDeg * math.pi / 180.0;
+    final targetShoulderMid = targetHipMid +
+        Offset(
+          math.sin(spineAngle) * torsoLength * sideBias,
+          -math.cos(spineAngle) * torsoLength,
+        );
+
+    final hipOffsetLeft = leftHip - hipMid;
+    final hipOffsetRight = rightHip - hipMid;
+    final shoulderOffsetLeft = leftShoulder - shoulderMid;
+    final shoulderOffsetRight = rightShoulder - shoulderMid;
+
+    pose[PoseLandmarkType.leftHip] = targetHipMid + hipOffsetLeft;
+    pose[PoseLandmarkType.rightHip] = targetHipMid + hipOffsetRight;
+    pose[PoseLandmarkType.leftShoulder] = targetShoulderMid + shoulderOffsetLeft;
+    pose[PoseLandmarkType.rightShoulder] = targetShoulderMid + shoulderOffsetRight;
+
+    _solveSquatLeg(
+      pose,
+      side: _LegSide.left,
+      kneeTrackWeight: _lerpDouble(profile.squatKneeTrackStart, profile.squatKneeTrackEnd, progress),
+      kneeDepthWeight: _lerpDouble(profile.squatKneeDepthStart, profile.squatKneeDepthEnd, progress),
+    );
+    _solveSquatLeg(
+      pose,
+      side: _LegSide.right,
+      kneeTrackWeight: _lerpDouble(profile.squatKneeTrackStart, profile.squatKneeTrackEnd, progress),
+      kneeDepthWeight: _lerpDouble(profile.squatKneeDepthStart, profile.squatKneeDepthEnd, progress),
+    );
+
+    _alignArmsWithTorso(
+      pose,
+      base,
+      armRaiseWeight: _lerpDouble(0.0, 0.06, progress),
+    );
+
+    return pose;
   }
 
   _ExerciseMotionProfile _profileFor(ExerciseType exercise) {

@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:squat_rep_counter_app/screens/home_screen.dart';
+
+void main() {
+  testWidgets('home shell renders and switches prototype tabs on phone layout',
+      (tester) async {
+    tester.view.physicalSize = const Size(720, 1600);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: HomeScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Form Coach'), findsOneWidget);
+    expect(find.text('Start a live set'), findsOneWidget);
+
+    await tester.tap(find.text('Records'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Highest reps by exercise'), findsOneWidget);
+
+    await tester.tap(find.text('Insights'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Movement quality and form metrics'), findsOneWidget);
+
+    await tester.tap(find.text('Goals'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Planned progress targets'), findsOneWidget);
+  });
+}

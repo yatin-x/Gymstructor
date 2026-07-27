@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screens/squat_counter_screen.dart';
+import 'screens/home_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,9 +20,23 @@ class ExerciseRepCounterApp extends StatelessWidget {
           seedColor: const Color(0xFF18A058),
           brightness: Brightness.dark,
         ),
+        scaffoldBackgroundColor: const Color(0xFF090B0F),
+        cardTheme: const CardThemeData(
+          color: Color(0xFF12161D),
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(8)),
+          ),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.transparent,
+          foregroundColor: Colors.white,
+          elevation: 0,
+        ),
         useMaterial3: true,
       ),
-      home: const SquatCounterScreen(),
+      home: const HomeScreen(),
     );
   }
 }

@@ -8,6 +8,7 @@ class PoseOverlayPainter extends CustomPainter {
     required this.imageRotation,
     required this.correctedLandmarks,
     required this.isGoodForm,
+    required this.mirrorHorizontally,
   });
 
   final Pose? pose;
@@ -15,6 +16,7 @@ class PoseOverlayPainter extends CustomPainter {
   final InputImageRotation imageRotation;
   final Map<PoseLandmarkType, Offset> correctedLandmarks;
   final bool isGoodForm;
+  final bool mirrorHorizontally;
 
   static const _connections = <(PoseLandmarkType, PoseLandmarkType)>[
     (PoseLandmarkType.leftShoulder, PoseLandmarkType.rightShoulder),
@@ -90,7 +92,7 @@ class PoseOverlayPainter extends CustomPainter {
   ) {
     final points = <PoseLandmarkType, Offset>{};
     for (final entry in pose.landmarks.entries) {
-      if (entry.value.likelihood < 0.25) {
+      if (entry.value.likelihood < 0.10) {
         continue;
       }
       points[entry.key] = _translatePoint(
@@ -137,9 +139,16 @@ class PoseOverlayPainter extends CustomPainter {
         source,
     };
     final fittedRect = _fittedPreviewRect(displaySource, target);
-    return Offset(
+    final translated = Offset(
       fittedRect.left + _translateX(point.dx, source, fittedRect.size),
       fittedRect.top + _translateY(point.dy, source, fittedRect.size),
+    );
+    if (!mirrorHorizontally) {
+      return translated;
+    }
+    return Offset(
+      fittedRect.right - (translated.dx - fittedRect.left),
+      translated.dy,
     );
   }
 
@@ -194,6 +203,7 @@ class PoseOverlayPainter extends CustomPainter {
         oldDelegate.imageSize != imageSize ||
         oldDelegate.imageRotation != imageRotation ||
         oldDelegate.correctedLandmarks != correctedLandmarks ||
-        oldDelegate.isGoodForm != isGoodForm;
+        oldDelegate.isGoodForm != isGoodForm ||
+        oldDelegate.mirrorHorizontally != mirrorHorizontally;
   }
 }

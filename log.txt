@@ -1,14 +1,15 @@
 Launching lib\main.dart on 21091116AI in debug mode...
 Running Gradle task 'assembleDebug'...                          
-Running Gradle task 'assembleDebug'...                             15.8s
+I/flutter (14416): PIPELINE state=countingReps rawExercise=Push-up rawConf=1.00 heuristic=Push-up guardedExercise=Push-up smoothedExercise=Squat smoothConf=0.50 smoothCount=1 buffer=[SQ,PU] stable=none active=Squat locked=Squat counting=Squat rawPhase=squats_down phaseConf=1.00 stage=down reps=1 bar=true
+Running Gradle task 'assembleDebug'...                             16.4s
 √ Built build\app\outputs\flutter-apk\app-debug.apk
-Installing build\app\outputs\flutter-apk\app-debug.apk...           8.9s
-I/FlutterActivityAndFragmentDelegate(12856): If you are attempting to set --enable-dart-profiling via Intent extras to launch a Flutter component outside of using the Flutter CLI, note that support for setting engine flags on Android via Intent will soon be dropped; see https://github.com/flutter/flutter/issues/180686 for more information on this breaking change. To migrate, set --enable-dart-profiling or any other flags specified via Intent extras on the command line instead or see https://github.com/flutter/flutter/blob/main/docs/engine/Flutter-Android-Engine-Flags.md for alternative methods.
-D/FlutterJNI(12856): Beginning load of flutter...
-D/FlutterJNI(12856): flutter (null) was loaded normally!
-I/flutter (12856): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
-D/FlutterRenderer(12856): Width is zero. 0,0
-Syncing files to device 21091116AI...                              117ms
+Installing build\app\outputs\flutter-apk\app-debug.apk...           7.4s
+I/FlutterActivityAndFragmentDelegate(25348): If you are attempting to set --enable-dart-profiling via Intent extras to launch a Flutter component outside of using the Flutter CLI, note that support for setting engine flags on Android via Intent will soon be dropped; see https://github.com/flutter/flutter/issues/180686 for more information on this breaking change. To migrate, set --enable-dart-profiling or any other flags specified via Intent extras on the command line instead or see https://github.com/flutter/flutter/blob/main/docs/engine/Flutter-Android-Engine-Flags.md for alternative methods.
+D/FlutterJNI(25348): Beginning load of flutter...
+D/FlutterJNI(25348): flutter (null) was loaded normally!
+I/flutter (25348): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+D/FlutterRenderer(25348): Width is zero. 0,0
+Syncing files to device 21091116AI...                               65ms
 
 Flutter run key commands.
 r Hot reload. 
@@ -18,1372 +19,580 @@ d Detach (terminate "flutter run" but leave application running).
 c Clear the screen
 q Quit (terminate the application on the device).
 
-A Dart VM Service on 21091116AI is available at: http://127.0.0.1:60743/YAGX2r-vBBs=/
-The Flutter DevTools debugger and profiler on 21091116AI is available at: http://127.0.0.1:60743/YAGX2r-vBBs=/devtools/?uri=ws://127.0.0.1:60743/YAGX2r-vBBs=/ws
-W/Looper  (12856): PerfMonitor looperActivity : package=com.example.squat_rep_counter_app/.MainActivity time=0ms latency=3910ms  procState=-1  historyMsgCount=2 (msgIndex=2 wall=2051ms seq=4 late=437ms h=android.app.ActivityThread$H w=159)
-D/FramePredict(12856): FramePredict init: false
-I/Choreographer(12856): Skipped 175 frames!  The application may be doing too much work on its main thread.
-D/FlutterRenderer(12856): Width is zero. 0,0
-D/BufferQueueConsumer(12856): [](id:323800000000,api:0,p:-1,c:12856) connect: controlledByApp=false
-D/FlutterRenderer(12856): Width is zero. 0,0
-D/libMEOW (12856): meow new tls: 0xb400007aedc8a1c0
-D/libMEOW (12856): applied 1 plugins for [com.example.squat_rep_counter_app]:
-D/libMEOW (12856):   plugin 1: [libMEOW_gift.so]:
-D/FlutterJNI(12856): Sending viewport metrics to the engine.
-W/libc    (12856): Access denied finding property "vendor.migl.debug"
-E/libMiGL (12856): libmigl:This GPU version is note support Variable Shading Rate
-D/VRI[MainActivity](12856): vri.reportNextDraw android.view.ViewRootImpl.performTraversals:3953 android.view.ViewRootImpl.doTraversal:2674 android.view.ViewRootImpl$TraversalRunnable.run:9867 android.view.Choreographer$CallbackRecord.run:1431 android.view.Choreographer$CallbackRecord.run:1439 
-D/SurfaceView(12856): UPDATE null, mIsCastMode = false
-E/libEGL  (12856): pre_cache appList: com.android.calendar,com.android.contacts,com.android.fileexplorer,com.android.mms,com.android.settings,com.android.thememanager,com.miui.gallery,com.miui.notes,com.miui.player,com.miui.securitycenter,com.miui.video,com.miui.weather2
-D/BufferQueueConsumer(12856): [](id:323800000001,api:0,p:-1,c:12856) connect: controlledByApp=false
-E/gralloc4(12856): ERROR: Format allocation info not found for format: 38
-E/gralloc4(12856): ERROR: Format allocation info not found for format: 0
-E/gralloc4(12856): Invalid base format! req_base_format = 0x0, req_format = 0x38, type = 0x0
-E/gralloc4(12856): ERROR: Unrecognized and/or unsupported format 0x38 and usage 0xb00
-E/Gralloc4(12856): isSupported(1, 1, 56, 1, ...) failed with 5
-E/GraphicBufferAllocator(12856): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 5
-E/AHardwareBuffer(12856): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -5), handle=0x0
-E/gralloc4(12856): ERROR: Format allocation info not found for format: 38
-E/gralloc4(12856): ERROR: Format allocation info not found for format: 0
-E/gralloc4(12856): Invalid base format! req_base_format = 0x0, req_format = 0x38, type = 0x0
-E/gralloc4(12856): ERROR: Unrecognized and/or unsupported format 0x38 and usage 0xb00
-E/Gralloc4(12856): isSupported(1, 1, 56, 1, ...) failed with 5
-E/GraphicBufferAllocator(12856): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 5
-E/AHardwareBuffer(12856): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -5), handle=0x0
-W/libc    (12856): Access denied finding property "ro.vendor.magt.mtk_magt_support"
-D/hw-ProcessState(12856): Binder ioctl to enable oneway spam detection failed: Invalid argument
-I/rep_counter_app(12856): Compiler allocated 5101KB to compile void android.view.ViewRootImpl.performTraversals()
-W/Looper  (12856): PerfMonitor doFrame : time=267ms vsyncFrame=0 latency=3515ms procState=-1 historyMsgCount=6 (msgIndex=2 wall=2051ms seq=4 late=437ms h=android.app.ActivityThread$H w=159)
-W/libc    (12856): Access denied finding property "persist.vendor.debug.gpud.enable"
-E/rep_counter_app(12856): FI open fail: No such file or directory
-W/libc    (12856): Access denied finding property "ro.vendor.display.iris_x7.support"
-I/gralloc4(12856): @set_metadata: update dataspace from GM (0x08010000 -> 0x00000000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-W/libc    (12856): Access denied finding property "ro.vendor.display.iris_x7.support"
-D/BLASTBufferQueue(12856): [SurfaceView[com.example.squat_rep_counter_app/com.example.squat_rep_counter_app.MainActivity]#1](f:0,a:1) acquireNextBufferLocked size=1080x2356 mFrameNumber=1 applyTransaction=true mTimestamp=557332937003296(auto) mPendingTransactions.size=0 graphicBufferId=55216099557386 transform=0
-I/gralloc4(12856): @set_metadata: update dataspace from GM (0x08010000 -> 0x00000000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/gralloc4(12856): @set_metadata: update dataspace from GM (0x08010000 -> 0x00000000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-W/libc    (12856): Access denied finding property "ro.hardware.chipname"
-I/Choreographer(12856): Skipped 43 frames!  The application may be doing too much work on its main thread.
-D/SurfaceView(12856): UPDATE Surface(name=SurfaceView[com.example.squat_rep_counter_app/com.example.squat_rep_counter_app.MainActivity])/@0x9dc750c, mIsProjectionMode = false
-D/VRI[MainActivity](12856): vri.Setup new sync id=0 syncSeqId=0
-D/rep_counter_app(12856): MiuiProcessManagerServiceStub setSchedFifo
-I/MiuiProcessManagerImpl(12856): setSchedFifo pid:12856, mode:3
-W/libc    (12856): Access denied finding property "ro.vendor.display.iris_x7.support"
-E/libEGL  (12856): pre_cache appList: com.android.calendar,com.android.contacts,com.android.fileexplorer,com.android.mms,com.android.settings,com.android.thememanager,com.miui.gallery,com.miui.notes,com.miui.player,com.miui.securitycenter,com.miui.video,com.miui.weather2
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/BLASTBufferQueue(12856): [VRI[MainActivity]#0](f:0,a:1) acquireNextBufferLocked size=1080x2400 mFrameNumber=1 applyTransaction=true mTimestamp=557333553664142(auto) mPendingTransactions.size=0 graphicBufferId=55216099557390 transform=0
-W/Parcel  (12856): Expecting binder but got null!
-W/Looper  (12856): PerfMonitor doFrame : time=34ms vsyncFrame=0 latency=875ms procState=-1 historyMsgCount=13
-D/VRI[MainActivity](12856): vri.reportDrawFinished syncSeqId=0 android.view.ViewRootImpl.lambda$createSyncIfNeeded$4$android-view-ViewRootImpl:4021 android.view.ViewRootImpl$$ExternalSyntheticLambda1.run:6 android.os.Handler.handleCallback:942 android.os.Handler.dispatchMessage:99 android.os.Looper.loopOnce:211 
-I/gralloc4(12856): @set_metadata: update dataspace from GM (0x08010000 -> 0x00000000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/OpenGLRenderer(12856): Davey! duration=907ms; Flags=1, FrameTimelineVsyncId=190801296, IntendedVsync=557332647496123, Vsync=557333510639853, InputEventId=0, HandleInputStart=557333522684526, AnimationStart=557333522686296, PerformTraversalsStart=557333522686988, DrawStart=557333524346988, FrameDeadline=557332664496123, FrameInterval=557333522585449, FrameStartTime=20073110, SyncQueued=557333526176219, SyncStart=557333526296142, IssueDrawCommandsStart=557333529391603, SwapBuffers=557333552043834, FrameCompleted=557333555288219, DequeueBufferDuration=4012308, QueueBufferDuration=303923, GpuCompleted=557333555288219, SwapBuffersCompleted=557333554108449, DisplayPresentTime=0, CommandSubmissionCompleted=557333552043834, 
-I/InsetsControllerImpl(12856): change fadeInDuration from 500ms to 750ms for the lowmem and middle device
-D/VRI[MainActivity](12856): vri.reportNextDraw android.view.ViewRootImpl.handleResized:2047 android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$ViewRootHandler.handleMessageImpl:6120 android.view.ViewRootImpl$ViewRootHandler.handleMessage:6084 android.os.Handler.dispatchMessage:106 
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/QuirkSettingsLoader(12856): QuirkSettings$MetadataHolderService is not found.
-D/CameraX (12856): QuirkSettings from app metadata: null
-D/CameraX (12856): QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
-D/VRI[MainActivity](12856): vri.Setup new sync id=1 syncSeqId=0
-W/libc    (12856): Access denied finding property "ro.vendor.display.iris_x7.support"
-D/DeviceQuirks(12856): camera2 DeviceQuirks = InvalidVideoProfilesQuirk
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/VRI[MainActivity](12856): vri.reportDrawFinished syncSeqId=0 android.view.ViewRootImpl.lambda$createSyncIfNeeded$4$android-view-ViewRootImpl:4021 android.view.ViewRootImpl$$ExternalSyntheticLambda1.run:6 android.os.Handler.handleCallback:942 android.os.Handler.dispatchMessage:99 android.os.Looper.loopOnce:211 
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/CameraManagerGlobal(12856): Connecting to camera service
-D/DecorView[](12856): onWindowFocusChanged hasWindowFocus true
-I/HandWritingStubImpl(12856): refreshLastKeyboardType: 1
-I/HandWritingStubImpl(12856): getCurrentKeyboardType: 1
-D/CameraExtStub(12856): init android.hardware.camera2.impl.CameraExtImplXiaoMi
-D/CameraInjector(12856): waitForResult: 
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: E
-D/FlutterJNI(12856): Sending viewport metrics to the engine.
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/HandWritingStubImpl(12856): getCurrentKeyboardType: 1
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: X
-W/CameraManagerGlobal(12856): [soar.cts] ignore the status update of camera: 2
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-W/CameraManagerGlobal(12856): [soar.cts] ignore the status update of camera: 3
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2CameraCoordinator(12856): Updated concurrent camera map: {}
-W/CameraManagerGlobal(12856): ignore the torch status update of camera: 2
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-W/CameraManagerGlobal(12856): ignore the torch status update of camera: 3
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2CameraFactory(12856): Updated available camera list: [] -> [0, 1]
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/FlutterJNI(12856): Sending viewport metrics to the engine.
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/CameraRepository(12856): Added camera: 0
-D/CameraQuirks(12856): camera2 CameraQuirks = 
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/Camera2CameraInfo(12856): Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_3
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/CameraRepository(12856): Added camera: 1
-D/CameraQuirks(12856): camera2 CameraQuirks = 
-I/Camera2CameraInfo(12856): Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_3
-I/CameraPresencePrvdr(12856): Starting CameraPresenceProvider monitoring.
-I/CameraPresenceSrc(12856): First observer added. Starting monitoring.
-I/Camera2PresenceSrc(12856): Starting system availability monitoring.
-D/Camera2PresenceSrc(12856): System onCameraAvailable: 0
-D/Camera2PresenceSrc(12856): System onCameraAvailable: 1
-D/CameraValidator(12856): Verifying camera lens facing on evergo, lensFacingInteger: null
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/DeviceQuirks(12856): video DeviceQuirks = NegativeLatLongSavesIncorrectlyQuirk | MediaCodecDefaultDataSpaceQuirk
-D/Recorder(12856): mRequiredFreeStorageBytes = 50 MB
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/DeviceQuirks(12856): core DeviceQuirks = SurfaceOrderQuirk
-D/ResolvedFeatureGroup(12856): resolveFeatureGroup: sessionConfig = androidx.camera.core.LegacySessionConfig@52c5df, lensFacing = 0
-D/CameraUseCaseAdapter(12856): addUseCases: appUseCasesToAdd = [Preview:androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56, ImageCapture:androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f, ImageAnalysis:androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279], featureGroup = null
-D/UseCase (12856): applyFeaturesToConfig: mFeatureGroup = null, this = Preview:androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56
-D/SupportedOutputSizesCollector(12856): useCaseConfig = androidx.camera.core.impl.PreviewConfig@502622c, candidateSizes = [2304x1728, 2304x1296, 1920x1440, 2304x1040, 1920x1088, 1920x1080, 1440x1088, 1440x1080, 1280x960, 1080x1080, 1600x720, 1560x720, 1520x720, 1440x720, 1280x720, 1080x720, 960x720, 720x720, 720x480, 640x480, 352x288, 320x240, 192x144, 176x144, 192x108, 160x96]
-D/UseCase (12856): applyFeaturesToConfig: mFeatureGroup = null, this = ImageCapture:androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f
-D/SupportedOutputSizesCollector(12856): useCaseConfig = androidx.camera.core.impl.ImageCaptureConfig@f497518, candidateSizes = [2304x1728, 2304x1296, 1920x1440, 2304x1040, 1920x1088, 1920x1080, 1440x1088, 1440x1080, 1280x960, 1080x1080, 1600x720, 1560x720, 1520x720, 1440x720, 1280x720, 1080x720, 960x720, 720x720, 720x480, 640x480, 352x288, 320x240, 176x144]
-D/UseCase (12856): applyFeaturesToConfig: mFeatureGroup = null, this = ImageAnalysis:androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279
-D/SupportedOutputSizesCollector(12856): useCaseConfig = androidx.camera.core.impl.ImageAnalysisConfig@c845b71, candidateSizes = [2304x1728, 2304x1296, 1920x1440, 2304x1040, 1920x1088, 1920x1080, 1440x1088, 1440x1080, 1280x960, 1080x1080, 1600x720, 1560x720, 1520x720, 1440x720, 1280x720, 1080x720, 960x720, 720x720, 720x480, 640x480, 352x288, 320x240, 192x144, 176x144, 192x108, 160x96]
-D/DynamicRangeResolver(12856): Resolved dynamic range for use case androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56 to no compatible HDR dynamic ranges.
-D/DynamicRangeResolver(12856): DynamicRange@4a991d7{encoding=UNSPECIFIED, bitDepth=0}
-D/DynamicRangeResolver(12856): ->
-D/DynamicRangeResolver(12856): DynamicRange@29d8d56{encoding=SDR, bitDepth=8}
-D/SupportedSurfaceCombination(12856): resolvedDynamicRanges = {androidx.camera.core.impl.ImageCaptureConfig@f497518=DynamicRange@29d8d56{encoding=SDR, bitDepth=8}, androidx.camera.core.impl.ImageAnalysisConfig@c845b71=DynamicRange@29d8d56{encoding=SDR, bitDepth=8}, androidx.camera.core.impl.PreviewConfig@502622c=DynamicRange@29d8d56{encoding=SDR, bitDepth=8}}
-D/SupportedSurfaceCombination(12856): getSuggestedStreamSpecifications: isPreviewStabilizationOn = false, mIsPreviewStabilizationSupported = false, isFeatureComboInvocation = false
-D/SupportedSurfaceCombination(12856): resolveSpecsByCheckingMethod: checkingMethod = WITHOUT_FEATURE_COMBO
-D/SupportedSurfaceCombination(12856): resolveSpecsBySettings: featureSettings = FeatureSettings{getCameraMode=0, hasVideoCapture=false, getRequiredMaxBitDepth=8, isPreviewStabilizationOn=false, isUltraHdrOn=false, isHighSpeedOn=false, isFeatureComboInvocation=false, requiresFeatureComboQuery=false, getTargetFpsRange=[0, 0], isStrictFpsRequired=false}
-D/CameraQuirks(12856): camera2 CameraQuirks = 
-D/CameraQuirks(12856): camera2 CameraQuirks = 
-D/CameraQuirks(12856): camera2 CameraQuirks = 
-D/SupportedSurfaceCombination(12856): resolveSpecsBySettings: bestSizesAndFps = BestSizesAndMaxFpsForConfigs{bestSizes=[720x480, 720x480, 720x480], bestSizesForStreamUseCase=null, maxFpsForBestSizes=30, maxFpsForStreamUseCase=2147483647, maxFpsForAllSizes=2147483647}
-D/UseCase (12856): applyFeaturesToConfig: mFeatureGroup = null, this = Preview:androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56
-D/Preview (12856): onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=720x480, originalConfiguredResolution=720x480, dynamicRange=DynamicRange@29d8d56{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@ec8f12e, zslDisabled=false}, secondaryStreamSpec null
-D/DeferrableSurface(12856): Surface created[total_surfaces=1, used_surfaces=0](androidx.camera.core.processing.SurfaceEdge$SettableSurface@c9ee4cf}
-D/DeferrableSurface(12856): Surface created[total_surfaces=2, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@f4efeeb}
-D/DeferrableSurface(12856): New surface in use[total_surfaces=2, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@f4efeeb}
-D/DeferrableSurface(12856): use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@f4efeeb
-D/UseCase (12856): applyFeaturesToConfig: mFeatureGroup = null, this = ImageCapture:androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f
-D/ImageCapture(12856): onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=720x480, originalConfiguredResolution=720x480, dynamicRange=DynamicRange@29d8d56{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@5fa6cf4, zslDisabled=false}, secondaryStreamSpec null
-D/ImageCapture(12856): createPipeline(cameraId: 1, streamSpec: StreamSpec{resolution=720x480, originalConfiguredResolution=720x480, dynamicRange=DynamicRange@29d8d56{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@5fa6cf4, zslDisabled=false})
-D/BufferQueueConsumer(12856): [](id:323800000002,api:0,p:-1,c:12856) connect: controlledByApp=true
-D/DeferrableSurface(12856): Surface created[total_surfaces=3, used_surfaces=1](androidx.camera.core.impl.ImmediateSurface@18aec1d}
-D/UseCase (12856): applyFeaturesToConfig: mFeatureGroup = null, this = ImageAnalysis:androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Use case androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559 ACTIVE
-D/ImageAnalysis(12856): onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=720x480, originalConfiguredResolution=720x480, dynamicRange=DynamicRange@29d8d56{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@c3a6063, zslDisabled=false}, secondaryStreamSpec null
-D/BufferQueueConsumer(12856): [](id:323800000003,api:0,p:-1,c:12856) connect: controlledByApp=true
-D/UseCaseAttachState(12856): Active and attached use case: [] for camera: 1
-D/DeferrableSurface(12856): Surface created[total_surfaces=4, used_surfaces=1](androidx.camera.core.impl.ImmediateSurface@8689fbf}
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Use case androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864 ACTIVE
-D/ImageCapture(12856): onCameraControlReady
-D/UseCaseAttachState(12856): Active and attached use case: [] for camera: 1
-D/Camera2CameraControlImp(12856): setFlashMode: mFlashMode = 2
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Use case androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559 ACTIVE
-D/UseCaseAttachState(12856): Active and attached use case: [] for camera: 1
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Use case androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279227684499 INACTIVE
-D/UseCaseAttachState(12856): Active and attached use case: [] for camera: 1
-D/UseCaseAttachState(12856): Active and attached use case: [] for camera: 1
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Use cases [androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864, androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279227684499] now ATTACHED
-D/Camera2CameraControlImp(12856): setActive: isActive = true
-D/UseCaseAttachState(12856): All use case: [androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864, androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279227684499] for camera: 1
-D/UseCaseAttachState(12856): Active and attached use case: [androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864] for camera: 1
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Resetting Capture Session
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Skipping Capture Session state check due to current camera state: INITIALIZED and previous session status: false
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Releasing session in state INITIALIZED
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Attempting to force open the camera.
-D/CameraStateRegistry(12856): tryOpenCamera(Camera@36915b1[id=1]) [Available Cameras: 1, Already Open: false (Previous state: null)] --> SUCCESS
-D/CameraStateRegistry(12856): Recalculating open cameras:
-D/CameraStateRegistry(12856): Camera                                       State                 
-D/CameraStateRegistry(12856): -------------------------------------------------------------------
-D/CameraStateRegistry(12856): Camera@add1be[id=0]                          UNKNOWN               
-D/CameraStateRegistry(12856): Camera@36915b1[id=1]                         OPENING               
-D/CameraStateRegistry(12856): -------------------------------------------------------------------
-D/CameraStateRegistry(12856): Open count: 1 (Max allowed: 1)
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Opening camera.
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Transitioning camera internal state: INITIALIZED --> OPENING
-D/CameraStateMachine(12856): New public camera state CameraState{type=OPENING, error=null} from OPENING and null
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/BufferQueueConsumer(12856): [](id:323800000004,api:0,p:-1,c:12856) connect: controlledByApp=true
-D/CameraStateMachine(12856): Publishing new public camera state CameraState{type=OPENING, error=null}
-D/UseCaseAttachState(12856): All use case: [androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864, androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279227684499] for camera: 1
-D/CameraExtImplXiaoMi(12856): initCameraDevice: 1
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/MiuiMultiWindowUtils(12856): freeform resolution args raw data:{  "xun": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.5,"original_scale":0.6133,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.5,"original_scale":0.6133,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1917},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1917},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":0.2667},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":0.2667}    }  },    "yudi": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":0.1778},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":0.1778}    }  },  "liuqin": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":0.1778},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":0.1778}    }  },  "pipa": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":0.1778},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":0.1778}    }  },  "yunluo": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.48,"original_scale":0.6133,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.48,"original_scale":0.6133,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/MiuiMultiWindowUtils(12856): initFreeFormResolutionArgs failed, device is evergo
-D/IS_CTS_MODE(12856): false
-D/MULTI_WINDOW_SWITCH_ENABLED(12856): false
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraUnavailable: 1
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Use case androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864 ACTIVE
-D/UseCaseAttachState(12856): Active and attached use case: [androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864] for camera: 1
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Use case androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559 ACTIVE
-D/UseCaseAttachState(12856): Active and attached use case: [androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864] for camera: 1
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Use case androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279227684499 INACTIVE
-D/UseCaseAttachState(12856): Active and attached use case: [androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864] for camera: 1
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} CameraDevice.onOpened()
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Transitioning camera internal state: OPENING --> OPENED
-D/CameraStateRegistry(12856): Recalculating open cameras:
-D/CameraStateRegistry(12856): Camera                                       State                 
-D/CameraStateRegistry(12856): -------------------------------------------------------------------
-D/CameraStateRegistry(12856): Camera@add1be[id=0]                          UNKNOWN               
-D/CameraStateRegistry(12856): Camera@36915b1[id=1]                         OPEN                  
-D/CameraStateRegistry(12856): -------------------------------------------------------------------
-D/CameraStateRegistry(12856): Open count: 1 (Max allowed: 1)
-D/CameraStateMachine(12856): New public camera state CameraState{type=OPEN, error=null} from OPEN and null
-D/CameraStateMachine(12856): Publishing new public camera state CameraState{type=OPEN, error=null}
-D/UseCaseAttachState(12856): All use case: [androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864, androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279227684499] for camera: 1
-D/StreamUseCaseUtil(12856): populateSurfaceToStreamUseCaseMapping() - streamUseCaseMap = {}
-D/UseCaseAttachState(12856): Active and attached use case: [androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864] for camera: 1
-D/SyncCaptureSessionBase(12856): [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@53b6131] getSurface done with results: [Surface(name=null)/@0xa30a590, Surface(name=null)/@0x7c480bb, Surface(name=null)/@0x985f9d8]
-D/CaptureSession(12856): Opening capture session.
-D/Camera2CaptureRequestBuilder(12856): template type = 1
-D/Camera2CaptureRequestBuilder(12856): applyAeFpsRange: expectedFrameRateRange = [0, 0]
-D/SyncCaptureSessionImpl(12856): [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@53b6131] start openCaptureSession
-D/DeferrableSurface(12856): use count+1, useCount=2 androidx.camera.core.SurfaceRequest$2@f4efeeb
-D/DeferrableSurface(12856): New surface in use[total_surfaces=4, used_surfaces=2](androidx.camera.core.impl.ImmediateSurface@18aec1d}
-D/DeferrableSurface(12856): use count+1, useCount=1 androidx.camera.core.impl.ImmediateSurface@18aec1d
-D/DeferrableSurface(12856): New surface in use[total_surfaces=4, used_surfaces=3](androidx.camera.core.impl.ImmediateSurface@8689fbf}
-D/DeferrableSurface(12856): use count+1, useCount=1 androidx.camera.core.impl.ImmediateSurface@8689fbf
-D/CameraDevice-JV-1(12856): waitUntilIdle: E. id = 1
-D/CameraDevice-JV-1(12856): waitUntilIdle: X
-D/SyncCaptureSessionImpl(12856): [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@53b6131] Session onConfigured()
-D/CaptureSession(12856): Attempting to send capture request onConfigured
-D/CaptureSession(12856): Issuing request for session.
-D/Camera2CaptureRequestBuilder(12856): createCaptureRequest
-D/Camera2CaptureRequestBuilder(12856): applyAeFpsRange: expectedFrameRateRange = [0, 0]
-D/Camera2CaptureRequestBuilder(12856): applyVideoStabilization: mode = null
-D/CaptureSession(12856): CameraCaptureSession.onConfigured() mState=OPENED
-D/CaptureSession(12856): CameraCaptureSession.onReady() OPENED
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/Choreographer(12856): Skipped 30 frames!  The application may be doing too much work on its main thread.
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-W/Looper  (12856): PerfMonitor doFrame : time=13ms vsyncFrame=0 latency=610ms procState=-1 historyMsgCount=2
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2CameraImpl(12856): {Camera@36915b1[id=1]} Use case androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279227684499 ACTIVE
-D/UseCaseAttachState(12856): Active and attached use case: [androidx.camera.core.ImageCapture-41b5baad-579d-443d-a839-31ce0d94d45f29805559, androidx.camera.core.Preview-d7bfba0f-6217-4840-9ca8-8f78ed553a56207239864, androidx.camera.core.ImageAnalysis-ad8cda66-cfef-49c2-ad43-bdda1c579279227684499] for camera: 1
-D/CaptureSession(12856): Attempting to submit CaptureRequest after setting
-D/CaptureSession(12856): Issuing request for session.
-D/Camera2CaptureRequestBuilder(12856): createCaptureRequest
-D/Camera2CaptureRequestBuilder(12856): applyAeFpsRange: expectedFrameRateRange = [0, 0]
-D/Camera2CaptureRequestBuilder(12856): applyVideoStabilization: mode = null
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/ion     (12856): ioctl c0044901 failed with code -1: Invalid argument
-D/nativeloader(12856): Load /data/app/~~vb1sguP36FWkyCPSri2Mbw==/com.example.squat_rep_counter_app-EQ8sDkmkxcmUqgPzZk8v7w==/base.apk!/lib/arm64-v8a/libimage_processing_util_jni.so using class loader ns clns-4 (caller=/data/app/~~vb1sguP36FWkyCPSri2Mbw==/com.example.squat_rep_counter_app-EQ8sDkmkxcmUqgPzZk8v7w==/base.apk): ok
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/TransportRuntime.JobInfoScheduler(12856): Scheduling upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) with jobId=-1510528319 in 86400000ms(Backend next call timestamp 0). Attempt 1
-D/CompatibilityChangeReporter(12856): Compat change id reported: 194532703; UID 10323; state: ENABLED
-W/LibraryVersion(12856): Failed to get app version for libraryName: shared-installation-id
-W/LibraryVersion(12856): Failed to get app version for libraryName: shared-remote-config
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/TransportRuntime.SQLiteEventStore(12856): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/MLKit RemoteConfigRestC(12856): Loaded cached remote config.
-I/PoseTaskWithRes(12856): vision_pose_detection_enable_acceleration = true
-I/PoseTaskWithRes(12856): vision_pose_detection_enable_acceleration_gpu = true
-D/MLKit RemoteConfigRestC(12856): Got remote config.
-D/TransportRuntime.JobInfoScheduler(12856): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/libMEOW (12856): meow new tls: 0xb400007a20172f00
-D/libMEOW (12856): applied 1 plugins for [com.example.squat_rep_counter_app]:
-D/libMEOW (12856):   plugin 1: [libMEOW_gift.so]:
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/TransportRuntime.SQLiteEventStore(12856): Storing event with priority=DEFAULT, name=FIREBASE_ML_SDK for destination cct
-D/TransportRuntime.JobInfoScheduler(12856): Scheduling upload for context TransportContext(cct, DEFAULT, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) with jobId=-1515509056 in 30000ms(Backend next call timestamp 1784039486596). Attempt 1
-D/TransportRuntime.SQLiteEventStore(12856): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
-D/TransportRuntime.JobInfoScheduler(12856): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
-D/TransportRuntime.SQLiteEventStore(12856): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
-I/PoseTaskWithRes(12856): graphVariant = 
-D/TransportRuntime.JobInfoScheduler(12856): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
-D/TransportRuntime.SQLiteEventStore(12856): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/TransportRuntime.JobInfoScheduler(12856): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/nativeloader(12856): Load /data/app/~~vb1sguP36FWkyCPSri2Mbw==/com.example.squat_rep_counter_app-EQ8sDkmkxcmUqgPzZk8v7w==/base.apk!/lib/arm64-v8a/libxeno_native.so using class loader ns clns-4 (caller=/data/app/~~vb1sguP36FWkyCPSri2Mbw==/com.example.squat_rep_counter_app-EQ8sDkmkxcmUqgPzZk8v7w==/base.apk!classes11.dex): ok
-I/native  (12856): I0000 00:00:1784039746.821928   13361 register_natives.cc:68] Skipping registration and clearing exception. Class or native methods not found, may be unused and/or trimmed by Proguard.
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/native  (12856): I0000 00:00:1784039746.822923   13361 asset_manager_util.cc:61] Created global reference to asset manager.
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): hiddenapi: Accessing hidden method Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class; (runtime_flags=0, domain=core-platform, api=unsupported) from Lcom/google/android/gms/internal/mlkit_vision_mediapipe/zzcn; (domain=app, TargetSdkVersion=36) using reflection: allowed
-I/native  (12856): I0000 00:00:1784039746.916231   13361 graph.cc:502] Start running the graph, waiting for inputs.
-I/native  (12856): I0000 00:00:1784039746.916476   13361 gl_context_egl.cc:86] Successfully initialized EGL. Major : 1 Minor: 4
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/rep_counter_app(12856): NativeAlloc concurrent copying GC freed 7307KB AllocSpace bytes, 93(28MB) LOS objects, 50% free, 18MB/36MB, paused 463us,137us total 235.956ms
-D/libMEOW (12856): meow new tls: 0xb400007a170da640
-D/libMEOW (12856): applied 1 plugins for [com.example.squat_rep_counter_app]:
-D/libMEOW (12856):   plugin 1: [libMEOW_gift.so]:
-I/native  (12856): I0000 00:00:1784039746.935020   13373 gl_context.cc:374] GL version: 3.2 (OpenGL ES 3.2 v1.r32p1-01eac0.745b2925e235161571d02cd6e9b890a7), renderer: Mali-G57 MC2
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/native  (12856): I0000 00:00:1784039746.969784   13366 resource_util_android.cc:82] Successfully loaded: mlkit_pose/pose_person_detector_f16.tflite
-W/libc    (12856): Access denied finding property "ro.hardware.chipname"
-I/tflite  (12856): Created TensorFlow Lite XNNPACK delegate for CPU.
-I/tflite  (12856): Initialized TensorFlow Lite runtime.
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/rep_counter_app(12856): Background young concurrent copying GC freed 373KB AllocSpace bytes, 49(17MB) LOS objects, 66% free, 12MB/36MB, paused 346us,933us total 121.463ms
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/rep_counter_app(12856): Background concurrent copying GC freed 339KB AllocSpace bytes, 61(21MB) LOS objects, 49% free, 13MB/26MB, paused 287us,65us total 132.852ms
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/tflite  (12856): Replacing 291 out of 291 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for the whole graph.
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-W/native  (12856): W0000 00:00:1784039747.534497   13366 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/native  (12856): I0000 00:00:1784039747.565642   13368 resource_util_android.cc:82] Successfully loaded: mlkit_pose/pose_landmark_detector_lite_f16_inf.tflite
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/tflite  (12856): Replacing 283 out of 283 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for the whole graph.
-W/native  (12856): W0000 00:00:1784039747.801259   13368 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/TransportRuntime.SQLiteEventStore(12856): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
-D/TransportRuntime.JobInfoScheduler(12856): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/rep_counter_app(12856): Background concurrent copying GC freed 317KB AllocSpace bytes, 60(21MB) LOS objects, 49% free, 23MB/47MB, paused 665us,231us total 423.030ms
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-W/native  (12856): W0000 00:00:1784039748.137979   13366 landmark_projection_calculator.cc:189] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/native  (12856): I0000 00:00:1784039748.139332   13366 jni_util.cc:41] GetEnv: not attached
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/rep_counter_app(12856): Background young concurrent copying GC freed 431KB AllocSpace bytes, 81(29MB) LOS objects, 63% free, 13MB/37MB, paused 144us,42us total 105.354ms
-D/TransportRuntime.SQLiteEventStore(12856): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/TransportRuntime.JobInfoScheduler(12856): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
-D/TransportRuntime.SQLiteEventStore(12856): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
-D/TransportRuntime.JobInfoScheduler(12856): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/rep_counter_app(12856): Background concurrent copying GC freed 493KB AllocSpace bytes, 64(23MB) LOS objects, 49% free, 9817KB/19MB, paused 245us,31us total 182.103ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 224KB AllocSpace bytes, 13(4628KB) LOS objects, 0% free, 27MB/27MB, paused 43us,37us total 250.731ms
-D/ProfileInstaller(12856): Installing profile for com.example.squat_rep_counter_app
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 380KB AllocSpace bytes, 72(26MB) LOS objects, 43% free, 31MB/55MB, paused 850us,34us total 556.258ms
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 438KB AllocSpace bytes, 105(37MB) LOS objects, 51% free, 22MB/46MB, paused 13.072ms,32us total 467.899ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/rep_counter_app(12856): Background concurrent copying GC freed 617KB AllocSpace bytes, 104(36MB) LOS objects, 41% free, 34MB/58MB, paused 9.029ms,68us total 1.259s
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 662KB AllocSpace bytes, 94(32MB) LOS objects, 51% free, 22MB/46MB, paused 3.332ms,68us total 219.877ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/native  (12856): I0000 00:00:1784039752.389378   13369 jni_util.cc:41] GetEnv: not attached
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/rep_counter_app(12856): Background concurrent copying GC freed 420KB AllocSpace bytes, 85(31MB) LOS objects, 49% free, 13MB/27MB, paused 139us,39us total 385.909ms
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/rep_counter_app(12856): Background young concurrent copying GC freed 452KB AllocSpace bytes, 32(11MB) LOS objects, 0% free, 61MB/61MB, paused 140us,163us total 635.153ms
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/rep_counter_app(12856): Background concurrent copying GC freed 669KB AllocSpace bytes, 179(64MB) LOS objects, 27% free, 64MB/88MB, paused 123us,58us total 1.073s
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/native  (12856): I0000 00:00:1784039754.649133   13367 jni_util.cc:41] GetEnv: not attached
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/rep_counter_app(12856): Background young concurrent copying GC freed 692KB AllocSpace bytes, 182(63MB) LOS objects, 61% free, 14MB/38MB, paused 6.198ms,36us total 217.049ms
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 254KB AllocSpace bytes, 28(10MB) LOS objects, 49% free, 6574KB/12MB, paused 54us,63us total 491.319ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 373KB AllocSpace bytes, 16(5740KB) LOS objects, 0% free, 42MB/42MB, paused 920us,3.959ms total 447.893ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/native  (12856): I0000 00:00:1784039756.651371   13371 jni_util.cc:41] GetEnv: not attached
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 742KB AllocSpace bytes, 193(68MB) LOS objects, 49% free, 22MB/45MB, paused 488us,8.075ms total 793.718ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 321KB AllocSpace bytes, 52(18MB) LOS objects, 57% free, 17MB/41MB, paused 1.274ms,37us total 209.056ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 243KB AllocSpace bytes, 43(15MB) LOS objects, 49% free, 15MB/31MB, paused 68us,516us total 180.829ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/native  (12856): I0000 00:00:1784039757.539904   13370 jni_util.cc:41] GetEnv: not attached
-I/rep_counter_app(12856): Background young concurrent copying GC freed 247KB AllocSpace bytes, 52(18MB) LOS objects, 62% free, 11MB/31MB, paused 64us,371us total 215.661ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 681KB AllocSpace bytes, 73(27MB) LOS objects, 37% free, 39MB/63MB, paused 541us,93us total 512.543ms
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/rep_counter_app(12856): Background young concurrent copying GC freed 400KB AllocSpace bytes, 108(38MB) LOS objects, 27% free, 46MB/63MB, paused 10.603ms,784us total 891.709ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 673KB AllocSpace bytes, 145(51MB) LOS objects, 49% free, 15MB/30MB, paused 63us,172us total 349.828ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 262KB AllocSpace bytes, 40(13MB) LOS objects, 26% free, 22MB/30MB, paused 1.308ms,904us total 223.498ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/native  (12856): I0000 00:00:1784039760.971182   13372 jni_util.cc:41] GetEnv: not attached
-I/rep_counter_app(12856): Background concurrent copying GC freed 316KB AllocSpace bytes, 72(25MB) LOS objects, 36% free, 41MB/65MB, paused 304us,124us total 744.186ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/rep_counter_app(12856): Background young concurrent copying GC freed 618KB AllocSpace bytes, 113(39MB) LOS objects, 43% free, 30MB/54MB, paused 304us,875us total 210.179ms
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 336KB AllocSpace bytes, 94(33MB) LOS objects, 50% free, 15MB/31MB, paused 52us,63us total 307.171ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 437KB AllocSpace bytes, 48(16MB) LOS objects, 7% free, 29MB/31MB, paused 500us,1.963ms total 188.939ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 445KB AllocSpace bytes, 71(27MB) LOS objects, 49% free, 8050KB/15MB, paused 60us,40us total 168.591ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 155KB AllocSpace bytes, 16(5740KB) LOS objects, 13% free, 13MB/15MB, paused 62us,42us total 135.888ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/native  (12856): I0000 00:00:1784039762.715234   13365 jni_util.cc:41] GetEnv: not attached
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 310KB AllocSpace bytes, 67(24MB) LOS objects, 49% free, 13MB/27MB, paused 59us,655us total 245.967ms
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 473KB AllocSpace bytes, 28(9352KB) LOS objects, 0% free, 27MB/27MB, paused 3.161ms,87us total 283.145ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 314KB AllocSpace bytes, 55(21MB) LOS objects, 49% free, 17MB/35MB, paused 81us,1.933ms total 176.145ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 280KB AllocSpace bytes, 64(22MB) LOS objects, 51% free, 17MB/35MB, paused 187us,220us total 242.939ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 330KB AllocSpace bytes, 30(10MB) LOS objects, 49% free, 6607KB/12MB, paused 166us,140us total 249.181ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-W/rep_counter_app(12856): Suspending all threads took: 5.233ms
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 235KB AllocSpace bytes, 20(7868KB) LOS objects, 0% free, 23MB/23MB, paused 178us,5.486ms total 352.401ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-W/rep_counter_app(12856): Suspending all threads took: 12.029ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/native  (12856): I0000 00:00:1784039765.898543   13368 jni_util.cc:41] GetEnv: not attached
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/rep_counter_app(12856): Background concurrent copying GC freed 642KB AllocSpace bytes, 209(73MB) LOS objects, 36% free, 41MB/65MB, paused 168us,12.477ms total 1.774s
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-I/rep_counter_app(12856): Background young concurrent copying GC freed 436KB AllocSpace bytes, 96(33MB) LOS objects, 43% free, 31MB/55MB, paused 10.482ms,56us total 551.445ms
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 615KB AllocSpace bytes, 83(30MB) LOS objects, 34% free, 45MB/69MB, paused 66us,155us total 785.881ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 506KB AllocSpace bytes, 128(44MB) LOS objects, 35% free, 44MB/68MB, paused 90us,59us total 626.140ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 552KB AllocSpace bytes, 127(45MB) LOS objects, 46% free, 27MB/51MB, paused 76us,59us total 709.309ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-D/Camera2PresenceSrc(12856): System onCameraAccessPrioritiesChanged.
-D/CameraInjector(12856): updateCloudCameraControllerInfoAsync: has aleardy start update task.
-D/CameraInjector(12856): waitForResult: 
-D/Camera2PresenceSrc(12856): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
-I/rep_counter_app(12856): Background young concurrent copying GC freed 540KB AllocSpace bytes, 83(30MB) LOS objects, 35% free, 33MB/51MB, paused 111us,1.667ms total 555.265ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background concurrent copying GC freed 785KB AllocSpace bytes, 148(53MB) LOS objects, 38% free, 38MB/62MB, paused 379us,152us total 1.249s
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/rep_counter_app(12856): Background young concurrent copying GC freed 346KB AllocSpace bytes, 89(31MB) LOS objects, 65% free, 12MB/36MB, paused 6.749ms,839us total 166.723ms
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
-I/mali_config(12856): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
-E/gralloc4(12856): Empty SMPTE 2094-40 data
+A Dart VM Service on 21091116AI is available at: http://127.0.0.1:51825/IFNUzKX81F4=/
+The Flutter DevTools debugger and profiler on 21091116AI is available at: http://127.0.0.1:51825/IFNUzKX81F4=/devtools/?uri=ws://127.0.0.1:51825/IFNUzKX81F4=/ws
+W/Looper  (25348): PerfMonitor looperActivity : package=com.example.squat_rep_counter_app/.MainActivity time=0ms latency=2848ms  procState=-1  historyMsgCount=4 (msgIndex=4 wall=1057ms seq=4 late=336ms h=android.app.ActivityThread$H w=159)
+D/FramePredict(25348): FramePredict init: false
+I/Choreographer(25348): Skipped 151 frames!  The application may be doing too much work on its main thread.
+D/FlutterRenderer(25348): Width is zero. 0,0
+D/BufferQueueConsumer(25348): [](id:630400000000,api:0,p:-1,c:25348) connect: controlledByApp=false
+D/libMEOW (25348): meow new tls: 0xb400007aedef51c0
+D/libMEOW (25348): applied 1 plugins for [com.example.squat_rep_counter_app]:
+D/libMEOW (25348):   plugin 1: [libMEOW_gift.so]:
+D/FlutterJNI(25348): Sending viewport metrics to the engine.
+D/VRI[MainActivity](25348): vri.reportNextDraw android.view.ViewRootImpl.performTraversals:3953 android.view.ViewRootImpl.doTraversal:2674 android.view.ViewRootImpl$TraversalRunnable.run:9867 android.view.Choreographer$CallbackRecord.run:1431 android.view.Choreographer$CallbackRecord.run:1439 
+D/SurfaceView(25348): UPDATE null, mIsCastMode = false
+W/libc    (25348): Access denied finding property "vendor.migl.debug"
+E/libMiGL (25348): libmigl:This GPU version is note support Variable Shading Rate
+E/libEGL  (25348): pre_cache appList: com.android.calendar,com.android.contacts,com.android.fileexplorer,com.android.mms,com.android.settings,com.android.thememanager,com.miui.gallery,com.miui.notes,com.miui.player,com.miui.securitycenter,com.miui.video,com.miui.weather2
+D/BufferQueueConsumer(25348): [](id:630400000001,api:0,p:-1,c:25348) connect: controlledByApp=false
+E/gralloc4(25348): ERROR: Format allocation info not found for format: 38
+E/gralloc4(25348): ERROR: Format allocation info not found for format: 0
+E/gralloc4(25348): Invalid base format! req_base_format = 0x0, req_format = 0x38, type = 0x0
+E/gralloc4(25348): ERROR: Unrecognized and/or unsupported format 0x38 and usage 0xb00
+E/Gralloc4(25348): isSupported(1, 1, 56, 1, ...) failed with 5
+E/GraphicBufferAllocator(25348): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 5
+E/AHardwareBuffer(25348): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -5), handle=0x0
+E/gralloc4(25348): ERROR: Format allocation info not found for format: 38
+E/gralloc4(25348): ERROR: Format allocation info not found for format: 0
+E/gralloc4(25348): Invalid base format! req_base_format = 0x0, req_format = 0x38, type = 0x0
+E/gralloc4(25348): ERROR: Unrecognized and/or unsupported format 0x38 and usage 0xb00
+E/Gralloc4(25348): isSupported(1, 1, 56, 1, ...) failed with 5
+E/GraphicBufferAllocator(25348): Failed to allocate (4 x 4) layerCount 1 format 56 usage b00: 5
+E/AHardwareBuffer(25348): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -5), handle=0x0
+W/libc    (25348): Access denied finding property "ro.vendor.magt.mtk_magt_support"
+I/rep_counter_app(25348): Compiler allocated 5101KB to compile void android.view.ViewRootImpl.performTraversals()
+D/hw-ProcessState(25348): Binder ioctl to enable oneway spam detection failed: Invalid argument
+W/Looper  (25348): PerfMonitor doFrame : time=169ms vsyncFrame=0 latency=2517ms procState=-1 historyMsgCount=4 (msgIndex=1 wall=1057ms seq=4 late=336ms h=android.app.ActivityThread$H w=159)
+D/SurfaceView(25348): UPDATE Surface(name=SurfaceView[com.example.squat_rep_counter_app/com.example.squat_rep_counter_app.MainActivity])/@0x60710e3, mIsProjectionMode = false
+W/Looper  (25348): PerfMonitor doFrame : time=2ms vsyncFrame=0 latency=302ms procState=-1 historyMsgCount=13
+D/FlutterJNI(25348): Sending viewport metrics to the engine.
+W/libc    (25348): Access denied finding property "persist.vendor.debug.gpud.enable"
+E/rep_counter_app(25348): FI open fail: No such file or directory
+W/libc    (25348): Access denied finding property "ro.vendor.display.iris_x7.support"
+I/gralloc4(25348): @set_metadata: update dataspace from GM (0x08010000 -> 0x00000000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+W/libc    (25348): Access denied finding property "ro.vendor.display.iris_x7.support"
+D/BLASTBufferQueue(25348): [SurfaceView[com.example.squat_rep_counter_app/com.example.squat_rep_counter_app.MainActivity]#1](f:0,a:1) acquireNextBufferLocked size=1080x2356 mFrameNumber=1 applyTransaction=true mTimestamp=924051254997769(auto) mPendingTransactions.size=0 graphicBufferId=108868831019018 transform=0
+D/VRI[MainActivity](25348): vri.Setup new sync id=0 syncSeqId=0
+I/gralloc4(25348): @set_metadata: update dataspace from GM (0x08010000 -> 0x00000000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/rep_counter_app(25348): MiuiProcessManagerServiceStub setSchedFifo
+I/MiuiProcessManagerImpl(25348): setSchedFifo pid:25348, mode:3
+W/libc    (25348): Access denied finding property "ro.vendor.display.iris_x7.support"
+E/libEGL  (25348): pre_cache appList: com.android.calendar,com.android.contacts,com.android.fileexplorer,com.android.mms,com.android.settings,com.android.thememanager,com.miui.gallery,com.miui.notes,com.miui.player,com.miui.securitycenter,com.miui.video,com.miui.weather2
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/BLASTBufferQueue(25348): [VRI[MainActivity]#0](f:0,a:1) acquireNextBufferLocked size=1080x2400 mFrameNumber=1 applyTransaction=true mTimestamp=924051291889231(auto) mPendingTransactions.size=0 graphicBufferId=108868831019022 transform=0
+W/Parcel  (25348): Expecting binder but got null!
+D/VRI[MainActivity](25348): vri.reportDrawFinished syncSeqId=0 android.view.ViewRootImpl.lambda$createSyncIfNeeded$4$android-view-ViewRootImpl:4021 android.view.ViewRootImpl$$ExternalSyntheticLambda1.run:6 android.os.Handler.handleCallback:942 android.os.Handler.dispatchMessage:99 android.os.Looper.loopOnce:211 
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/DecorView[](25348): onWindowFocusChanged hasWindowFocus true
+I/HandWritingStubImpl(25348): refreshLastKeyboardType: 1
+I/HandWritingStubImpl(25348): getCurrentKeyboardType: 1
+I/HandWritingStubImpl(25348): getCurrentKeyboardType: 1
+D/FlutterJNI(25348): Sending viewport metrics to the engine.
+I/gralloc4(25348): @set_metadata: update dataspace from GM (0x08010000 -> 0x00000000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/ProfileInstaller(25348): Installing profile for com.example.squat_rep_counter_app
+W/MirrorManager(25348): this model don't Support
+I/gralloc4(25348): @set_metadata: update dataspace from GM (0x08010000 -> 0x00000000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+W/OnBackInvokedCallback(25348): OnBackInvokedCallback is not enabled for the application.
+W/OnBackInvokedCallback(25348): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+W/libc    (25348): Access denied finding property "ro.hardware.chipname"
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/QuirkSettingsLoader(25348): QuirkSettings$MetadataHolderService is not found.
+D/CameraX (25348): QuirkSettings from app metadata: null
+D/CameraX (25348): QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+D/DeviceQuirks(25348): camera2 DeviceQuirks = InvalidVideoProfilesQuirk
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/CameraManagerGlobal(25348): Connecting to camera service
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/CameraExtStub(25348): init android.hardware.camera2.impl.CameraExtImplXiaoMi
+D/CameraInjector(25348): waitForResult: 
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: E
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: X
+W/CameraManagerGlobal(25348): [soar.cts] ignore the status update of camera: 2
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+W/CameraManagerGlobal(25348): [soar.cts] ignore the status update of camera: 3
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/Camera2CameraCoordinator(25348): Updated concurrent camera map: {}
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+W/CameraManagerGlobal(25348): ignore the torch status update of camera: 2
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+W/CameraManagerGlobal(25348): ignore the torch status update of camera: 3
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/Camera2CameraFactory(25348): Updated available camera list: [] -> [0, 1]
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/CameraRepository(25348): Added camera: 0
+D/CameraQuirks(25348): camera2 CameraQuirks = 
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/Camera2CameraInfo(25348): Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_3
+D/CameraRepository(25348): Added camera: 1
+D/CameraQuirks(25348): camera2 CameraQuirks = 
+I/Camera2CameraInfo(25348): Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_3
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/CameraPresencePrvdr(25348): Starting CameraPresenceProvider monitoring.
+I/CameraPresenceSrc(25348): First observer added. Starting monitoring.
+I/Camera2PresenceSrc(25348): Starting system availability monitoring.
+D/Camera2PresenceSrc(25348): System onCameraAvailable: 0
+D/Camera2PresenceSrc(25348): System onCameraAvailable: 1
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/CameraValidator(25348): Verifying camera lens facing on evergo, lensFacingInteger: null
+D/Camera2PresenceSrc(25348): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/Camera2PresenceSrc(25348): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+D/CameraInjector(25348): waitForResult: 
+D/Camera2PresenceSrc(25348): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/DeviceQuirks(25348): video DeviceQuirks = NegativeLatLongSavesIncorrectlyQuirk | MediaCodecDefaultDataSpaceQuirk
+D/Recorder(25348): mRequiredFreeStorageBytes = 50 MB
+D/DeviceQuirks(25348): core DeviceQuirks = SurfaceOrderQuirk
+D/ResolvedFeatureGroup(25348): resolveFeatureGroup: sessionConfig = androidx.camera.core.LegacySessionConfig@147e0fb, lensFacing = 0
+D/CameraUseCaseAdapter(25348): addUseCases: appUseCasesToAdd = [Preview:androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147, ImageCapture:androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188, ImageAnalysis:androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad369], featureGroup = null
+D/UseCase (25348): applyFeaturesToConfig: mFeatureGroup = null, this = Preview:androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147
+D/SupportedOutputSizesCollector(25348): useCaseConfig = androidx.camera.core.impl.PreviewConfig@f497518, candidateSizes = [2304x1728, 2304x1296, 1920x1440, 2304x1040, 1920x1088, 1920x1080, 1440x1088, 1440x1080, 1280x960, 1080x1080, 1600x720, 1560x720, 1520x720, 1440x720, 1280x720, 1080x720, 960x720, 720x720, 720x480, 640x480, 352x288, 320x240, 192x144, 176x144, 192x108, 160x96]
+D/UseCase (25348): applyFeaturesToConfig: mFeatureGroup = null, this = ImageCapture:androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188
+D/SupportedOutputSizesCollector(25348): useCaseConfig = androidx.camera.core.impl.ImageCaptureConfig@9eccac4, candidateSizes = [2304x1728, 2304x1296, 1920x1440, 2304x1040, 1920x1088, 1920x1080, 1440x1088, 1440x1080, 1280x960, 1080x1080, 1600x720, 1560x720, 1520x720, 1440x720, 1280x720, 1080x720, 960x720, 720x720, 720x480, 640x480, 352x288, 320x240, 176x144]
+D/UseCase (25348): applyFeaturesToConfig: mFeatureGroup = null, this = ImageAnalysis:androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad369
+D/SupportedOutputSizesCollector(25348): useCaseConfig = androidx.camera.core.impl.ImageAnalysisConfig@7323dad, candidateSizes = [2304x1728, 2304x1296, 1920x1440, 2304x1040, 1920x1088, 1920x1080, 1440x1088, 1440x1080, 1280x960, 1080x1080, 1600x720, 1560x720, 1520x720, 1440x720, 1280x720, 1080x720, 960x720, 720x720, 720x480, 640x480, 352x288, 320x240, 192x144, 176x144, 192x108, 160x96]
+D/DynamicRangeResolver(25348): Resolved dynamic range for use case androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147 to no compatible HDR dynamic ranges.
+D/DynamicRangeResolver(25348): DynamicRange@20b7473{encoding=UNSPECIFIED, bitDepth=0}
+D/DynamicRangeResolver(25348): ->
+D/DynamicRangeResolver(25348): DynamicRange@ffd28e2{encoding=SDR, bitDepth=8}
+D/SupportedSurfaceCombination(25348): resolvedDynamicRanges = {androidx.camera.core.impl.PreviewConfig@f497518=DynamicRange@ffd28e2{encoding=SDR, bitDepth=8}, androidx.camera.core.impl.ImageCaptureConfig@9eccac4=DynamicRange@ffd28e2{encoding=SDR, bitDepth=8}, androidx.camera.core.impl.ImageAnalysisConfig@7323dad=DynamicRange@ffd28e2{encoding=SDR, bitDepth=8}}
+D/SupportedSurfaceCombination(25348): getSuggestedStreamSpecifications: isPreviewStabilizationOn = false, mIsPreviewStabilizationSupported = false, isFeatureComboInvocation = false
+D/SupportedSurfaceCombination(25348): resolveSpecsByCheckingMethod: checkingMethod = WITHOUT_FEATURE_COMBO
+D/SupportedSurfaceCombination(25348): resolveSpecsBySettings: featureSettings = FeatureSettings{getCameraMode=0, hasVideoCapture=false, getRequiredMaxBitDepth=8, isPreviewStabilizationOn=false, isUltraHdrOn=false, isHighSpeedOn=false, isFeatureComboInvocation=false, requiresFeatureComboQuery=false, getTargetFpsRange=[0, 0], isStrictFpsRequired=false}
+D/CameraQuirks(25348): camera2 CameraQuirks = 
+D/CameraQuirks(25348): camera2 CameraQuirks = 
+D/CameraQuirks(25348): camera2 CameraQuirks = 
+D/SupportedSurfaceCombination(25348): resolveSpecsBySettings: bestSizesAndFps = BestSizesAndMaxFpsForConfigs{bestSizes=[720x480, 720x480, 720x480], bestSizesForStreamUseCase=null, maxFpsForBestSizes=30, maxFpsForStreamUseCase=2147483647, maxFpsForAllSizes=2147483647}
+D/UseCase (25348): applyFeaturesToConfig: mFeatureGroup = null, this = Preview:androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147
+D/Preview (25348): onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=720x480, originalConfiguredResolution=720x480, dynamicRange=DynamicRange@ffd28e2{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@c76f23a, zslDisabled=false}, secondaryStreamSpec null
+D/DeferrableSurface(25348): Surface created[total_surfaces=1, used_surfaces=0](androidx.camera.core.processing.SurfaceEdge$SettableSurface@f4efeeb}
+D/DeferrableSurface(25348): Surface created[total_surfaces=2, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@e9c9ec7}
+D/DeferrableSurface(25348): New surface in use[total_surfaces=2, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@e9c9ec7}
+D/DeferrableSurface(25348): use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@e9c9ec7
+D/UseCase (25348): applyFeaturesToConfig: mFeatureGroup = null, this = ImageCapture:androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188
+D/ImageCapture(25348): onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=720x480, originalConfiguredResolution=720x480, dynamicRange=DynamicRange@ffd28e2{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@dcb6460, zslDisabled=false}, secondaryStreamSpec null
+D/ImageCapture(25348): createPipeline(cameraId: 1, streamSpec: StreamSpec{resolution=720x480, originalConfiguredResolution=720x480, dynamicRange=DynamicRange@ffd28e2{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@dcb6460, zslDisabled=false})
+D/BufferQueueConsumer(25348): [](id:630400000002,api:0,p:-1,c:25348) connect: controlledByApp=true
+D/DeferrableSurface(25348): Surface created[total_surfaces=3, used_surfaces=1](androidx.camera.core.impl.ImmediateSurface@a6f2d19}
+D/UseCase (25348): applyFeaturesToConfig: mFeatureGroup = null, this = ImageAnalysis:androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad369
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Use case androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499 ACTIVE
+D/ImageAnalysis(25348): onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=720x480, originalConfiguredResolution=720x480, dynamicRange=DynamicRange@ffd28e2{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@8689fbf, zslDisabled=false}, secondaryStreamSpec null
+D/BufferQueueConsumer(25348): [](id:630400000003,api:0,p:-1,c:25348) connect: controlledByApp=true
+D/UseCaseAttachState(25348): Active and attached use case: [] for camera: 1
+D/DeferrableSurface(25348): Surface created[total_surfaces=4, used_surfaces=1](androidx.camera.core.impl.ImmediateSurface@d1178db}
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Use case androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052 ACTIVE
+D/UseCaseAttachState(25348): Active and attached use case: [] for camera: 1
+D/ImageCapture(25348): onCameraControlReady
+D/Camera2CameraControlImp(25348): setFlashMode: mFlashMode = 2
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Use case androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499 ACTIVE
+D/UseCaseAttachState(25348): Active and attached use case: [] for camera: 1
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Use case androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad36910830575 INACTIVE
+D/UseCaseAttachState(25348): Active and attached use case: [] for camera: 1
+D/UseCaseAttachState(25348): Active and attached use case: [] for camera: 1
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Use cases [androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052, androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad36910830575] now ATTACHED
+D/Camera2CameraControlImp(25348): setActive: isActive = true
+D/UseCaseAttachState(25348): All use case: [androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052, androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad36910830575] for camera: 1
+D/UseCaseAttachState(25348): Active and attached use case: [androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052] for camera: 1
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Resetting Capture Session
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Skipping Capture Session state check due to current camera state: INITIALIZED and previous session status: false
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Releasing session in state INITIALIZED
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Attempting to force open the camera.
+D/CameraStateRegistry(25348): tryOpenCamera(Camera@d047617[id=1]) [Available Cameras: 1, Already Open: false (Previous state: null)] --> SUCCESS
+D/CameraStateRegistry(25348): Recalculating open cameras:
+D/CameraStateRegistry(25348): Camera                                       State                 
+D/CameraStateRegistry(25348): -------------------------------------------------------------------
+D/CameraStateRegistry(25348): Camera@d047617[id=1]                         OPENING               
+D/CameraStateRegistry(25348): Camera@b714bca[id=0]                         UNKNOWN               
+D/CameraStateRegistry(25348): -------------------------------------------------------------------
+D/CameraStateRegistry(25348): Open count: 1 (Max allowed: 1)
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Opening camera.
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Transitioning camera internal state: INITIALIZED --> OPENING
+D/CameraStateMachine(25348): New public camera state CameraState{type=OPENING, error=null} from OPENING and null
+D/CameraStateMachine(25348): Publishing new public camera state CameraState{type=OPENING, error=null}
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/UseCaseAttachState(25348): All use case: [androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052, androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad36910830575] for camera: 1
+D/CameraExtImplXiaoMi(25348): initCameraDevice: 1
+D/BufferQueueConsumer(25348): [](id:630400000004,api:0,p:-1,c:25348) connect: controlledByApp=true
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/MiuiMultiWindowUtils(25348): freeform resolution args raw data:{  "xun": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.5,"original_scale":0.6133,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.5,"original_scale":0.6133,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1917},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1917},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":0.2667},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":0.2667}    }  },    "yudi": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":0.1778},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":0.1778}    }  },  "liuqin": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":0.1778},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":0.1778}    }  },  "pipa": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.3334,"original_scale":0.835,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.1278},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":0.1778},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":0.1778}    }  },  "yunluo": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.48,"original_scale":0.6133,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.48,"original_scale":0.6133,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0
+E/MiuiMultiWindowUtils(25348): initFreeFormResolutionArgs failed, device is evergo
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/IS_CTS_MODE(25348): false
+D/MULTI_WINDOW_SWITCH_ENABLED(25348): false
+D/Camera2PresenceSrc(25348): System onCameraUnavailable: 1
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/Camera2PresenceSrc(25348): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Use case androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052 ACTIVE
+D/UseCaseAttachState(25348): Active and attached use case: [androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052] for camera: 1
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Use case androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499 ACTIVE
+D/UseCaseAttachState(25348): Active and attached use case: [androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052] for camera: 1
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Use case androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad36910830575 INACTIVE
+D/UseCaseAttachState(25348): Active and attached use case: [androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052] for camera: 1
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} CameraDevice.onOpened()
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Transitioning camera internal state: OPENING --> OPENED
+D/CameraStateRegistry(25348): Recalculating open cameras:
+D/CameraStateRegistry(25348): Camera                                       State                 
+D/CameraStateRegistry(25348): -------------------------------------------------------------------
+D/CameraStateRegistry(25348): Camera@d047617[id=1]                         OPEN                  
+D/CameraStateRegistry(25348): Camera@b714bca[id=0]                         UNKNOWN               
+D/CameraStateRegistry(25348): -------------------------------------------------------------------
+D/CameraStateRegistry(25348): Open count: 1 (Max allowed: 1)
+D/CameraStateMachine(25348): New public camera state CameraState{type=OPEN, error=null} from OPEN and null
+D/CameraStateMachine(25348): Publishing new public camera state CameraState{type=OPEN, error=null}
+D/UseCaseAttachState(25348): All use case: [androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052, androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad36910830575] for camera: 1
+D/StreamUseCaseUtil(25348): populateSurfaceToStreamUseCaseMapping() - streamUseCaseMap = {}
+D/UseCaseAttachState(25348): Active and attached use case: [androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052] for camera: 1
+D/SyncCaptureSessionBase(25348): [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@ecb8016] getSurface done with results: [Surface(name=null)/@0x7228abc, Surface(name=null)/@0x985f9d8, Surface(name=null)/@0x53b6131]
+D/CaptureSession(25348): Opening capture session.
+D/Camera2CaptureRequestBuilder(25348): template type = 1
+D/Camera2CaptureRequestBuilder(25348): applyAeFpsRange: expectedFrameRateRange = [0, 0]
+D/SyncCaptureSessionImpl(25348): [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@ecb8016] start openCaptureSession
+D/DeferrableSurface(25348): use count+1, useCount=2 androidx.camera.core.SurfaceRequest$2@e9c9ec7
+D/DeferrableSurface(25348): New surface in use[total_surfaces=4, used_surfaces=2](androidx.camera.core.impl.ImmediateSurface@a6f2d19}
+D/DeferrableSurface(25348): use count+1, useCount=1 androidx.camera.core.impl.ImmediateSurface@a6f2d19
+D/DeferrableSurface(25348): New surface in use[total_surfaces=4, used_surfaces=3](androidx.camera.core.impl.ImmediateSurface@d1178db}
+D/DeferrableSurface(25348): use count+1, useCount=1 androidx.camera.core.impl.ImmediateSurface@d1178db
+D/CameraDevice-JV-1(25348): waitUntilIdle: E. id = 1
+D/CameraDevice-JV-1(25348): waitUntilIdle: X
+D/SyncCaptureSessionImpl(25348): [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@ecb8016] Session onConfigured()
+D/CaptureSession(25348): Attempting to send capture request onConfigured
+D/CaptureSession(25348): Issuing request for session.
+D/Camera2CaptureRequestBuilder(25348): createCaptureRequest
+D/Camera2CaptureRequestBuilder(25348): applyAeFpsRange: expectedFrameRateRange = [0, 0]
+D/Camera2CaptureRequestBuilder(25348): applyVideoStabilization: mode = null
+D/CaptureSession(25348): CameraCaptureSession.onConfigured() mState=OPENED
+D/CaptureSession(25348): CameraCaptureSession.onReady() OPENED
+D/Camera2CameraImpl(25348): {Camera@d047617[id=1]} Use case androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad36910830575 ACTIVE
+D/UseCaseAttachState(25348): Active and attached use case: [androidx.camera.core.ImageCapture-17f08b21-0a15-4038-94d6-9d5a1c25b188227684499, androidx.camera.core.Preview-bc7e9f1f-fa76-4941-9136-cc8d8bffb147198462052, androidx.camera.core.ImageAnalysis-55aae989-5f24-48fa-8a01-ca576cbad36910830575] for camera: 1
+D/CaptureSession(25348): Attempting to submit CaptureRequest after setting
+D/CaptureSession(25348): Issuing request for session.
+D/Camera2CaptureRequestBuilder(25348): createCaptureRequest
+D/Camera2CaptureRequestBuilder(25348): applyAeFpsRange: expectedFrameRateRange = [0, 0]
+D/Camera2CaptureRequestBuilder(25348): applyVideoStabilization: mode = null
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/ion     (25348): ioctl c0044901 failed with code -1: Invalid argument
+D/nativeloader(25348): Load /data/app/~~3TER6c865BRiZU3mp0FF1Q==/com.example.squat_rep_counter_app-Q5VFn0Yh9rI5koyIm1_9FA==/base.apk!/lib/arm64-v8a/libimage_processing_util_jni.so using class loader ns clns-4 (caller=/data/app/~~3TER6c865BRiZU3mp0FF1Q==/com.example.squat_rep_counter_app-Q5VFn0Yh9rI5koyIm1_9FA==/base.apk): ok
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/Camera2PresenceSrc(25348): System onCameraAccessPrioritiesChanged.
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/Camera2PresenceSrc(25348): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+D/TransportRuntime.JobInfoScheduler(25348): Scheduling upload for context TransportContext(cct, DEFAULT, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) with jobId=-1515509056 in 210792ms(Backend next call timestamp 1784705624297). Attempt 1
+D/CompatibilityChangeReporter(25348): Compat change id reported: 194532703; UID 10323; state: ENABLED
+D/TransportRuntime.JobInfoScheduler(25348): Scheduling upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) with jobId=-1510528319 in 86400000ms(Backend next call timestamp 1784408317631). Attempt 1
+W/LibraryVersion(25348): Failed to get app version for libraryName: shared-installation-id
+W/LibraryVersion(25348): Failed to get app version for libraryName: shared-remote-config
+D/MLKit RemoteConfigRestC(25348): Loaded cached remote config.
+I/PoseTaskWithRes(25348): vision_pose_detection_enable_acceleration = true
+I/PoseTaskWithRes(25348): vision_pose_detection_enable_acceleration_gpu = true
+D/TransportRuntime.SQLiteEventStore(25348): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+D/MLKit RemoteConfigRestC(25348): Got remote config.
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/TransportRuntime.JobInfoScheduler(25348): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+D/libMEOW (25348): meow new tls: 0xb400007a4f0757c0
+D/libMEOW (25348): applied 1 plugins for [com.example.squat_rep_counter_app]:
+D/libMEOW (25348):   plugin 1: [libMEOW_gift.so]:
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/TransportRuntime.SQLiteEventStore(25348): Storing event with priority=DEFAULT, name=FIREBASE_ML_SDK for destination cct
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+D/TransportRuntime.JobInfoScheduler(25348): Upload for context TransportContext(cct, DEFAULT, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/TransportRuntime.SQLiteEventStore(25348): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+I/PoseTaskWithRes(25348): graphVariant = 
+D/TransportRuntime.JobInfoScheduler(25348): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+D/TransportRuntime.SQLiteEventStore(25348): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+D/TransportRuntime.JobInfoScheduler(25348): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+D/TransportRuntime.SQLiteEventStore(25348): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+D/TransportRuntime.JobInfoScheduler(25348): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+D/nativeloader(25348): Load /data/app/~~3TER6c865BRiZU3mp0FF1Q==/com.example.squat_rep_counter_app-Q5VFn0Yh9rI5koyIm1_9FA==/base.apk!/lib/arm64-v8a/libxeno_native.so using class loader ns clns-4 (caller=/data/app/~~3TER6c865BRiZU3mp0FF1Q==/com.example.squat_rep_counter_app-Q5VFn0Yh9rI5koyIm1_9FA==/base.apk!classes11.dex): ok
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+I/native  (25348): I0000 00:00:1784705413.764477   26290 register_natives.cc:68] Skipping registration and clearing exception. Class or native methods not found, may be unused and/or trimmed by Proguard.
+I/native  (25348): I0000 00:00:1784705413.765367   26290 asset_manager_util.cc:61] Created global reference to asset manager.
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+I/rep_counter_app(25348): hiddenapi: Accessing hidden method Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class; (runtime_flags=0, domain=core-platform, api=unsupported) from Lcom/google/android/gms/internal/mlkit_vision_mediapipe/zzcn; (domain=app, TargetSdkVersion=36) using reflection: allowed
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/native  (25348): I0000 00:00:1784705413.826160   26290 graph.cc:502] Start running the graph, waiting for inputs.
+I/native  (25348): I0000 00:00:1784705413.826388   26290 gl_context_egl.cc:86] Successfully initialized EGL. Major : 1 Minor: 4
+D/libMEOW (25348): meow new tls: 0xb400007a12b3c400
+D/libMEOW (25348): applied 1 plugins for [com.example.squat_rep_counter_app]:
+D/libMEOW (25348):   plugin 1: [libMEOW_gift.so]:
+I/native  (25348): I0000 00:00:1784705413.835896   26302 gl_context.cc:374] GL version: 3.2 (OpenGL ES 3.2 v1.r32p1-01eac0.745b2925e235161571d02cd6e9b890a7), renderer: Mali-G57 MC2
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+I/native  (25348): I0000 00:00:1784705413.863555   26300 resource_util_android.cc:82] Successfully loaded: mlkit_pose/pose_person_detector_f16.tflite
+W/libc    (25348): Access denied finding property "ro.hardware.chipname"
+I/tflite  (25348): Created TensorFlow Lite XNNPACK delegate for CPU.
+I/tflite  (25348): Initialized TensorFlow Lite runtime.
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/tflite  (25348): Replacing 291 out of 291 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for the whole graph.
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+W/native  (25348): W0000 00:00:1784705414.260958   26300 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/native  (25348): I0000 00:00:1784705414.310382   26296 resource_util_android.cc:82] Successfully loaded: mlkit_pose/pose_landmark_detector_lite_f16_inf.tflite
+I/tflite  (25348): Replacing 283 out of 283 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for the whole graph.
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+W/native  (25348): W0000 00:00:1784705414.453935   26296 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/TransportRuntime.SQLiteEventStore(25348): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+D/TransportRuntime.JobInfoScheduler(25348): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 327KB AllocSpace bytes, 46(15MB) LOS objects, 48% free, 25MB/49MB, paused 189us,150us total 293.513ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+W/native  (25348): W0000 00:00:1784705414.808925   26295 landmark_projection_calculator.cc:189] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+I/native  (25348): I0000 00:00:1784705414.809191   26295 jni_util.cc:41] GetEnv: not attached
+D/TransportRuntime.SQLiteEventStore(25348): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+D/TransportRuntime.JobInfoScheduler(25348): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+D/TransportRuntime.SQLiteEventStore(25348): Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+D/TransportRuntime.JobInfoScheduler(25348): Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+W/rep_counter_app(25348): Suspending all threads took: 5.138ms
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+I/rep_counter_app(25348): Background concurrent copying GC freed 732KB AllocSpace bytes, 98(35MB) LOS objects, 49% free, 15MB/30MB, paused 49us,5.267ms total 246.111ms
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/native  (25348): I0000 00:00:1784705415.322207   26296 jni_util.cc:41] GetEnv: not attached
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 238KB AllocSpace bytes, 42(17MB) LOS objects, 49% free, 8046KB/15MB, paused 194us,37us total 118.083ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+I/rep_counter_app(25348): Background young concurrent copying GC freed 320KB AllocSpace bytes, 16(5740KB) LOS objects, 10% free, 14MB/15MB, paused 1.475ms,216us total 107.064ms
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 223KB AllocSpace bytes, 35(13MB) LOS objects, 49% free, 21MB/43MB, paused 2.137ms,4.160ms total 450.171ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background young concurrent copying GC freed 366KB AllocSpace bytes, 72(25MB) LOS objects, 49% free, 22MB/43MB, paused 615us,60us total 148.378ms
+I/rep_counter_app(25348): Background concurrent copying GC freed 290KB AllocSpace bytes, 42(15MB) LOS objects, 49% free, 6553KB/12MB, paused 64us,40us total 101.001ms
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+I/rep_counter_app(25348): Background young concurrent copying GC freed 183KB AllocSpace bytes, 18(6820KB) LOS objects, 0% free, 13MB/13MB, paused 74us,186us total 111.676ms
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 289KB AllocSpace bytes, 57(19MB) LOS objects, 49% free, 10MB/20MB, paused 1.858ms,170us total 234.539ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 338KB AllocSpace bytes, 47(15MB) LOS objects, 49% free, 12MB/25MB, paused 60us,45us total 101.359ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background young concurrent copying GC freed 216KB AllocSpace bytes, 24(8772KB) LOS objects, 6% free, 23MB/25MB, paused 2.315ms,42us total 123.642ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/native  (25348): I0000 00:00:1784705417.615039   26301 jni_util.cc:41] GetEnv: not attached
+I/rep_counter_app(25348): Background concurrent copying GC freed 227KB AllocSpace bytes, 52(19MB) LOS objects, 49% free, 16MB/32MB, paused 59us,79us total 100.340ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+D/Camera2PresenceSrc(25348): System onCameraAccessPrioritiesChanged.
+D/Camera2PresenceSrc(25348): System onCameraAccessPrioritiesChanged.
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/Camera2PresenceSrc(25348): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+D/Camera2PresenceSrc(25348): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/native  (25348): I0000 00:00:1784705418.193576   26298 jni_util.cc:41] GetEnv: not attached
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 266KB AllocSpace bytes, 31(11MB) LOS objects, 49% free, 13MB/27MB, paused 196us,90us total 132.279ms
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/native  (25348): I0000 00:00:1784705418.634981   26299 jni_util.cc:41] GetEnv: not attached
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 248KB AllocSpace bytes, 31(11MB) LOS objects, 49% free, 8097KB/15MB, paused 443us,44us total 152.213ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background young concurrent copying GC freed 215KB AllocSpace bytes, 12(3612KB) LOS objects, 0% free, 24MB/24MB, paused 79us,50us total 126.098ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/native  (25348): I0000 00:00:1784705419.162978   26300 jni_util.cc:41] GetEnv: not attached
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 212KB AllocSpace bytes, 55(21MB) LOS objects, 49% free, 13MB/27MB, paused 80us,536us total 214.410ms
+D/Camera2PresenceSrc(25348): System onCameraAccessPrioritiesChanged.
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/Camera2PresenceSrc(25348): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+D/Camera2PresenceSrc(25348): System onCameraAccessPrioritiesChanged.
+D/CameraInjector(25348): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+D/CameraInjector(25348): waitForResult: 
+D/Camera2PresenceSrc(25348): [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 197KB AllocSpace bytes, 23(10MB) LOS objects, 49% free, 13MB/27MB, paused 56us,45us total 126.572ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/rep_counter_app(25348): Background concurrent copying GC freed 342KB AllocSpace bytes, 34(13MB) LOS objects, 49% free, 10174KB/19MB, paused 415us,49us total 101.474ms
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
+I/mali_config(25348): @get_buffer_dataspace_setting: update dataspace from GE (0x00000000 -> 0x08020000)
+E/gralloc4(25348): Empty SMPTE 2094-40 data
 Lost connection to device.

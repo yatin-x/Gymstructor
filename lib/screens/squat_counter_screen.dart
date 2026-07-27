@@ -71,7 +71,12 @@ class _ExerciseReviewFrame {
 }
 
 class SquatCounterScreen extends StatefulWidget {
-  const SquatCounterScreen({super.key});
+  const SquatCounterScreen({
+    super.key,
+    this.initialExercise,
+  });
+
+  final ExerciseType? initialExercise;
 
   @override
   State<SquatCounterScreen> createState() => _SquatCounterScreenState();
@@ -235,7 +240,8 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
 
       setState(() {
         _isReady = true;
-        _status = 'Detecting exercise';
+        _applyInitialExerciseSelection();
+        _status = _statusText();
       });
 
       await controller.startImageStream(_handleCameraImage);
@@ -257,6 +263,24 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         _isBusy = false;
       }),
     );
+  }
+
+  void _applyInitialExerciseSelection() {
+    final initialExercise = widget.initialExercise;
+    if (initialExercise == null) {
+      _manualExercise = null;
+      _lockedExercise = null;
+      _detectedExercise = null;
+      _activeExercise = null;
+      _trackerState = _TrackerState.detectingExercise;
+      return;
+    }
+
+    _manualExercise = initialExercise;
+    _lockedExercise = initialExercise;
+    _detectedExercise = initialExercise;
+    _activeExercise = initialExercise;
+    _trackerState = _TrackerState.countingReps;
   }
 
   Future<void> _processCameraImage(CameraImage image) async {
@@ -391,14 +415,19 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         reps = repCounter.reps;
         repCompleted = reps > previousReps;
         formFeedback = _formChecker.check(countingExercise, features, phase);
-        poseCorrection = await _skeletonGenerator.generate(
-          SkeletonGenerationRequest(
-            exercise: countingExercise,
-            pose: pose,
-            features: features,
-            phase: phase,
-          ),
-        );
+        
+        // Use skeleton generation for non-squat exercises only
+        // Squats use deviation-based overlay instead
+        if (countingExercise != ExerciseType.squat) {
+          poseCorrection = await _skeletonGenerator.generate(
+            SkeletonGenerationRequest(
+              exercise: countingExercise,
+              pose: pose,
+              features: features,
+              phase: phase,
+            ),
+          );
+        }
       }
     }
 
@@ -618,7 +647,9 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       _completedReviewFrame = _ExerciseReviewFrame(
         exercise: bestFrame.exercise,
         userLandmarks: bestFrame.userLandmarks,
-        correctLandmarks: bestFrame.correctLandmarks,
+        correctLandmarks: generatedVideo.frames.isNotEmpty
+            ? generatedVideo.frames.first
+            : bestFrame.correctLandmarks,
         userFrames: userFrames.isEmpty
             ? [bestFrame.userLandmarks]
             : List.unmodifiable(userFrames),
@@ -1206,7 +1237,9 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
                       correctedLandmarks:
                           _poseCorrection.correctedLandmarks,
                       isGoodForm: _formFeedback.isGood,
+                      mirrorHorizontally: false,
                     ),
+                    child: const SizedBox.expand(),
                   ),
                   Positioned(
                     left: 12,

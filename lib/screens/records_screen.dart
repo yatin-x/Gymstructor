@@ -1,6 +1,112 @@
-import 'package:flutter/material.dart';
+import 'dart:math' as math;
 
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../data/models.dart';
 import '../logic/exercise_type.dart';
+import '../services/gamification_service.dart';
+import '../services/goals_service.dart';
+import '../services/points_engine.dart';
+import '../services/session_service.dart';
+
+const _accentSquat = Color(0xFF18A058);
+const _accentPushup = Color(0xFF4EA1FF);
+const _accentDeadlift = Color(0xFFFFB020);
+
+Color _accentFor(ExerciseType exercise) {
+  switch (exercise) {
+    case ExerciseType.squat:
+      return _accentSquat;
+    case ExerciseType.pushup:
+      return _accentPushup;
+    case ExerciseType.deadlift:
+      return _accentDeadlift;
+  }
+}
+
+String _relativeDate(DateTime dt) {
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final day = DateTime(dt.year, dt.month, dt.day);
+  final diff = today.difference(day).inDays;
+  if (diff <= 0) return 'Today';
+  if (diff == 1) return 'Yesterday';
+  if (diff < 7) return '$diff days ago';
+  return '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+}
+
+/// Gamification summary: level + XP progress + streak. Shown at the top of the
+/// Records tab.
+class _ProgressHeader extends StatelessWidget {
+  const _ProgressHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final profile = context.watch<GamificationService>().profile;
+    final xp = profile?.xp ?? 0;
+    final level = profile?.level ?? 1;
+    final into = PointsEngine.xpIntoLevel(xp);
+    final span = math.max(1, PointsEngine.xpSpanOfLevel(xp));
+    final streak = profile?.currentStreak ?? 0;
+    final longest = profile?.longestStreak ?? 0;
+
+    return _Panel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _MetricBadge(label: 'L$level', color: _accentSquat),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Level progress',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 6),
+                    LinearProgressIndicator(
+                      value: into / span,
+                      minHeight: 8,
+                      borderRadius: BorderRadius.circular(8),
+                      color: _accentSquat,
+                      backgroundColor: Colors.white.withValues(alpha: 0.08),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                '$xp XP',
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              const Icon(Icons.local_fire_department,
+                  color: Color(0xFFFF6B35), size: 18),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  '$streak day streak  |  best $longest',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white70),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 class RecordsScreen extends StatelessWidget {
   const RecordsScreen({
@@ -12,28 +118,17 @@ class RecordsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const records = [
-      _RecordData(
-        exercise: ExerciseType.squat,
-        reps: 18,
-        date: 'Today',
-        score: 91,
-        accent: Color(0xFF18A058),
-      ),
-      _RecordData(
-        exercise: ExerciseType.pushup,
-        reps: 26,
-        date: 'Prototype',
-        score: 88,
-        accent: Color(0xFF4EA1FF),
-      ),
-      _RecordData(
-        exercise: ExerciseType.deadlift,
-        reps: 12,
-        date: 'Prototype',
-        score: 84,
-        accent: Color(0xFFFFB020),
-      ),
+    final sessions = context.watch<SessionService>();
+
+    final records = [
+      for (final exercise in ExerciseType.values)
+        _RecordData(
+          exercise: exercise,
+          reps: sessions.bestReps[exercise] ?? 0,
+          date: _bestDate(sessions, exercise),
+          score: _bestScore(sessions, exercise),
+          accent: _accentFor(exercise),
+        ),
     ];
 
     return _PrototypeScaffold(
@@ -41,14 +136,101 @@ class RecordsScreen extends StatelessWidget {
       title: 'Records',
       subtitle: 'Highest reps by exercise',
       children: [
-        for (final record in records) _RecordCard(record: record),
-        const _NoteCard(
-          icon: Icons.cloud_off,
-          title: 'Local prototype',
-          body:
-              'These records are placeholder UI values.',
-        ),
+        const _ProgressHeader(),
+        const _SectionHeader('Personal Bests'),
+        if (sessions.loading)
+          const _LoadingCard(text: 'Loading records...')
+        else ...[
+          for (final record in records) _RecordCard(record: record),
+          const SizedBox(height: 16),
+          const _SectionHeader('Recent Sessions'),
+          if (sessions.recent.isEmpty)
+            const _NoteCard(
+              icon: Icons.fitness_center,
+              title: 'No sets yet',
+              body:
+                  'Finish a set on the counter and tap End Set to set your first record.',
+            )
+          else
+            for (final session in sessions.recent.take(10))
+              _SessionRow(session: session),
+          if (sessions.error != null)
+            _NoteCard(
+              icon: Icons.cloud_off,
+              title: 'Offline',
+              body: sessions.error!,
+            ),
+        ],
       ],
+    );
+  }
+
+  String _bestDate(SessionService sessions, ExerciseType exercise) {
+    WorkoutSession? best;
+    for (final s in sessions.recent) {
+      if (s.exercise == exercise && (best == null || s.reps > best.reps)) {
+        best = s;
+      }
+    }
+    return best == null ? 'No sets yet' : _relativeDate(best.endedAt);
+  }
+
+  int _bestScore(SessionService sessions, ExerciseType exercise) {
+    WorkoutSession? best;
+    for (final s in sessions.recent) {
+      if (s.exercise == exercise && (best == null || s.reps > best.reps)) {
+        best = s;
+      }
+    }
+    return best?.formScore.round() ?? 0;
+  }
+}
+
+class _SessionRow extends StatelessWidget {
+  const _SessionRow({required this.session});
+
+  final WorkoutSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Panel(
+      child: Row(
+        children: [
+          _MetricBadge(
+            label: session.exercise.shortName,
+            color: _accentFor(session.exercise),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  session.exercise.displayName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  '${_relativeDate(session.endedAt)}  |  '
+                  'Form ${session.formScore.round()}  |  '
+                  '${session.goodReps}/${session.reps} good',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white70),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            '${session.reps}',
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
+          ),
+          const SizedBox(width: 4),
+          const Text('reps', style: TextStyle(color: Colors.white70)),
+        ],
+      ),
     );
   }
 }
@@ -63,14 +245,59 @@ class FormInsightsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const insights = [
-      _InsightData('Squat depth consistency', 0.82, Color(0xFF18A058)),
-      _InsightData('Knee tracking', 0.74, Color(0xFF4EA1FF)),
-      _InsightData('Spine control', 0.68, Color(0xFFFFB020)),
-      _InsightData('Rep tempo', 0.79, Color(0xFFE879F9)),
-      _InsightData('Left/right symmetry', 0.71, Color(0xFF18A058)),
-      _InsightData('Hip hinge quality', 0.65, Color(0xFF4EA1FF)),
+    final sessions = context.watch<SessionService>();
+    final recent = sessions.recent;
+
+    // Aggregate real metrics from saved per-set data.
+    final depthValues = [
+      for (final s in recent)
+        if (s.depthVariance != null) math.sqrt(math.max(0, s.depthVariance!)),
     ];
+    final avgDepthStd =
+        depthValues.isEmpty ? null : depthValues.reduce((a, b) => a + b) / depthValues.length;
+    // Consistency: lower std -> higher score. 15 deg std maps to 0.
+    final depthConsistency =
+        avgDepthStd == null ? null : (1 - (avgDepthStd / 15.0)).clamp(0.0, 1.0);
+
+    final tempoValues = [
+      for (final s in recent)
+        if (s.avgTempoSeconds != null) s.avgTempoSeconds!,
+    ];
+    final avgTempo = tempoValues.isEmpty
+        ? null
+        : tempoValues.reduce((a, b) => a + b) / tempoValues.length;
+    double? tempoConsistency;
+    if (tempoValues.length >= 2) {
+      final mean = avgTempo!;
+      final variance = tempoValues
+              .map((t) => (t - mean) * (t - mean))
+              .reduce((a, b) => a + b) /
+          tempoValues.length;
+      final std = math.sqrt(variance);
+      tempoConsistency = (1 - (std / 1.5)).clamp(0.0, 1.0);
+    }
+
+    final symValues = [
+      for (final s in recent)
+        if (s.avgSymmetry != null) s.avgSymmetry!,
+    ];
+    final avgSym = symValues.isEmpty
+        ? null
+        : symValues.reduce((a, b) => a + b) / symValues.length;
+    final symmetryScore =
+        avgSym == null ? null : (1 - (avgSym / 25.0)).clamp(0.0, 1.0);
+
+    final avgDepthAngle = () {
+      final values = [
+        for (final s in recent)
+          if (s.avgPrimaryAngle != null) s.avgPrimaryAngle!,
+      ];
+      return values.isEmpty
+          ? null
+          : values.reduce((a, b) => a + b) / values.length;
+    }();
+
+    final hasData = recent.isNotEmpty;
 
     return _PrototypeScaffold(
       embedded: embedded,
@@ -78,31 +305,66 @@ class FormInsightsScreen extends StatelessWidget {
       subtitle: 'Movement quality and form metrics',
       children: [
         const _SectionHeader('Movement Quality'),
-        for (final insight in insights) _InsightCard(data: insight),
-        const SizedBox(height: 16),
-        const _SectionHeader('Form Breakdown'),
-        const _MetricRow(
-          label: 'Average depth',
-          value: '92°',
-          color: Color(0xFF18A058),
-        ),
-        const _MetricRow(
-          label: 'Tempo consistency',
-          value: '2.1s',
-          color: Color(0xFF4EA1FF),
-        ),
-        const _MetricRow(
-          label: 'Symmetry score',
-          value: '85%',
-          color: Color(0xFFFFB020),
-        ),
-        const SizedBox(height: 16),
-        const _NoteCard(
-          icon: Icons.auto_graph,
-          title: 'Prototype data',
-          body:
-              'These metrics are placeholder values. Connect to saved PoseFeatures per rep to show real trends and improvement over time.',
-        ),
+        if (sessions.loading)
+          const _LoadingCard(text: 'Loading insights...')
+        else if (!hasData)
+          const _NoteCard(
+            icon: Icons.auto_graph,
+            title: 'No data yet',
+            body:
+                'Complete a few sets to unlock form insights. Depth consistency, tempo, and symmetry are computed from your saved reps.',
+          )
+        else ...[
+          _InsightCard(
+            data: _InsightData(
+              'Depth consistency',
+              depthConsistency ?? 0,
+              _accentSquat,
+            ),
+          ),
+          _InsightCard(
+            data: _InsightData(
+              'Tempo consistency',
+              tempoConsistency ?? (recent.length < 2 ? 0 : 0.5),
+              const Color(0xFF4EA1FF),
+            ),
+          ),
+          _InsightCard(
+            data: _InsightData(
+              'Left/right symmetry',
+              symmetryScore ?? 0,
+              const Color(0xFFFFB020),
+            ),
+          ),
+          const SizedBox(height: 16),
+          const _SectionHeader('Form Breakdown'),
+          _MetricRow(
+            label: 'Average depth (primary angle)',
+            value: avgDepthAngle == null
+                ? '--'
+                : '${avgDepthAngle.round()}°',
+            color: _accentSquat,
+          ),
+          _MetricRow(
+            label: 'Average tempo',
+            value: avgTempo == null ? '--' : '${avgTempo.toStringAsFixed(1)}s',
+            color: const Color(0xFF4EA1FF),
+          ),
+          _MetricRow(
+            label: 'Symmetry score',
+            value: symmetryScore == null
+                ? '--'
+                : '${(symmetryScore * 100).round()}%',
+            color: const Color(0xFFFFB020),
+          ),
+          const SizedBox(height: 16),
+          _NoteCard(
+            icon: Icons.insights,
+            title: 'Based on ${recent.length} set${recent.length == 1 ? '' : 's'}',
+            body:
+                'These metrics update as you train. More consistent depth, steadier tempo, and tighter left/right symmetry raise your scores.',
+          ),
+        ],
       ],
     );
   }
@@ -118,49 +380,219 @@ class GoalsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const goals = [
-      _GoalData('Squat', '20 clean reps', 18, 20, Color(0xFF18A058)),
-      _GoalData('Push-up', '30 reps unbroken', 21, 30, Color(0xFF4EA1FF)),
-      _GoalData('Deadlift', '10 perfect hinges', 7, 10, Color(0xFFFFB020)),
-    ];
+    final goalsService = context.watch<GoalsService>();
+    final goals = goalsService.goals;
+    final active = goals.where((g) => !g.completed).toList();
+    final completed = goals.where((g) => g.completed).toList();
 
     return _PrototypeScaffold(
       embedded: embedded,
       title: 'Goals',
       subtitle: 'Planned progress targets',
       children: [
-        const _SectionHeader('Active Goals'),
-        for (final goal in goals) _GoalCard(data: goal),
-        const SizedBox(height: 16),
-        const _SectionHeader('Coach Lab Features'),
-        const _LabFeature(
-          icon: Icons.view_in_ar,
-          title: 'AI skeleton generator',
-          description: 'Replace rule-based landmarks with a trained correct-form motion model.',
-        ),
-        const _LabFeature(
-          icon: Icons.speed,
-          title: 'Tempo coach',
-          description: 'Detect rushed reps and guide controlled eccentric/concentric timing.',
-        ),
-        const _LabFeature(
-          icon: Icons.warning_amber,
-          title: 'Fatigue prediction',
-          description: 'Use rep angle drift and speed changes to warn before form breaks.',
-        ),
-        const _LabFeature(
-          icon: Icons.ios_share,
-          title: 'Coach export',
-          description: 'Package set summaries for a trainer or physiotherapist.',
-        ),
-        const SizedBox(height: 16),
-        const _NoteCard(
-          icon: Icons.flag,
-          title: 'Prototype controls',
-          body:
-              'Goal editing and reminders are UI-only for now. Storage can be added without changing the camera pipeline.',
-        ),
+        _AddGoalButton(onTap: () => _showAddGoalSheet(context)),
+        if (goalsService.loading)
+          const _LoadingCard(text: 'Loading goals...')
+        else ...[
+          const _SectionHeader('Active Goals'),
+          if (active.isEmpty)
+            const _NoteCard(
+              icon: Icons.flag,
+              title: 'No active goals',
+              body:
+                  'Add a goal above and progress updates automatically every time you finish a set.',
+            )
+          else
+            for (final goal in active)
+              _GoalCard(
+                data: _GoalData(
+                  goal.exercise.displayName,
+                  goal.title,
+                  goal.currentReps,
+                  goal.targetReps,
+                  _accentFor(goal.exercise),
+                ),
+                completed: false,
+                onDelete: goal.id == null
+                    ? null
+                    : () => context.read<GoalsService>().deleteGoal(goal.id!),
+              ),
+          if (completed.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            const _SectionHeader('Completed'),
+            for (final goal in completed)
+              _GoalCard(
+                data: _GoalData(
+                  goal.exercise.displayName,
+                  goal.title,
+                  goal.currentReps,
+                  goal.targetReps,
+                  _accentFor(goal.exercise),
+                ),
+                completed: true,
+                onDelete: goal.id == null
+                    ? null
+                    : () => context.read<GoalsService>().deleteGoal(goal.id!),
+              ),
+          ],
+          if (goalsService.error != null)
+            _NoteCard(
+              icon: Icons.cloud_off,
+              title: 'Offline',
+              body: goalsService.error!,
+            ),
+        ],
       ],
+    );
+  }
+
+  void _showAddGoalSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF10151C),
+      showDragHandle: true,
+      builder: (sheetContext) => Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(sheetContext).viewInsets.bottom,
+        ),
+        child: const _AddGoalSheet(),
+      ),
+    );
+  }
+}
+
+class _AddGoalButton extends StatelessWidget {
+  const _AddGoalButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: FilledButton.icon(
+        style: FilledButton.styleFrom(
+          backgroundColor: _accentSquat,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+        ),
+        onPressed: onTap,
+        icon: const Icon(Icons.add),
+        label: const Text('Add Goal'),
+      ),
+    );
+  }
+}
+
+class _AddGoalSheet extends StatefulWidget {
+  const _AddGoalSheet();
+
+  @override
+  State<_AddGoalSheet> createState() => _AddGoalSheetState();
+}
+
+class _AddGoalSheetState extends State<_AddGoalSheet> {
+  ExerciseType _exercise = ExerciseType.squat;
+  final _titleController = TextEditingController();
+  final _targetController = TextEditingController(text: '20');
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _targetController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'New Goal',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 16),
+            DropdownButtonFormField<ExerciseType>(
+              initialValue: _exercise,
+              decoration: const InputDecoration(labelText: 'Exercise'),
+              items: [
+                for (final e in ExerciseType.values)
+                  DropdownMenuItem(value: e, child: Text(e.displayName)),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _exercise = value);
+              },
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _titleController,
+              decoration: const InputDecoration(
+                labelText: 'Title (optional)',
+                hintText: 'e.g. 20 clean reps',
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _targetController,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'Target reps',
+              ),
+            ),
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: _accentSquat),
+                onPressed: _save,
+                child: const Text('Save Goal'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _save() async {
+    final target = int.tryParse(_targetController.text.trim()) ?? 0;
+    if (target <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter a target greater than 0')),
+      );
+      return;
+    }
+    await context
+        .read<GoalsService>()
+        .addGoal(_exercise, _titleController.text, target);
+    if (mounted) Navigator.of(context).pop();
+  }
+}
+
+class _LoadingCard extends StatelessWidget {
+  const _LoadingCard({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Panel(
+      child: Row(
+        children: [
+          const SizedBox(
+            width: 20,
+            height: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+          const SizedBox(width: 14),
+          Text(text, style: const TextStyle(color: Colors.white70)),
+        ],
+      ),
     );
   }
 }
@@ -201,7 +633,8 @@ class _PrototypeScaffold extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: TextStyle(color: Colors.white.withValues(alpha: 0.68)),
+                      style:
+                          TextStyle(color: Colors.white.withValues(alpha: 0.68)),
                     ),
                   ],
                 );
@@ -274,6 +707,8 @@ class _RecordCard extends StatelessWidget {
               children: [
                 Text(
                   record.exercise.displayName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -281,11 +716,14 @@ class _RecordCard extends StatelessWidget {
                 ),
                 Text(
                   '${record.date}  |  Form score ${record.score}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(color: Colors.white70),
                 ),
               ],
             ),
           ),
+          const SizedBox(width: 8),
           Text(
             '${record.reps}',
             style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
@@ -328,7 +766,7 @@ class _InsightCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '${(data.value * 100).round()}% prototype score',
+            '${(data.value * 100).round()}% score',
             style: const TextStyle(color: Colors.white70),
           ),
         ],
@@ -338,7 +776,8 @@ class _InsightCard extends StatelessWidget {
 }
 
 class _GoalData {
-  const _GoalData(this.exercise, this.title, this.current, this.target, this.color);
+  const _GoalData(
+      this.exercise, this.title, this.current, this.target, this.color);
 
   final String exercise;
   final String title;
@@ -348,13 +787,20 @@ class _GoalData {
 }
 
 class _GoalCard extends StatelessWidget {
-  const _GoalCard({required this.data});
+  const _GoalCard({
+    required this.data,
+    this.completed = false,
+    this.onDelete,
+  });
 
   final _GoalData data;
+  final bool completed;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
-    final value = data.current / data.target;
+    final value =
+        data.target <= 0 ? 0.0 : (data.current / data.target).clamp(0.0, 1.0);
     return _Panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,7 +813,21 @@ class _GoalCard extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),
+              if (completed)
+                const Padding(
+                  padding: EdgeInsets.only(right: 8),
+                  child: Icon(Icons.check_circle, color: _accentSquat, size: 18),
+                ),
               Text('${data.current}/${data.target}'),
+              if (onDelete != null)
+                InkWell(
+                  onTap: onDelete,
+                  child: const Padding(
+                    padding: EdgeInsets.only(left: 12),
+                    child: Icon(Icons.delete_outline,
+                        color: Colors.white38, size: 18),
+                  ),
+                ),
             ],
           ),
           const SizedBox(height: 6),
@@ -377,7 +837,7 @@ class _GoalCard extends StatelessWidget {
             value: value,
             minHeight: 8,
             borderRadius: BorderRadius.circular(8),
-            color: data.color,
+            color: completed ? _accentSquat : data.color,
             backgroundColor: Colors.white.withValues(alpha: 0.08),
           ),
         ],
@@ -409,7 +869,12 @@ class _NoteCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
                 const SizedBox(height: 4),
                 Text(body, style: const TextStyle(color: Colors.white70)),
               ],
@@ -469,47 +934,6 @@ class _MetricRow extends StatelessWidget {
               color: color,
               fontWeight: FontWeight.w800,
               fontSize: 18,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LabFeature extends StatelessWidget {
-  const _LabFeature({
-    required this.icon,
-    required this.title,
-    required this.description,
-  });
-
-  final IconData icon;
-  final String title;
-  final String description;
-
-  @override
-  Widget build(BuildContext context) {
-    return _Panel(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: const Color(0xFF2EE66B)),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  description,
-                  style: const TextStyle(color: Colors.white70),
-                ),
-              ],
             ),
           ),
         ],

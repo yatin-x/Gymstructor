@@ -8,9 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:onnxruntime/onnxruntime.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:provider/provider.dart';
 
 import '../camera/input_image_converter.dart';
 import '../camera/bar_cue_detector.dart';
+import '../data/models.dart';
 import '../logic/exercise_type.dart';
 import '../logic/form_checker.dart';
 import '../logic/pose_correction.dart';
@@ -19,6 +21,10 @@ import '../logic/skeleton_generation.dart';
 import '../ml/angle_calculator.dart';
 import '../ml/model_metadata.dart';
 import '../ml/pose_classifiers.dart';
+import '../services/form_score.dart';
+import '../services/gamification_service.dart';
+import '../services/goals_service.dart';
+import '../services/session_service.dart';
 import '../widgets/pose_overlay_painter.dart';
 import '../widgets/skeleton_review_painter.dart';
 
@@ -125,6 +131,13 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
   String _status = 'Starting';
   String _phasePrediction = 'unknown';
   double _smoothedExerciseConfidence = 0.0;
+
+  // Session capture (additive): per-rep snapshots for the current set. These
+  // only ever READ values already computed in the hot path; they never touch
+  // the rep counter, phase guards, or classifier state.
+  final List<RepSnapshot> _repLog = [];
+  DateTime? _setStartedAt;
+  bool _savingSet = false;
   ExerciseType? _activeExercise;
   ExerciseType? _detectedExercise;
   ExerciseType? _lockedExercise;
@@ -415,6 +428,15 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
         reps = repCounter.reps;
         repCompleted = reps > previousReps;
         formFeedback = _formChecker.check(countingExercise, features, phase);
+
+        // Additive session capture: snapshot this completed rep for set
+        // aggregates. Reads only locals already computed above.
+        if (repCompleted) {
+          _setStartedAt ??= DateTime.now();
+          _repLog.add(
+            RepSnapshot.fromFeatures(countingExercise, features, formFeedback),
+          );
+        }
         
         // Use skeleton generation for non-squat exercises only
         // Squats use deviation-based overlay instead
@@ -995,8 +1017,164 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       _formFeedback = const FormFeedback(isGood: true, message: 'Ready');
       _poseCorrection = const PoseCorrection.none();
       _smoothedCorrectedLandmarks = {};
+      _repLog.clear();
+      _setStartedAt = null;
       _clearExerciseReview();
     });
+  }
+
+  /// End the current set: aggregate the captured reps, persist the session,
+  /// run the gamification pipeline, advance goals, reset the counter, and show
+  /// the result celebration. Purely additive — it reads the rep log and the
+  /// current rep count, never mutates pipeline state.
+  Future<void> _endSet() async {
+    final exercise = _countingExercise ?? _activeExercise;
+    final reps = _repCounters[exercise]?.reps ?? 0;
+    if (exercise == null || reps == 0 || _savingSet) return;
+
+    final startedAt = _setStartedAt ?? DateTime.now();
+    final snaps = List<RepSnapshot>.of(_repLog);
+    setState(() => _savingSet = true);
+
+    final aggregates = FormScore.compute(snaps);
+    final session = WorkoutSession(
+      exercise: exercise,
+      reps: reps,
+      goodReps: aggregates.goodReps,
+      formScore: aggregates.score,
+      avgPrimaryAngle: aggregates.avgPrimaryAngle,
+      depthVariance: aggregates.depthVariance,
+      avgTempoSeconds: aggregates.avgTempoSeconds,
+      avgSymmetry: aggregates.avgSymmetry,
+      durationSeconds: DateTime.now().difference(startedAt).inSeconds,
+      startedAt: startedAt,
+      endedAt: DateTime.now(),
+    );
+
+    final sessions = context.read<SessionService>();
+    final gamification = context.read<GamificationService>();
+    final goals = context.read<GoalsService>();
+
+    await sessions.saveSet(session);
+    final goalsCompleted = await goals.applySetProgress(session);
+
+    // Aggregate stats for badge/challenge evaluation.
+    final totalReps = sessions.recent.fold<int>(0, (sum, s) => sum + s.reps);
+    final totalSets = sessions.recent.length;
+    final attempted = sessions.recent.map((s) => s.exercise).toSet();
+
+    final award = await gamification.onSetCompleted(
+      session,
+      totalReps: totalReps,
+      totalSets: totalSets,
+      exercisesAttempted: attempted,
+      goalsCompleted: goalsCompleted,
+    );
+
+    if (!mounted) return;
+    setState(() {
+      _savingSet = false;
+      _repLog.clear();
+      _setStartedAt = null;
+    });
+    _resetCounter();
+    await _showSetResult(award, session);
+  }
+
+  Future<void> _showSetResult(AwardBundle award, WorkoutSession session) {
+    return showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF101010),
+      showDragHandle: true,
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.emoji_events,
+                    color: Color(0xFFFFB020), size: 44),
+                const SizedBox(height: 8),
+                Text(
+                  '${session.exercise.displayName} Set Complete',
+                  style: const TextStyle(
+                      fontSize: 20, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${session.reps} reps  |  Form score ${session.formScore.round()}',
+                  style: const TextStyle(color: Colors.white70),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  '+${award.xpGained} XP',
+                  style: const TextStyle(
+                    fontSize: 34,
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFF18A058),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _ResultChip(
+                      icon: Icons.local_fire_department,
+                      label: '${award.streakNow} day streak',
+                      color: const Color(0xFFFF6B35),
+                    ),
+                    _ResultChip(
+                      icon: Icons.bolt,
+                      label: 'Level ${award.level}',
+                      color: const Color(0xFF4EA1FF),
+                    ),
+                    if (award.leveledUp)
+                      const _ResultChip(
+                        icon: Icons.arrow_upward,
+                        label: 'Level up!',
+                        color: Color(0xFF2EE66B),
+                      ),
+                    if (award.goalsCompleted > 0)
+                      _ResultChip(
+                        icon: Icons.flag,
+                        label:
+                            '${award.goalsCompleted} goal${award.goalsCompleted > 1 ? 's' : ''} done',
+                        color: const Color(0xFF18A058),
+                      ),
+                    for (final badge in award.newBadges)
+                      _ResultChip(
+                        icon: Icons.military_tech,
+                        label: badge.title,
+                        color: const Color(0xFFFFB020),
+                      ),
+                    for (final c in award.completedChallenges)
+                      _ResultChip(
+                        icon: Icons.check_circle,
+                        label: c.title,
+                        color: const Color(0xFF9B6BFF),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF18A058),
+                    ),
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: const Text('Done'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   void _toggleExerciseLock() {
@@ -1264,6 +1442,13 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
                       onReview: _showExerciseReview,
                       onModeChanged: _setExerciseMode,
                       onReset: _resetCounter,
+                      canEndSet: (_repCounters[_countingExercise ??
+                                  _activeExercise]
+                              ?.reps ??
+                          0) >
+                          0,
+                      savingSet: _savingSet,
+                      onEndSet: _endSet,
                     ),
                   ),
                   Positioned(
@@ -1355,6 +1540,9 @@ class _TopBar extends StatelessWidget {
     required this.onReview,
     required this.onModeChanged,
     required this.onReset,
+    required this.canEndSet,
+    required this.savingSet,
+    required this.onEndSet,
   });
 
   final int reps;
@@ -1369,6 +1557,9 @@ class _TopBar extends StatelessWidget {
   final VoidCallback onReview;
   final ValueChanged<_ExerciseMode> onModeChanged;
   final VoidCallback onReset;
+  final bool canEndSet;
+  final bool savingSet;
+  final VoidCallback onEndSet;
 
   @override
   Widget build(BuildContext context) {
@@ -1459,9 +1650,68 @@ class _TopBar extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF18A058),
+                    disabledBackgroundColor: Colors.white12,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                  ),
+                  onPressed: canEndSet && !savingSet ? onEndSet : null,
+                  icon: savingSet
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.check_circle_outline, size: 18),
+                  label: Text(savingSet ? 'Saving...' : 'End Set'),
+                ),
+              ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ResultChip extends StatelessWidget {
+  const _ResultChip({
+    required this.icon,
+    required this.label,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.18),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 15, color: color),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
+        ],
       ),
     );
   }

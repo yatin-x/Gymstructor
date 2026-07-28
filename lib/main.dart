@@ -1,10 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import 'data/in_memory_repository.dart';
+import 'data/repository.dart';
 import 'screens/home_screen.dart';
+import 'services/gamification_service.dart';
+import 'services/goals_service.dart';
+import 'services/session_service.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ExerciseRepCounterApp());
+
+  // Offline-first: run against the in-memory repository until Supabase is
+  // wired in (P5). The app is fully functional without a backend.
+  final DataRepository repo = InMemoryRepository();
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => SessionService(repo)),
+        ChangeNotifierProvider(create: (_) => GamificationService(repo)),
+        ChangeNotifierProvider(create: (_) => GoalsService(repo)),
+      ],
+      child: const ExerciseRepCounterApp(),
+    ),
+  );
 }
 
 class ExerciseRepCounterApp extends StatelessWidget {
@@ -36,7 +56,32 @@ class ExerciseRepCounterApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const HomeScreen(),
+      home: const _Bootstrapper(),
     );
   }
+}
+
+/// Loads the gamification/goals/session services once on startup, then shows
+/// the home screen. (Supabase auth gating replaces this in P5.)
+class _Bootstrapper extends StatefulWidget {
+  const _Bootstrapper();
+
+  @override
+  State<_Bootstrapper> createState() => _BootstrapperState();
+}
+
+class _BootstrapperState extends State<_Bootstrapper> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<GamificationService>().load();
+      context.read<GoalsService>().refresh();
+      context.read<SessionService>().refresh();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const HomeScreen();
 }

@@ -40,6 +40,7 @@ proguard/
 
 # Log Files
 *.log
+log.txt
 
 # Android Studio Navigation editor temp files
 .navigation/
@@ -263,3 +264,8 @@ GoogleService-Info.plist
 google-services.json
 # Plugins (already resolved through pubspec.yaml)
 .flutter-plugins
+
+# Local agent guidance files
+CLAUDE.md
+IMPLEMENTATION_PHASES.md
+log.txt

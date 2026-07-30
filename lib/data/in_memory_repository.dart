@@ -153,6 +153,11 @@ class InMemoryRepository implements DataRepository {
   }
 
   @override
+  Future<void> deleteSession(int id) async {
+    _sessions.removeWhere((s) => s.id == id);
+  }
+
+  @override
   Future<List<WorkoutSession>> recentSessions({int limit = 20}) async {
     final sorted = [..._sessions]
       ..sort((a, b) => b.endedAt.compareTo(a.endedAt));

@@ -1051,25 +1051,36 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       endedAt: DateTime.now(),
     );
 
-    final sessions = context.read<SessionService>();
-    final gamification = context.read<GamificationService>();
-    final goals = context.read<GoalsService>();
+    // A network call that hangs or a service that throws must never leave the
+    // screen stuck on the saving state, so every step is bounded and caught.
+    const saveTimeout = Duration(seconds: 12);
+    AwardBundle? award;
+    try {
+      final sessions = context.read<SessionService>();
+      final gamification = context.read<GamificationService>();
+      final goals = context.read<GoalsService>();
 
-    await sessions.saveSet(session);
-    final goalsCompleted = await goals.applySetProgress(session);
+      await sessions.saveSet(session).timeout(saveTimeout);
+      final goalsCompleted =
+          await goals.applySetProgress(session).timeout(saveTimeout);
 
-    // Aggregate stats for badge/challenge evaluation.
-    final totalReps = sessions.recent.fold<int>(0, (sum, s) => sum + s.reps);
-    final totalSets = sessions.recent.length;
-    final attempted = sessions.recent.map((s) => s.exercise).toSet();
+      // Aggregate stats for badge/challenge evaluation.
+      final totalReps = sessions.recent.fold<int>(0, (sum, s) => sum + s.reps);
+      final totalSets = sessions.recent.length;
+      final attempted = sessions.recent.map((s) => s.exercise).toSet();
 
-    final award = await gamification.onSetCompleted(
-      session,
-      totalReps: totalReps,
-      totalSets: totalSets,
-      exercisesAttempted: attempted,
-      goalsCompleted: goalsCompleted,
-    );
+      award = await gamification
+          .onSetCompleted(
+            session,
+            totalReps: totalReps,
+            totalSets: totalSets,
+            exercisesAttempted: attempted,
+            goalsCompleted: goalsCompleted,
+          )
+          .timeout(saveTimeout);
+    } catch (e) {
+      debugPrint('End set failed: $e');
+    }
 
     if (!mounted) return;
     setState(() {
@@ -1078,7 +1089,18 @@ class _SquatCounterScreenState extends State<SquatCounterScreen>
       _setStartedAt = null;
     });
     _resetCounter();
-    await _showSetResult(award, session);
+    if (award != null) {
+      await _showSetResult(award, session);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Set of ${session.reps} ended, but progress could not be synced. '
+            'Check your connection.',
+          ),
+        ),
+      );
+    }
   }
 
   Future<void> _showSetResult(AwardBundle award, WorkoutSession session) {

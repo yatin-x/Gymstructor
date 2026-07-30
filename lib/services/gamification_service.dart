@@ -57,6 +57,7 @@ class GamificationService extends ChangeNotifier {
       profile = await _repo.getProfile();
       await _loadChallenges();
     } catch (e) {
+      debugPrint('GamificationService.load failed: $e');
       error = 'Could not load progress';
     } finally {
       loading = false;
@@ -170,6 +171,7 @@ class GamificationService extends ChangeNotifier {
         await _repo.awardBadge(key);
       }
     } catch (e) {
+      debugPrint('GamificationService.onSetCompleted persist failed: $e');
       error = 'Could not save progress';
     }
     notifyListeners();

@@ -20,7 +20,7 @@ Widget _wrap(Widget child) {
 }
 
 void main() {
-  testWidgets('home shell renders and switches prototype tabs on phone layout',
+  testWidgets('home shell renders and switches tabs on phone layout',
       (tester) async {
     tester.view.physicalSize = const Size(720, 1600);
     tester.view.devicePixelRatio = 2;
@@ -33,6 +33,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Form Coach'), findsOneWidget);
     expect(find.text('Start a live set'), findsOneWidget);
+    expect(find.text('Prototype'), findsNothing);
 
     await tester.tap(find.text('Records'));
     await tester.pumpAndSettle();
@@ -42,13 +43,24 @@ void main() {
     await tester.tap(find.text('Insights'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.text('Movement quality and form metrics'), findsOneWidget);
+    expect(find.text('Understand your form by set'), findsOneWidget);
 
     await tester.tap(find.text('Goals'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.text('Planned progress targets'), findsOneWidget);
-    // Add Goal flow is available on the real Goals tab.
+    expect(find.text('Stay focused on one target'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Add Goal'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Add Goal'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Account and progress'), findsOneWidget);
+    expect(find.text('Offline mode'), findsOneWidget);
+    expect(find.text('Level progress'), findsOneWidget);
   });
 }

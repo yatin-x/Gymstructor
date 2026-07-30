@@ -14,6 +14,7 @@ abstract class DataRepository {
 
   // Sessions (completed sets).
   Future<int> insertSession(WorkoutSession session);
+  Future<void> deleteSession(int id);
   Future<List<WorkoutSession>> recentSessions({int limit = 20});
   Future<Map<ExerciseType, int>> bestRepsByExercise();
   Future<int> totalReps();
